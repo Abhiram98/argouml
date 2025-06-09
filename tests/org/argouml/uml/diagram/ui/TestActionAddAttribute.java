@@ -38,7 +38,7 @@ import org.argouml.i18n.Translator;
  * @author mkl
  *
  */
-public class GUITestActionAddAttribute extends TestCase {
+public class TestActionAddAttribute extends TestCase {
 
 
     /**
@@ -46,7 +46,7 @@ public class GUITestActionAddAttribute extends TestCase {
      *
      * @param arg0 the test name
      */
-    public GUITestActionAddAttribute(String arg0) {
+    public TestActionAddAttribute(String arg0) {
         super(arg0);
     }
 
