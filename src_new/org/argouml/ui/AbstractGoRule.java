@@ -90,13 +90,13 @@ public abstract class AbstractGoRule implements TreeModel {
     /**
      * @see javax.swing.tree.TreeModel#addTreeModelListener(TreeModelListener)
      */
-    public void addTreeModelListener(TreeModelListener l) {
+    public void addTreeModelListener(TreeModelListener treeModelListener) {
     }
     
     /**
      * @see javax.swing.tree.TreeModel#removeTreeModelListener(TreeModelListener)
      */
-    public void removeTreeModelListener(TreeModelListener l) {
+    public void removeTreeModelListener(TreeModelListener treeModelListener) {
     }
     
     // -------------- other helper methods --------------------
