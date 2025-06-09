@@ -64,7 +64,7 @@ public class UMLClassifierRoleAvailableContentsListModel
      * @see
      * ru.novosoft.uml.MElementListener#roleAdded(ru.novosoft.uml.MElementEvent)
      */
-    public void roleAdded(MElementEvent e) {
+    public void propertyChange(MElementEvent e) {
         if (e.getName().equals("base") && e.getSource() == getTarget()) {
             Object clazz = /*(MClassifier)*/ getChangedElement(e);
             addAll(Model.getFacade().getOwnedElements(clazz));

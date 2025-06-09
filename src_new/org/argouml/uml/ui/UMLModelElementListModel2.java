@@ -137,7 +137,7 @@ public abstract class UMLModelElementListModel2
      * @see ru.novosoft.uml.MElementListener#roleAdded(
      *          ru.novosoft.uml.MElementEvent)
      */
-    public void roleAdded(MElementEvent e) {
+    public void propertyChange(MElementEvent e) {
         if (isValidEvent(e)) {
             Object o = getChangedElement(e);
             if (o instanceof Collection) {
