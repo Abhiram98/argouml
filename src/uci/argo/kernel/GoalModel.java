@@ -25,7 +25,6 @@ package uci.argo.kernel;
 
 import java.util.*;
 import java.awt.*;
-import uci.util.*;
 //import uci.ui.*;
 
 
@@ -53,17 +52,17 @@ implements java.io.Serializable {
   // accessors
 
   /** Reply true iff the Designer wants to achieve the given goal. */
-  public boolean hasGoal(String goal) {
-    String intStr = _goals.getProperty(goal);
+  public boolean hasGoal(String goalName) {
+    String intStr = _goals.getProperty(goalName);
     if 	(null == intStr) return false;
     int priority = Integer.parseInt(intStr);
     return priority >= 1;
   }
 
-  public synchronized void setGoalPriority(String goal, int priority) {
+  public synchronized void setGoalPriority(String goalName, int priority) {
     String priStr = (new Integer(priority)).toString();
-    if (priority > 0) _goals.put(goal, priStr);
-    else _goals.remove(goal);
+    if (priority > 0) _goals.put(goalName, priStr);
+    else _goals.remove(goalName);
   }
 
   public Object getGoalInfo(String goal) {
