@@ -84,7 +84,7 @@ public class PropPanelExtend extends PropPanelModelElement {
         // Link to the two ends. This is done as a drop down. First for the
         // base use case.
         addField(Translator.localize("label.usecase-base"),
-		 new UMLComboBox2(new UMLExtendBaseComboBoxModel(),
+		 new UMLComboBox2(new UMLExtendBaseListModel(),
 				  ActionSetExtendBase.getInstance()));
 
         addField(Translator.localize("label.extension"),

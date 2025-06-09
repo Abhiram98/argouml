@@ -34,7 +34,7 @@ import org.argouml.uml.ui.UMLComboBoxModel2;
  * @since Oct 5, 2002
  * @author jaap.branderhorst@xs4all.nl
  */
-public class UMLExtendBaseComboBoxModel extends UMLComboBoxModel2 {
+public class UMLExtendBaseListModel extends UMLComboBoxModel2 {
 
 
 
@@ -43,7 +43,7 @@ public class UMLExtendBaseComboBoxModel extends UMLComboBoxModel2 {
     /**
      * Constructor for UMLExtendBaseComboBoxModel.
      */
-    public UMLExtendBaseComboBoxModel() {
+    public UMLExtendBaseListModel() {
         super("base", false);
         Model.getPump().addClassModelEventListener(this,
                 Model.getMetaTypes().getNamespace(), "ownedElement");
