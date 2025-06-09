@@ -81,7 +81,7 @@ public class TestUMLCollaborationRepresentedClassifierListModel
     /**
      * Test removing the represented operation.
      */
-    public void testRemoveRepresentedOperation() {
+    public void testExtraRepresentedOperation() {
 	Object oper = Model.getCoreFactory().createClass();
         Model.getCollaborationsHelper().setRepresentedClassifier(elem, oper);
         Model.getCollaborationsHelper().setRepresentedClassifier(elem, null);
