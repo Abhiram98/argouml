@@ -401,15 +401,15 @@ class PGMLStackParser
     
     // TODO: Move to GEF
     private class EdgeData {
-        FigEdge edge;
+        FigEdge figEdge;
         String sourcePortFig;
         String destPortFig;
         String sourceFigNode;
         String destFigNode;
         
-        public EdgeData(FigEdge edge, String sourcePort, 
-                String destPort, String sourceNode, String destNode) {
-            this.edge = edge;
+        public EdgeData(FigEdge figEdge, String sourcePort,
+                        String destPort, String sourceNode, String destNode) {
+            this.figEdge = figEdge;
             this.sourcePortFig = sourcePort;
             this.destPortFig = destPort;
             this.sourceFigNode = sourceNode;
@@ -423,7 +423,7 @@ class PGMLStackParser
             return destPortFig;
         }
         public FigEdge getEdge() {
-            return edge;
+            return figEdge;
         }
         public String getSourceFigNode() {
             return sourceFigNode;
