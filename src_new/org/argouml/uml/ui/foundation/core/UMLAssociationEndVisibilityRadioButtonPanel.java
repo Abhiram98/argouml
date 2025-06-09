@@ -43,9 +43,9 @@ public class UMLAssociationEndVisibilityRadioButtonPanel extends UMLRadioButtonP
     private static Map labelTextsAndActionCommands = new HashMap();
 
     static {
-        labelTextsAndActionCommands.put(Argo.localize("UMLMenu", "label.visibility-public"), ActionSetAssociationEndVisibility.PUBLIC_COMMAND);
-        labelTextsAndActionCommands.put(Argo.localize("UMLMenu", "label.visibility-protected"), ActionSetAssociationEndVisibility.PROTECTED_COMMAND);
-        labelTextsAndActionCommands.put(Argo.localize("UMLMenu", "label.visibility-private"), ActionSetAssociationEndVisibility.PRIVATE_COMMAND);
+        labelTextsAndActionCommands.put(Argo.localize("UMLMenu", "label.visibility-public"), org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PUBLIC_COMMAND);
+        labelTextsAndActionCommands.put(Argo.localize("UMLMenu", "label.visibility-protected"), org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PROTECTED_COMMAND);
+        labelTextsAndActionCommands.put(Argo.localize("UMLMenu", "label.visibility-private"), org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PRIVATE_COMMAND);
     }
 
     /**
@@ -57,7 +57,7 @@ public class UMLAssociationEndVisibilityRadioButtonPanel extends UMLRadioButtonP
      * @param horizontal
      */
     public UMLAssociationEndVisibilityRadioButtonPanel(String title, boolean horizontal) {
-        super(title, labelTextsAndActionCommands, "visibility", ActionSetAssociationEndVisibility.SINGLETON, horizontal);
+        super(title, labelTextsAndActionCommands, "visibility", org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.SINGLETON, horizontal);
     }
 
     /**
@@ -68,15 +68,15 @@ public class UMLAssociationEndVisibilityRadioButtonPanel extends UMLRadioButtonP
             MAssociationEnd target = (MAssociationEnd)getTarget();
             MVisibilityKind kind = target.getVisibility();
             if (kind == null || kind.equals(MVisibilityKind.PUBLIC)) {
-                setSelected(ActionSetAssociationEndVisibility.PUBLIC_COMMAND);
+                setSelected(org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PUBLIC_COMMAND);
             } else
             if (kind.equals(MVisibilityKind.PROTECTED)) {
-                setSelected(ActionSetAssociationEndVisibility.PROTECTED_COMMAND); 
+                setSelected(org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PROTECTED_COMMAND);
             } else
             if (kind.equals(MVisibilityKind.PRIVATE)) {
-                setSelected(ActionSetAssociationEndVisibility.PRIVATE_COMMAND);
+                setSelected(org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PRIVATE_COMMAND);
             } else
-                setSelected(ActionSetAssociationEndVisibility.PUBLIC_COMMAND);
+                setSelected(org.argouml.uml.ui.foundation.core.ActionSetModelElementVisibility.PUBLIC_COMMAND);
         }
     }
 

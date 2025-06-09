@@ -40,9 +40,9 @@ import ru.novosoft.uml.foundation.data_types.MVisibilityKind;
  * @author jaap.branderhorst@xs4all.nl	
  * @since Jan 4, 2003
  */
-public class ActionSetAssociationEndVisibility extends UMLChangeAction {
+public class ActionSetModelElementVisibility extends UMLChangeAction {
 
-    public static final ActionSetAssociationEndVisibility SINGLETON = new ActionSetAssociationEndVisibility();
+    public static final ActionSetModelElementVisibility SINGLETON = new ActionSetModelElementVisibility();
 
     public final static String PUBLIC_COMMAND = "public";
     public final static String PROTECTED_COMMAND = "protected";
@@ -52,7 +52,7 @@ public class ActionSetAssociationEndVisibility extends UMLChangeAction {
      * Constructor for ActionSetElementOwnershipSpecification.
      * @param s
      */
-    protected ActionSetAssociationEndVisibility() {
+    protected ActionSetModelElementVisibility() {
         super(Argo.localize("CoreMenu", "Set"), true, NO_ICON);
     }
 
