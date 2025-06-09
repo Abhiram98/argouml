@@ -35,13 +35,13 @@ import ru.novosoft.uml.model_management.MPackageImpl;
  * Test for ActionClassDiagram.
  * @author JBranderhorst
  */
-public class GUITestActionClassDiagram extends AbstractTestActionAddDiagram {
+public class TestActionClassDiagram extends AbstractTestActionAddDiagram {
 
     /**
      * Constructor for GUITestActionClassDiagram.
      * @param arg0 the name of the test case.
      */
-    public GUITestActionClassDiagram(String arg0) {
+    public TestActionClassDiagram(String arg0) {
 	super(arg0);
     }
 
