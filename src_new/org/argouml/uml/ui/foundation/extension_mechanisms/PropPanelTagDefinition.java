@@ -45,9 +45,9 @@ public class PropPanelTagDefinition extends PropPanelModelElement {
 
     private JComponent stereotypeSelector;
 
-    private static UMLTagDefinitionStereotypeComboBoxModel 
+    private static UMLTagDefinitionOwnerComboBoxModel
         stereotypeComboBoxModel = 
-            new UMLTagDefinitionStereotypeComboBoxModel();
+            new UMLTagDefinitionOwnerComboBoxModel();
 
 
     /**
