@@ -224,7 +224,7 @@ public class ZargoFilePersister extends AbstractFilePersister {
     }
 
     /**
-     * @see org.argouml.persistence.ProjectFilePersister#loadProject(java.net.URL)
+     * @see org.argouml.persistence.ProjectFilePersister#doLoad(java.net.URL)
      */
     public Project loadProject(URL url) throws OpenException {
         try {

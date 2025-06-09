@@ -47,5 +47,5 @@ public interface ProjectFilePersister {
      * @return the Project 
      * @throws OpenException when we fail to open from this url
      */
-    public Project loadProject(URL url) throws OpenException;
+    public Project doLoad(URL url) throws OpenException;
 }

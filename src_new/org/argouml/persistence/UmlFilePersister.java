@@ -196,9 +196,9 @@ public class UmlFilePersister extends AbstractFilePersister {
     }
     
     /**
-     * @see org.argouml.persistence.ProjectFilePersister#loadProject(java.net.URL)
+     * @see org.argouml.persistence.ProjectFilePersister#doLoad(java.net.URL)
      */
-    public Project loadProject(URL url) throws OpenException {
+    public Project doLoad(URL url) throws OpenException {
         try {
             XmlInputStream inputStream =
                         new XmlInputStream(url.openStream(), "argo");
