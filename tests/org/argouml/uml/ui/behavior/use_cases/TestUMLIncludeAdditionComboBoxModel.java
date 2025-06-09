@@ -96,7 +96,7 @@ public class TestUMLIncludeAdditionComboBoxModel extends TestCase {
     /**
      * Test setBase().
      */
-    public void testSetBase() {
+    public void testSetAddition() {
         // NSUML has base and addition for includes mixed up. We mix it back.
         // Issue 2034.
         // The following line was:
