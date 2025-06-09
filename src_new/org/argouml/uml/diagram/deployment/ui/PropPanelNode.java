@@ -85,10 +85,10 @@ implements ItemListener, DocumentListener {
   // event handling
 
   public void insertUpdate(DocumentEvent e) {
-    super.insertUpdate(e);
+    super.focusLost(e);
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     System.out.println(getClass().getName() + " changed");

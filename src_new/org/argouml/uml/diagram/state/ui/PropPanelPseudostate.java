@@ -95,10 +95,10 @@ implements DocumentListener, ItemListener {
   public void insertUpdate(DocumentEvent e) {
     //System.out.println(getClass().getName() + " insert");
     // check if it was one of my text fields
-    super.insertUpdate(e);
+    super.focusLost(e);
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     System.out.println(getClass().getName() + " changed");

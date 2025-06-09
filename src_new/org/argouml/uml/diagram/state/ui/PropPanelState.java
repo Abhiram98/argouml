@@ -219,10 +219,10 @@ implements DocumentListener, ItemListener {
     // check if it was one of my text fields
     if (e.getDocument() == _entryField.getDocument()) setTargetEntry();
     if (e.getDocument() == _exitField.getDocument()) setTargetExit();
-    super.insertUpdate(e);
+    super.focusLost(e);
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     System.out.println(getClass().getName() + " changed");

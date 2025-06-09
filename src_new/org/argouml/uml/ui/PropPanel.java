@@ -228,7 +228,7 @@ implements TabModelTarget, DocumentListener, ItemListener, MElementListener{
   ////////////////////////////////////////////////////////////////
   // DocumentListener implementation
 
-  public void insertUpdate(DocumentEvent e) {
+  public void focusLost(DocumentEvent e) {
     //System.out.println(getClass().getName() + " insert");
     if (e.getDocument() == _nameField.getDocument()) setTargetName();
     Component ed = _stereoField.getEditor().getEditorComponent();
@@ -236,7 +236,7 @@ implements TabModelTarget, DocumentListener, ItemListener, MElementListener{
     if (e.getDocument() == stereoDoc) setTargetStereotype();
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     //System.out.println(getClass().getName() + " changed");

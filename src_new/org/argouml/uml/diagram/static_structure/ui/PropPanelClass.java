@@ -258,10 +258,10 @@ implements ItemListener, DocumentListener {
     Component ed = _extendsField.getEditor().getEditorComponent();
     Document extendsDoc = ((JTextField)ed).getDocument();
     if (e.getDocument() == extendsDoc) setTargetExtends();
-    super.insertUpdate(e);
+    super.focusLost(e);
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     System.out.println(getClass().getName() + " changed");

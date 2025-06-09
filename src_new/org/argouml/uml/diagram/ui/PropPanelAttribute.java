@@ -280,10 +280,10 @@ implements DocumentListener, ItemListener {
 
     if (e.getDocument() == typeDoc) setTargetType();
     else if (e.getDocument() == initDoc) setTargetInit();
-    super.insertUpdate(e);
+    super.focusLost(e);
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     System.out.println(getClass().getName() + " changed");

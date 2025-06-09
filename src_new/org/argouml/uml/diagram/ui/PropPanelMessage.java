@@ -141,13 +141,13 @@ implements ItemListener, DocumentListener {
 
   /** The user typed some text */
   public void insertUpdate(DocumentEvent e) {
-    super.insertUpdate(e);
+    super.focusLost(e);
     if (e.getDocument() == _actionField.getDocument()) {
       setTargetActionString(_actionField.getText().trim());
     }
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     // Apparently, this method is never called.

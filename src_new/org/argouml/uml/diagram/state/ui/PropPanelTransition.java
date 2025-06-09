@@ -190,10 +190,10 @@ public class PropPanelTransition extends PropPanelTwoEnds {
     if (e.getDocument() == _triggerField.getDocument()) setTargetTrigger();
     if (e.getDocument() == _guardField.getDocument()) setTargetGuard();
     if (e.getDocument() == _effectField.getDocument()) setTargetEffect();
-    super.insertUpdate(e);
+    super.focusLost(e);
   }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     //System.out.println(getClass().getName() + " changed");

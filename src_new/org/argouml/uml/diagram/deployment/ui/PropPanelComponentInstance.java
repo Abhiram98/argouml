@@ -206,16 +206,16 @@ implements ItemListener, DocumentListener {
 
 
   /** The user typed some text */
-  public void insertUpdate(DocumentEvent e) {
+  public void focusLost(DocumentEvent e) {
     //System.out.println(getClass().getName() + " insert");
     // check if it was one of my text fields
-    super.insertUpdate(e);
+    super.focusLost(e);
     if (e.getDocument() == _baseField.getDocument()) { 
       setTargetBase(); 
     } 
  }
 
-  public void removeUpdate(DocumentEvent e) { insertUpdate(e); }
+  public void removeUpdate(DocumentEvent e) { focusLost(e); }
 
   public void changedUpdate(DocumentEvent e) {
     System.out.println(getClass().getName() + " changed");
