@@ -49,7 +49,7 @@ class PropertyText extends TextField implements KeyListener {
     //----------------------------------------------------------------------
     // Keyboard listener methods.
 
-    public void keyReleased(KeyEvent e) {
+    public void keyReleased(KeyEvent ke) {
         try {
 	    editor.setAsText(getText());
 	} catch (IllegalArgumentException ex) {
@@ -57,7 +57,7 @@ class PropertyText extends TextField implements KeyListener {
 	}
     }
 
-    public void keyPressed(KeyEvent e) {
+    public void keyPressed(KeyEvent ke) {
     }
 
     public void keyTyped(KeyEvent e) {
