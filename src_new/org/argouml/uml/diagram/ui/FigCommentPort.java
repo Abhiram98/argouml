@@ -36,9 +36,9 @@ import org.tigris.gef.presentation.FigCircle;
  * @author Bob Tarling
  */
 
-public class FigTee extends FigNodeModelElement {
+public class FigCommentPort extends FigNodeModelElement {
     private FigCircle bigPort;
-    public FigTee() {
+    public FigCommentPort() {
         bigPort = new FigCircle(0, 0, 10, 10, Color.black, Color.white);
         addFig(bigPort);
     }

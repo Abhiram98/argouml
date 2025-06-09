@@ -230,7 +230,7 @@ public abstract class FigEdgeModelElement
      * edges.
      * @param tee The new Tee node
      */
-    public void addTeeFig(FigTee tee) {
+    public void addTeeFig(FigCommentPort tee) {
         if (teeConnectors == null) {
             teeConnectors = new ArrayList();
         }

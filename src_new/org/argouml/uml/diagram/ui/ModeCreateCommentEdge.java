@@ -32,7 +32,6 @@ import java.util.Collection;
 import java.util.Iterator;
 
 import org.argouml.model.Model;
-import org.argouml.uml.diagram.static_structure.ui.FigClassifierBox;
 import org.tigris.gef.base.Editor;
 import org.tigris.gef.base.Globals;
 import org.tigris.gef.base.Layer;
@@ -92,7 +91,7 @@ public class ModeCreateCommentEdge extends ModeCreatePolyEdge {
             sourceEdge = (FigEdgeModelElement) underMouse;
             sourceModelElement = sourceEdge.getOwner();
             
-            FigTee tee = new FigTee();
+            FigCommentPort tee = new FigCommentPort();
             tee.setOwner(sourceModelElement);
             sourceEdge.addTeeFig(tee);
             
