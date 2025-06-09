@@ -79,7 +79,7 @@ public abstract class UMLModelElementOrderedListModel2
      * @param index1 the 1st element
      * @param index2 the 2nd element
      */
-    public abstract void swap(int index1, int index2);
+    public abstract void moveTo(int index1, int index2);
 
     /**
      * @see org.argouml.uml.ui.UMLModelElementListModel2#buildPopup(
@@ -124,7 +124,7 @@ class MoveUpAction extends UndoableAction {
      */
     public void actionPerformed(ActionEvent e) {
         super.actionPerformed(e);
-        model.swap(index - 1, index);
+        model.moveTo(index - 1, index);
     }
     /**
      * @see javax.swing.Action#isEnabled()
@@ -158,7 +158,7 @@ class MoveDownAction extends UndoableAction {
      */
     public void actionPerformed(ActionEvent e) {
         super.actionPerformed(e);
-        model.swap(index, index + 1);
+        model.moveTo(index, index + 1);
     }
     /**
      * @see javax.swing.Action#isEnabled()

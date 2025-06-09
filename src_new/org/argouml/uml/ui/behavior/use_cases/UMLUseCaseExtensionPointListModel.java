@@ -59,7 +59,7 @@ public class UMLUseCaseExtensionPointListModel
     }
 
     /**
-     * @see org.argouml.uml.ui.UMLModelElementOrderedListModel2#swap(int, int)
+     * @see org.argouml.uml.ui.UMLModelElementOrderedListModel2#moveTo(int, int)
      */
     public void swap(int index1, int index2) {
         Object usecase = getTarget();
