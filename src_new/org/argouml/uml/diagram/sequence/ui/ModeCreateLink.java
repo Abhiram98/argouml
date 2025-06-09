@@ -214,8 +214,8 @@ public class ModeCreateLink extends ModeCreate {
                     sourceFigNode.damage();
                     destFigNode.damage();
                     _newItem = null;
-                    FigLink fe =
-                        (FigLink) ce.getLayerManager()
+                    FigMessage fe =
+                        (FigMessage) ce.getLayerManager()
                             .getActiveLayer().presentationFor(newEdge);
                     fe.setSourcePortFig(startPortFig);
                     fe.setSourceFigNode(sourceFigNode);

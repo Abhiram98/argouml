@@ -36,8 +36,8 @@ import java.util.Vector;
 import org.apache.log4j.Logger;
 import org.argouml.model.Model;
 import org.argouml.uml.diagram.UMLMutableGraphSupport;
-import org.argouml.uml.diagram.sequence.ui.FigLink;
 import org.argouml.uml.diagram.sequence.ui.FigLinkPort;
+import org.argouml.uml.diagram.sequence.ui.FigMessage;
 import org.argouml.uml.diagram.sequence.ui.FigObject;
 import org.argouml.uml.diagram.sequence.ui.FigReturnActionLink;
 import org.tigris.gef.base.Editor;
@@ -330,7 +330,7 @@ public class SequenceDiagramGraphModel
 		    (Node) getSrcPort()).get(0);
 	    if (startNode instanceof LinkPort) {
 		LinkPort linkNode = (LinkPort) startNode;
-		FigLink figLink =
+		FigMessage figLink =
 		    getSrcFigObject().getFigLink(linkNode.getFigLinkPort());
 
 		if (!(getDestFigObject().getActivationNodes(

@@ -767,20 +767,20 @@ public class FigObject extends FigNodeModelElement implements MouseListener {
     }
 
     /**
-     * Gets the {@link FigLink} that is attached to the given
+     * Gets the {@link FigMessage} that is attached to the given
      * {@link FigLinkPort}.
      *
      * @param portFig the given port
-     * @return the {@link FigLink} that is attached.
+     * @return the {@link FigMessage} that is attached.
      */
-    public FigLink getFigLink(FigLinkPort portFig) {
+    public FigMessage getFigLink(FigLinkPort portFig) {
         Iterator it = getFigEdges(null).iterator();
         while (it.hasNext()) {
             FigEdge figEdge = (FigEdge) it.next();
-            if (figEdge instanceof FigLink
+            if (figEdge instanceof FigMessage
                 && (figEdge.getSourcePortFig() == portFig
                     || figEdge.getDestPortFig() == portFig)) {
-                return (FigLink) figEdge;
+                return (FigMessage) figEdge;
             }
         }
         return null;

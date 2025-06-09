@@ -35,13 +35,13 @@ import org.tigris.gef.presentation.ArrowHeadTriangle;
  *
  * @author jaap.branderhorst@xs4all.nl
  */
-public class FigCallActionLink extends FigLink {
+public class FigCallActionLink extends FigMessage {
 
     /**
      * @param owner the owner object
      */
     public FigCallActionLink(Object owner) {
-        super(owner);
+        this.FigMessage(owner);
         setDestArrowHead(new ArrowHeadTriangle());
         setDashed(false);
     }
@@ -54,7 +54,7 @@ public class FigCallActionLink extends FigLink {
     }
 
     /**
-     * @see org.argouml.uml.diagram.sequence.ui.FigLink#layoutActivations()
+     * @see FigMessage#layoutActivations()
      */
     protected void layoutActivations() {
         if (!getSrcFigObject().hasActivations()) {

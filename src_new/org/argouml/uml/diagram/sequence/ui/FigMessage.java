@@ -39,7 +39,7 @@ import org.tigris.gef.presentation.FigPoly;
  *
  * @author jaap.branderhorst@xs4all.nl
  */
-public abstract class FigLink
+public abstract class FigMessage
     extends FigEdgeModelElement {
 
     private int computeRouteNumbersOfTime = 0;
@@ -49,7 +49,7 @@ public abstract class FigLink
      *
      * @param owner is the owner.
      */
-    public FigLink(Object owner) {
+    public FigMessage(Object owner) {
         super();
         setOwner(owner);
     }
@@ -58,7 +58,7 @@ public abstract class FigLink
      * Constructor here for saving and loading purposes.
      *
      */
-    public FigLink() {
+    public FigMessage() {
         this(null);
     }
 
@@ -80,9 +80,9 @@ public abstract class FigLink
     }
 
     /**
-     * Computes the route of this {@link FigLink} and computes the
+     * Computes the route of this {@link FigMessage} and computes the
      * connectionpoints of the figlink to the ports.  This depends on
-     * the action attached to the owner of the {@link FigLink}.  Also
+     * the action attached to the owner of the {@link FigMessage}.  Also
      * adds FigActivations etc or moves the {@link FigObject}s
      * if necessary.<p>
      *

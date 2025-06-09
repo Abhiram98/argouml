@@ -29,13 +29,13 @@ import org.tigris.gef.presentation.ArrowHeadGreater;
 /**
  * @author Jaap
  */
-public class FigReturnActionLink extends FigLink {
+public class FigReturnActionLink extends FigMessage {
 
     /**
      * @param owner The owner of the link.
      */
     public FigReturnActionLink(Object owner) {
-        super(owner);
+        this.FigMessage(owner);
 	setDestArrowHead(new ArrowHeadGreater());
 	setDashed(true);
     }
@@ -49,7 +49,7 @@ public class FigReturnActionLink extends FigLink {
     }
 
     /**
-     * @see org.argouml.uml.diagram.sequence.ui.FigLink#layoutActivations()
+     * @see FigMessage#layoutActivations()
      */
     protected void layoutActivations() {
         // TODO: Auto-generated method stub

@@ -32,13 +32,13 @@ package org.argouml.uml.diagram.sequence.ui;
  *
  * @author jaap.branderhorst
  */
-public class FigDestroyActionLink extends FigLink {
+public class FigDestroyActionLink extends FigMessage {
 
     /**
      * @param owner the owner object
      */
     public FigDestroyActionLink(Object owner) {
-        super(owner);
+        this.FigMessage(owner);
         // TODO: Auto-generated constructor stub
     }
 
@@ -52,7 +52,7 @@ public class FigDestroyActionLink extends FigLink {
     }
 
     /**
-     * @see org.argouml.uml.diagram.sequence.ui.FigLink#layoutActivations()
+     * @see FigMessage#layoutActivations()
      */
     protected void layoutActivations() {
         // TODO: Auto-generated method stub

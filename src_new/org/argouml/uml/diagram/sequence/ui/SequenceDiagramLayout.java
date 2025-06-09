@@ -247,11 +247,11 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
     }
 
     /**
-     * Returns a list with all {@link FigLink}s that intersect with
+     * Returns a list with all {@link FigMessage}s that intersect with
      * the given y coordinate.<p>
      *
      * @param y is the given y coordinate.
-     * @return the list with {@link FigLink}s.
+     * @return the list with {@link FigMessage}s.
      */
     public List getFigLinks(int y) {
         if (getContents(null).isEmpty()
@@ -262,7 +262,7 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
         Iterator it = getContentsEdgesOnly().iterator();
         while (it.hasNext()) {
             FigEdge fig = (FigEdge) it.next();
-            if (fig instanceof FigLink
+            if (fig instanceof FigMessage
                 && fig.hit(new Rectangle(fig.getX(), y, 8, 8))) {
                 retList.add(fig);
             }

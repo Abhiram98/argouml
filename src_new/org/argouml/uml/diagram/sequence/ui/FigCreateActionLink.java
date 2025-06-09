@@ -27,13 +27,13 @@ package org.argouml.uml.diagram.sequence.ui;
 /**
  * @author jaap.branderhorst
  */
-public class FigCreateActionLink extends FigLink {
+public class FigCreateActionLink extends FigMessage {
 
     /**
      * @param owner the owner object
      */
     public FigCreateActionLink(Object owner) {
-        super(owner);
+        this.FigMessage(owner);
         // TODO: Auto-generated constructor stub
     }
 
@@ -47,7 +47,7 @@ public class FigCreateActionLink extends FigLink {
     }
 
     /**
-     * @see org.argouml.uml.diagram.sequence.ui.FigLink#layoutActivations()
+     * @see FigMessage#layoutActivations()
      */
     protected void layoutActivations() {
         // TODO: Auto-generated method stub
