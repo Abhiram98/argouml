@@ -267,10 +267,10 @@ public interface StateMachinesFactory {
     /**
      * Builds a callevent whose namespace (and therefore the ownership) is the
      * rootmodel.
-     * @param model the model
+     * @param ns the model
      * @return MCallEvent
      */
-    Object buildCallEvent(Object model);
+    Object buildCallEvent(Object ns);
 
     /**
      * Create a initialized instance of a CallEvent with a name
@@ -279,10 +279,10 @@ public interface StateMachinesFactory {
      *
      * @param trans Object MTransition for which the CallEvent is a trigger
      * @param name String with the trigger name - should not include "()"
-     * @param model the model
+     * @param ns the model
      * @return an initialized UML CallEvent instance.
      */
-    Object buildCallEvent(Object trans, String name, Object model);
+    Object buildCallEvent(Object trans, String name, Object ns);
 
     /**
      * Builds a signalevent whose namespace (and therefore the
