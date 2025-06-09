@@ -665,7 +665,7 @@ public abstract class FigEdgeModelElement
         
         LOG.debug("deleting: " + this + mee);
         if (mee.getSource() == getOwner())
-            this.delete();
+            this.removeFromDiagram();
         else {
             modelChanged(mee);
             damage();
@@ -788,7 +788,7 @@ public abstract class FigEdgeModelElement
     /**
      * @see org.tigris.gef.presentation.Fig#delete()
      */
-    public void delete() {
+    public void removeFromDiagram() {
         Object o = getOwner();
         if (ModelFacade.isABase(o)) {
             UmlModelEventPump.getPump().removeModelEventListener(this, o);
@@ -855,7 +855,7 @@ public abstract class FigEdgeModelElement
             if (newDest != null)
                 newDestFig = getLayer().presentationFor(newDest);
             if (newSourceFig == null || newDestFig == null) {
-                delete();
+                removeFromDiagram();
                 return false;
             }
             if (newSourceFig != null && newSourceFig != currentSourceFig) {

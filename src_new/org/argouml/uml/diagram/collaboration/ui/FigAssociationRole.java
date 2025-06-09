@@ -104,8 +104,8 @@ public class FigAssociationRole extends FigAssociation {
     /**
      * @see org.tigris.gef.presentation.Fig#delete()
      */
-    public void delete() {
-        super.delete();
+    public void removeFromDiagram() {
+        super.removeFromDiagram();
         messages.delete();
     }
 
