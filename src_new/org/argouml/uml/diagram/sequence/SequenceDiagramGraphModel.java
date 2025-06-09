@@ -36,9 +36,9 @@ import java.util.Vector;
 import org.apache.log4j.Logger;
 import org.argouml.model.Model;
 import org.argouml.uml.diagram.UMLMutableGraphSupport;
+import org.argouml.uml.diagram.sequence.ui.FigClassifierRole;
 import org.argouml.uml.diagram.sequence.ui.FigLink;
 import org.argouml.uml.diagram.sequence.ui.FigLinkPort;
-import org.argouml.uml.diagram.sequence.ui.FigObject;
 import org.argouml.uml.diagram.sequence.ui.FigReturnActionLink;
 import org.tigris.gef.base.Editor;
 import org.tigris.gef.base.Globals;
@@ -67,8 +67,8 @@ public class SequenceDiagramGraphModel
         private Object destPort;
         private Object srcObject;
         private Object destObject;
-        private FigObject srcFigObject;
-        private FigObject destFigObject;
+        private FigClassifierRole srcFigObject;
+        private FigClassifierRole destFigObject;
         private Fig srcFigPort;
         private Fig destFigPort;
 
@@ -84,19 +84,19 @@ public class SequenceDiagramGraphModel
             }
 
             srcFigObject =
-                (FigObject) curEditor.getLayerManager().getActiveLayer()
+                (FigClassifierRole) curEditor.getLayerManager().getActiveLayer()
 		    .presentationFor(srcObject);
             destFigObject =
-                (FigObject) curEditor.getLayerManager().getActiveLayer()
+                (FigClassifierRole) curEditor.getLayerManager().getActiveLayer()
                     .presentationFor(destObject);
             srcFigPort = srcFigObject.getPortFig(srcPort);
             destFigPort = destFigObject.getPortFig(destPort);
         }
 
         /**
-         * @return the {@link FigObject} of the destination.
+         * @return the {@link FigClassifierRole} of the destination.
          */
-        public FigObject getDestFigObject() {
+        public FigClassifierRole getDestFigObject() {
             return destFigObject;
         }
 
@@ -124,9 +124,9 @@ public class SequenceDiagramGraphModel
 
 
         /**
-         * @return the {@link FigObject} of the source.
+         * @return the {@link FigClassifierRole} of the source.
          */
-        public FigObject getSrcFigObject() {
+        public FigClassifierRole getSrcFigObject() {
             return srcFigObject;
         }
 
@@ -156,7 +156,7 @@ public class SequenceDiagramGraphModel
         /**
          * @param object
          */
-        public void setDestFigObject(FigObject object) {
+        public void setDestFigObject(FigClassifierRole object) {
             destFigObject = object;
         }
 
@@ -184,7 +184,7 @@ public class SequenceDiagramGraphModel
         /**
          * @param object
          */
-        public void setSrcFigObject(FigObject object) {
+        public void setSrcFigObject(FigClassifierRole object) {
             srcFigObject = object;
         }
 

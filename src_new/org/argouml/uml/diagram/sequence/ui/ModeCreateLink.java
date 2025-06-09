@@ -137,7 +137,7 @@ public class ModeCreateLink extends ModeCreate {
         Point snapPt = new Point();
         synchronized (snapPt) {
             snapPt.setLocation(
-                startPortFig.getX() + FigObject.WIDTH / 2,
+                startPortFig.getX() + org.argouml.uml.diagram.sequence.ui.FigClassifierRole.WIDTH / 2,
                 startPortFig.getY());
             editor.snap(snapPt);
             anchorX = snapPt.x;

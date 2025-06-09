@@ -62,7 +62,7 @@ import org.tigris.gef.presentation.FigText;
  * @author jaap.branderhorst@xs4all.nl
  * Aug 11, 2003
  */
-public class FigObject extends FigNodeModelElement implements MouseListener {
+public class FigClassifierRole extends FigNodeModelElement implements MouseListener {
     /**
     * The width of an activation box
     */
@@ -153,7 +153,7 @@ public class FigObject extends FigNodeModelElement implements MouseListener {
      * Default constructor. Constructs the object rectangle, the lifeline,
      * the name box and the stereotype box.
      */
-    public FigObject() {
+    public FigClassifierRole() {
         super();
         backgroundBox =
             new FigRect(
@@ -214,7 +214,7 @@ public class FigObject extends FigNodeModelElement implements MouseListener {
     /**
      * @param node the owner
      */
-    public FigObject(Object node) {
+    public FigClassifierRole(Object node) {
         this();
         setOwner(node);
     }
@@ -940,11 +940,11 @@ public class FigObject extends FigNodeModelElement implements MouseListener {
     }
 
     /**
-     * Returns true if this {@link FigObject} has activations. An
+     * Returns true if this {@link FigClassifierRole} has activations. An
      * activation is in this case a start ActivationNode and an end
      * ActivationNode in the Nodes list (_linkPositions).<p>
      *
-     * @return true if this {@link FigObject} has activations.
+     * @return true if this {@link FigClassifierRole} has activations.
      */
     public boolean hasActivations() {
         for (int i = 0; i < linkPositions.size(); i++) {

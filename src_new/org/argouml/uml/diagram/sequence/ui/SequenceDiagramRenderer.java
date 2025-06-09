@@ -57,7 +57,7 @@ public class SequenceDiagramRenderer extends UmlDiagramRenderer {
     public FigNode getFigNodeFor(GraphModel gm, Layer lay,
 				 Object node, Map styleAttributes) {
         if (Model.getFacade().isAObject(node)) {
-            return new FigObject(node);
+            return new FigClassifierRole(node);
         }
         // if (node instanceof MStimulus) return new FigSeqStimulus(gm, node);
         // TODO: Something here.

@@ -83,7 +83,7 @@ public abstract class FigLink
      * Computes the route of this {@link FigLink} and computes the
      * connectionpoints of the figlink to the ports.  This depends on
      * the action attached to the owner of the {@link FigLink}.  Also
-     * adds FigActivations etc or moves the {@link FigObject}s
+     * adds FigActivations etc or moves the {@link FigClassifierRole}s
      * if necessary.<p>
      *
      * @see org.tigris.gef.presentation.FigEdge#computeRoute()
@@ -182,15 +182,15 @@ public abstract class FigLink
     /**
      * @return the source figobject
      */
-    public FigObject getSrcFigObject() {
-        return (FigObject) getSourceFigNode();
+    public FigClassifierRole getSrcFigObject() {
+        return (FigClassifierRole) getSourceFigNode();
     }
 
     /**
      * @return the destination fig object
      */
-    public FigObject getDestFigObject() {
-        return (FigObject) getDestFigNode();
+    public FigClassifierRole getDestFigObject() {
+        return (FigClassifierRole) getDestFigNode();
     }
 
 }

@@ -55,13 +55,13 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
 
     /**
      * The distance between the left side of the diagram and the first
-     * {@link FigObject}.
+     * {@link FigClassifierRole}.
      */
     public static final int DIAGRAM_LEFT_MARGE = 50;
 
     /**
      * The distance between the top side of the diagram and the top of
-     * the highest {@link FigObject}
+     * the highest {@link FigClassifierRole}
      */
     public static final int DIAGRAM_TOP_MARGE = 50;
 
@@ -95,9 +95,9 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
      * @see org.tigris.gef.base.LayerPerspective#putInPosition(Fig)
      */
     public void putInPosition(Fig f) {
-        if (f instanceof FigObject) {
+        if (f instanceof FigClassifierRole) {
             distributeFigObjects(f);
-            ((FigObject) f).updateEdges();
+            ((FigClassifierRole) f).updateEdges();
         } else
             super.putInPosition(f);
     }
@@ -139,7 +139,7 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
                 break;
             }
             fig.setX(positionX);
-            ((FigObject) fig).updateEdges();
+            ((FigClassifierRole) fig).updateEdges();
             positionX += (fig.getWidth() + OBJECT_DISTANCE);
         }
         if (heighestObjectHeight < f.getHeight()) {
@@ -163,8 +163,8 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
     public void nodeAdded(GraphEvent ge) {
         super.nodeAdded(ge);
         Fig fig = presentationFor(ge.getArg());
-        if (fig instanceof FigObject) {
-            ((FigObject) fig).renderingChanged();
+        if (fig instanceof FigClassifierRole) {
+            ((FigClassifierRole) fig).renderingChanged();
         }
     }
 
@@ -173,7 +173,7 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
      */
     public void add(Fig f) {
         super.add(f);
-        if (f instanceof FigObject) {
+        if (f instanceof FigClassifierRole) {
             SortedMap x = new TreeMap();
             if (!figObjectsX.isEmpty()) {
                 Iterator it = figObjectsX.iterator();
@@ -240,8 +240,8 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
         Iterator it = getContentsNoEdges().iterator();
         while (it.hasNext()) {
             Fig fig = (Fig) it.next();
-            if (fig instanceof FigObject) {
-                ((FigObject) fig).updateActivations();
+            if (fig instanceof FigClassifierRole) {
+                ((FigClassifierRole) fig).updateActivations();
             }
         }
     }
@@ -280,9 +280,9 @@ public class SequenceDiagramLayout extends LayerPerspectiveMutable {
         Iterator it = getContentsNoEdges().iterator();
         while (it.hasNext()) {
             Object o = it.next();
-            if (o instanceof FigObject) {
-                ((FigObject) o).addNode(position, node);
-                ((FigObject) o).updateActivations();
+            if (o instanceof FigClassifierRole) {
+                ((FigClassifierRole) o).addNode(position, node);
+                ((FigClassifierRole) o).updateActivations();
             }
         }
     }
