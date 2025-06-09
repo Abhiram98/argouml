@@ -36,7 +36,7 @@ public class TestUMLCollaborationRepresentedOperationListModel
     extends TestCase {
 
     private Object elem;
-    private UMLCollaborationRepresentedOperationListModel model;
+    private UMLCollaborationRepresentedOperationComboBoxModel model;
 
     /**
      * Constructor for TestUMLCollaborationRepresentedOperationListModel.
@@ -53,7 +53,7 @@ public class TestUMLCollaborationRepresentedOperationListModel
     protected void setUp() throws Exception {
         super.setUp();
         elem = Model.getCollaborationsFactory().createCollaboration();
-        model = new UMLCollaborationRepresentedOperationListModel();
+        model = new UMLCollaborationRepresentedOperationComboBoxModel();
         model.setTarget(elem);
         Model.getPump().flushModelEvents();
     }

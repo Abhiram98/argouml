@@ -66,7 +66,7 @@ public class PropPanelCollaboration extends PropPanelNamespace {
 
         UMLLinkedList operationList =
 	    new UMLLinkedList(
-                new UMLCollaborationRepresentedOperationListModel());
+                new UMLCollaborationRepresentedOperationComboBoxModel());
         operationList.setVisibleRowCount(1);
         addField(Translator.localize("label.represented-operation"),
             new JScrollPane(operationList));

@@ -33,13 +33,13 @@ import org.argouml.uml.ui.UMLModelElementListModel2;
  * @since Oct 2, 2002
  * @author jaap.branderhorst@xs4all.nl
  */
-public class UMLCollaborationRepresentedOperationListModel
+public class UMLCollaborationRepresentedOperationComboBoxModel
     extends UMLModelElementListModel2 {
 
     /**
      * Constructor for UMLCollaborationRepresentedOperationListModel.
      */
-    public UMLCollaborationRepresentedOperationListModel() {
+    public UMLCollaborationRepresentedOperationComboBoxModel() {
         super("representedOperation");
     }
 
