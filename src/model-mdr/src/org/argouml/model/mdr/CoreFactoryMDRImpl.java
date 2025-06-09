@@ -1176,10 +1176,10 @@ public class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
      * 
      * @return The newly created parameter.
      */
-    private Object buildParameter(Model model, Classifier voidType) {
+    private Object buildParameter(Model model, Classifier type) {
         Parameter param = corePackage.getParameter().
                 createParameter();
-        param.setType(voidType);
+        param.setType(type);
         param.setNamespace(model.getNamespace());
         return param;
     }
@@ -1188,12 +1188,12 @@ public class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
      * @see org.argouml.model.CoreFactory#buildParameter(java.lang.Object,
      *      java.lang.Object, java.lang.Object, java.util.Collection)
      */
-    public Object buildParameter(Object o, Object model, Object voidType,
+    public Object buildParameter(Object o, Object model, Object type,
             Collection propertyChangeListeners) {
         if (o instanceof Event) {
             Event event = (Event) o;
             Parameter res = (Parameter) buildParameter((Model) model,
-                    (Classifier) voidType);
+                    (Classifier) type);
             res.setKind(ParameterDirectionKindEnum.PDK_IN);
             // removing this next line solves issue 2209
             // res.setNamespace(event.getNamespace());
@@ -1206,7 +1206,7 @@ public class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
                         "operation is null or does not have an owner");
             }
             Parameter res = (Parameter) buildParameter((Model) model,
-                    (Classifier) voidType);
+                    (Classifier) type);
             String name = "arg";
             int counter = 1;
 

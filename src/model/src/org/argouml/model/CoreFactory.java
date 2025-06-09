@@ -531,11 +531,11 @@ public interface CoreFactory extends Factory {
      *
      * @param o an event or behavioral feature
      * @param model the model to which the event or behavioral feature belongs
-     * @param voidType the type of the return parameter
+     * @param type the type of the return parameter
      * @param propertyChangeListeners the listeners
      * @return the parameter
      */
-    Object buildParameter(Object o, Object model, Object voidType,
+    Object buildParameter(Object o, Object model, Object type,
             Collection propertyChangeListeners);
 
     /**
