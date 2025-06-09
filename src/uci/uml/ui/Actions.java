@@ -34,7 +34,6 @@ import com.sun.java.swing.*;
 import com.sun.java.swing.event.*;
 import com.sun.java.swing.tree.*;
 
-import uci.util.*;
 import uci.argo.kernel.*;
 import uci.uml.Foundation.Core.*;
 import uci.uml.Foundation.Data_Types.*;
@@ -70,7 +69,7 @@ public class Actions {
   public static UMLAction NavFavs = new ActionNavFavs();
   public static UMLAction NavConfig = new ActionNavConfig();
   public static UMLAction NextTab = new ActionNextTab();
-  public static UMLAction PrevTab = new ActionPrevTab();
+  public static UMLAction PrevTab = new ActionPrevEditTab();
   public static UMLAction ShowDiagramTab = new ActionShowDiagramTab();
   public static UMLAction ShowTableTab = new ActionShowTableTab();
   public static UMLAction ShowTextTab = new ActionShowTextTab();
@@ -263,8 +262,8 @@ class ActionNavConfig extends UMLAction {
   }
 } /* end class ActionNavConfig */
 
-class ActionPrevTab extends UMLAction {
-  public ActionPrevTab() { super("Previous Tab"); }
+class ActionPrevEditTab extends UMLAction {
+  public ActionPrevEditTab() { super("Previous Tab"); }
   public boolean shouldBeEnabled() {
     Project p = ProjectBrowser.TheInstance.getProject();
     return super.shouldBeEnabled() && p != null;
