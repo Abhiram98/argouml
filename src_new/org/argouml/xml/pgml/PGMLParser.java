@@ -42,7 +42,6 @@ import org.argouml.ui.ArgoDiagram;
 import org.argouml.uml.diagram.ui.FigEdgeModelElement;
 import org.argouml.uml.diagram.ui.FigNodeModelElement;
 import org.argouml.uml.diagram.ui.HasAttributesCompartment;
-import org.argouml.uml.diagram.ui.HasFeaturesCompartment;
 import org.argouml.uml.diagram.ui.HasOperationsCompartment;
 import org.apache.log4j.Logger;
 import org.argouml.uml.diagram.static_structure.ui.FigClass;
