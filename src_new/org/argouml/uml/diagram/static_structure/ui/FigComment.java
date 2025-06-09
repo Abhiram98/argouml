@@ -214,7 +214,7 @@ public class FigComment
                     ModelFacade.getNamespace(element));
         }
 
-        storeNote(placeString()); // Set the default text for this figure type.
+        storeNote(getH()); // Set the default text for this figure type.
     }
 
     /**

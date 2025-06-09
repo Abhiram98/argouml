@@ -101,7 +101,7 @@ public class FigActionState extends FigStateVertex {
     }
 
     /**
-     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#placeString()
+     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#getH()
      */
     public String placeString() {
         return "new ActionState";

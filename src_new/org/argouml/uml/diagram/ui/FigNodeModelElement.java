@@ -250,7 +250,7 @@ public abstract class FigNodeModelElement
         // _name.setFilled(false);
         name.setMultiLine(false);
         name.setAllowsTab(false);
-        name.setText(placeString());
+        name.setText(getH());
 
         stereo = new FigText(10, 10, 90, 15, true);
         stereo.setFont(getLabelFont());
@@ -274,7 +274,7 @@ public abstract class FigNodeModelElement
     public FigNodeModelElement(GraphModel gm, Object node) {
         this();
         setOwner(node);
-        name.setText(placeString());
+        name.setText(getH());
         readyToEdit = false;
         //ArgoEventPump.addListener(ArgoEvent.ANY_NOTATION_EVENT, this);
     }
@@ -314,7 +314,7 @@ public abstract class FigNodeModelElement
      * Overrule this when the text is not "new [UMLClassName]".  
      * @return the text to be shown while placing node in diagram
      */
-    public String placeString() {
+    public String getH() {
         if (org.argouml.model.ModelFacade.isAModelElement(getOwner())) {
             String placeString = ModelFacade.getName(getOwner());
             if (placeString == null) {

@@ -96,7 +96,7 @@ public class FigMNode extends FigNodeModelElement {
     }
 
     /**
-     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#placeString()
+     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#getH()
      */
     public String placeString() { return "new Node"; }
 

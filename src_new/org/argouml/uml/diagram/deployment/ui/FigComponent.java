@@ -74,7 +74,7 @@ public class FigComponent extends FigNodeModelElement {
 
 	getNameFig().setLineWidth(0);
 	getNameFig().setFilled(false);
-	getNameFig().setText( placeString() );
+	getNameFig().setText( getH() );
 
 	addFig(getBigPort());
 	addFig(cover);
@@ -101,7 +101,7 @@ public class FigComponent extends FigNodeModelElement {
     }
 
     /**
-     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#placeString()
+     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#getH()
      */
     public String placeString() {
 	return "new Component";

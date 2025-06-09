@@ -89,7 +89,7 @@ public class FigSubsystem extends FigPackage {
     }
 
     /**
-     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#placeString()
+     * @see org.argouml.uml.diagram.ui.FigNodeModelElement#getH()
      */
     public String placeString() {
         return "new Subsystem";
