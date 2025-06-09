@@ -91,7 +91,7 @@ public class PropPanelAttribute extends PropPanelModelElement {
 
 	addCaption(Argo.localize("UMLMenu", "label.type"),0,1,0);
         addField(new UMLComboBoxNavigator(this, Argo.localize("UMLMenu", "tooltip.nav-class"),
-            new UMLComboBox2(new UMLAttributeTypeComboBoxModel(), ActionSetAttributeType.SINGLETON)),0,1,0);
+            new UMLComboBox2(new UMLAttributeTypeComboBoxModel(), org.argouml.uml.ui.foundation.core.ActionSetStructuralFeatureType.SINGLETON)),0,1,0);
 
         addCaption("Initial Value:",1,1,0);
         addField(new UMLInitialValueComboBox(this),1,1,0);

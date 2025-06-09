@@ -37,15 +37,15 @@ import ru.novosoft.uml.foundation.core.MClassifier;
  * @since Nov 3, 2002
  * @author jaap.branderhorst@xs4all.nl
  */
-public class ActionSetAttributeType extends UMLChangeAction {
+public class ActionSetStructuralFeatureType extends UMLChangeAction {
 
-    public static final ActionSetAttributeType SINGLETON = new ActionSetAttributeType();
+    public static final ActionSetStructuralFeatureType SINGLETON = new ActionSetStructuralFeatureType();
     
     /**
      * Constructor for ActionSetAttributeType.
      * @param s
      */
-    protected ActionSetAttributeType() {
+    protected ActionSetStructuralFeatureType() {
         super(Argo.localize("CoreMenu", "Set"), true, NO_ICON);
     }
 
