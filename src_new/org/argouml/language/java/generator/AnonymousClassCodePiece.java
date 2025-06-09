@@ -40,7 +40,7 @@ import java.util.Stack;
 public class AnonymousClassCodePiece extends NamedCodePiece
 {
     /** The code piece this class represents. */
-    private CodePiece classDef;
+    private CodePiece def;
 
     /** The sequence number of this anonymous class. */
     private int number;
@@ -48,13 +48,13 @@ public class AnonymousClassCodePiece extends NamedCodePiece
     /**
        Constructor.
 
-       @param classDef The code piece to represent.
+       @param def The code piece to represent.
        @param number The sequence number of this anonymous class.
     */
-    public AnonymousClassCodePiece(CodePiece classDef,
+    public AnonymousClassCodePiece(CodePiece def,
                                    int number)
     {
-	this.classDef = classDef;
+	this.def = def;
 	this.number = number;
     }
 
@@ -63,7 +63,7 @@ public class AnonymousClassCodePiece extends NamedCodePiece
     */
     public StringBuffer getText()
     {
-	return classDef.getText();
+	return def.getText();
     }
 
     /**
@@ -71,7 +71,7 @@ public class AnonymousClassCodePiece extends NamedCodePiece
     */
     public int getStartPosition()
     {
-	return classDef.getStartPosition();
+	return def.getStartPosition();
     }
 
     /**
@@ -79,7 +79,7 @@ public class AnonymousClassCodePiece extends NamedCodePiece
     */
     public int getEndPosition()
     {
-	return classDef.getEndPosition();
+	return def.getEndPosition();
     }
 
     /**
@@ -87,7 +87,7 @@ public class AnonymousClassCodePiece extends NamedCodePiece
     */
     public int getStartLine()
     {
-	return classDef.getStartLine();
+	return def.getStartLine();
     }
 
     /**
@@ -95,7 +95,7 @@ public class AnonymousClassCodePiece extends NamedCodePiece
     */
     public int getEndLine()
     {
-	return classDef.getEndLine();
+	return def.getEndLine();
     }
 
     /**
@@ -112,7 +112,7 @@ public class AnonymousClassCodePiece extends NamedCodePiece
 
         if (mClass != null) {
             parseStateStack.push(new ParseState(mClass));
-            writer.write(classDef.getText().toString());
+            writer.write(def.getText().toString());
             // dispose code piece in reader
             ffCodePiece(reader, null);
         } else {
