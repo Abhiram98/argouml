@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jscheme">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/modules/jscheme/lib/jscheme.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

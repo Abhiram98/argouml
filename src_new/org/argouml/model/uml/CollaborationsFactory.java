@@ -317,8 +317,8 @@ public class CollaborationsFactory extends AbstractUmlModelFactory {
      */
     public Object buildAssociationRole(Object link) {
         if (ModelFacade.isALink(link)) {
-            Object from = UmlHelper.getHelper().getCore().getSource(link);
-            Object to = UmlHelper.getHelper().getCore().getDestination(link);
+            Object from = org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getSource(link);
+            Object to = org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getDestination(link);
             Object classifierRoleFrom =
                 ModelFacade.getClassifiers(from).iterator().next();
             Object classifierRoleTo =

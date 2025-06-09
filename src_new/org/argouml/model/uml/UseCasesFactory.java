@@ -330,7 +330,7 @@ public class UseCasesFactory extends AbstractUmlModelFactory {
      * @param elem the UML element to be deleted
      */
     public void deleteExtend(MExtend elem) {
-	UmlHelper.getHelper().deleteCollection(elem.getExtensionPoints());
+	org.argouml.model.uml.UmlHelperImpl.getHelper().deleteCollection(elem.getExtensionPoints());
     }
      
     /**
@@ -349,10 +349,10 @@ public class UseCasesFactory extends AbstractUmlModelFactory {
      * @param elem the UML element to be deleted
      */
     public void deleteUseCase(MUseCase elem) {
-	UmlHelper.getHelper().deleteCollection(elem.getExtends());
-	UmlHelper.getHelper().deleteCollection(elem.getExtends2());
-	UmlHelper.getHelper().deleteCollection(elem.getIncludes());       
-	UmlHelper.getHelper().deleteCollection(elem.getIncludes2());
+	org.argouml.model.uml.UmlHelperImpl.getHelper().deleteCollection(elem.getExtends());
+	org.argouml.model.uml.UmlHelperImpl.getHelper().deleteCollection(elem.getExtends2());
+	org.argouml.model.uml.UmlHelperImpl.getHelper().deleteCollection(elem.getIncludes());
+	org.argouml.model.uml.UmlHelperImpl.getHelper().deleteCollection(elem.getIncludes2());
     }
      
     /**

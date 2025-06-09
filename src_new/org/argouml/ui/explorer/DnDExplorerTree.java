@@ -43,7 +43,7 @@ import javax.swing.tree.DefaultMutableTreeNode;
 
 import org.apache.log4j.Logger;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 
 /**
  * This class extends the default Argo JTree with Drag and drop capabilities.
@@ -269,7 +269,7 @@ public class DnDExplorerTree
 		        .getLastPathComponent()).getUserObject();
             
             boolean isValid =
-		UmlHelper.getHelper().getCore().isValidNamespace(src, dest);
+		UmlHelperImpl.getHelper().getCore().isValidNamespace(src, dest);
             
             if (isValid) {
                 return null;

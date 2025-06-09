@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="lib2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/tools/fop-0.20.3/lib/xalan-2.0.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/tools/fop-0.20.3/lib/avalon-framework-4.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/tools/fop-0.20.3/lib/batik-1.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/tools/fop-0.20.3/lib/logkit-1.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/tools/fop-0.20.3/lib/xalanj1compat.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -33,8 +33,8 @@ package org.argouml.language.java.cognitive.critics;
 import java.util.Collection;
 
 import org.argouml.cognitive.Designer;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.uml.cognitive.critics.CrUML;
-import org.argouml.model.uml.UmlHelper;
 
 // related to issue 570
 
@@ -63,7 +63,7 @@ public class CrMultipleRealization extends CrUML {
 	Object inter = /*(MInterface)*/ dm;
    
 	Collection realize =
-	    UmlHelper.getHelper().getCore().getSpecifications(inter);
+	    UmlHelperImpl.getHelper().getCore().getSpecifications(inter);
 
 	if (realize != null && realize.size() > 0) return PROBLEM_FOUND;
 	return NO_PROBLEM;

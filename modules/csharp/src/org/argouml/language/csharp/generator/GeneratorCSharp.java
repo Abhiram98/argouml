@@ -40,7 +40,7 @@ import org.argouml.application.api.Argo;
 import org.argouml.application.api.Notation;
 import org.argouml.application.api.PluggableNotation;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.uml.DocumentationManager;
 import org.argouml.uml.generator.FileGenerator;
 import org.argouml.uml.generator.Generator2;
@@ -333,7 +333,7 @@ public class GeneratorCSharp extends Generator2
 	    s += generateVisibility (op);
 	}
 	// pick out return type
-	Object rp = UmlHelper.getHelper().getCore().getReturnParameter(op);
+	Object rp = org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getReturnParameter(op);
 	if (rp != null) {
 	    Object returnType = ModelFacade.getType(rp);
 
@@ -650,7 +650,7 @@ public class GeneratorCSharp extends Generator2
 	}
 
 	// TODO: constructors
-	Collection behs = UmlHelper.getHelper().getCore().getOperations(cls);
+	Collection behs = org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getOperations(cls);
 	if (behs != null) {
 	    sb.append ('\n');
 	    sb.append (INDENT).append ("// Operations\n");
@@ -1220,7 +1220,7 @@ public class GeneratorCSharp extends Generator2
 	//s += cls.getName();
 	
 	Collection realizations =
-	    UmlHelper.getHelper().getCore().getRealizedInterfaces(cls);
+	    UmlHelperImpl.getHelper().getCore().getRealizedInterfaces(cls);
 	if (realizations == null) {
 	    return "";
 	}
@@ -1593,7 +1593,7 @@ public class GeneratorCSharp extends Generator2
 
                     // check the return parameter types
                     it =
-                        UmlHelper.getHelper()
+                        org.argouml.model.uml.UmlHelperImpl.getHelper()
 			    .getCore()
 			        .getReturnParameters(/*(MOperation)*/mFeature)
 			            .iterator();

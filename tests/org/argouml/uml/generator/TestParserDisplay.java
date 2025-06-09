@@ -31,8 +31,8 @@ import java.util.Iterator;
 import junit.framework.TestCase;
 
 import org.argouml.model.uml.UmlFactory;
-import org.argouml.model.uml.UmlHelper;
 
+import org.argouml.model.uml.UmlHelperImpl;
 import ru.novosoft.uml.behavior.collaborations.MClassifierRole;
 import ru.novosoft.uml.foundation.core.MAttribute;
 import ru.novosoft.uml.foundation.core.MClassifier;
@@ -178,7 +178,7 @@ public class TestParserDisplay extends TestCase {
 	try {
 	    ParserDisplay.SINGLETON.parseOperation(text, op);
 	    Collection ret =
-		UmlHelper.getHelper().getCore().getReturnParameters(op);
+		UmlHelperImpl.getHelper().getCore().getReturnParameters(op);
 	    Iterator it = ret.iterator();
 	    assertTrue(
 		       text + " gave extra return value",

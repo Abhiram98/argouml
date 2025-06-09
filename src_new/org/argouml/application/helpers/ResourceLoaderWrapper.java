@@ -33,7 +33,7 @@ import javax.swing.UIManager;
 import org.apache.log4j.Logger;
 import org.argouml.model.ModelFacade;
 import org.argouml.model.uml.DataTypesHelper;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.uml.util.namespace.StringNamespace;
 import org.tigris.gef.util.ResourceLoader;
 
@@ -264,7 +264,7 @@ public final class ResourceLoaderWrapper {
         if (ModelFacade.isAPseudostate(value)) {
         
             Object kind = ModelFacade.getKind(value);
-            DataTypesHelper helper = UmlHelper.getHelper().getDataTypes();
+            DataTypesHelper helper = UmlHelperImpl.getHelper().getDataTypes();
             if (helper.equalsINITIALKind(kind)) {
                 icon = initialStateIcon;
             }

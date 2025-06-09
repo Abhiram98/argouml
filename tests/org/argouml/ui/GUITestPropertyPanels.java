@@ -48,6 +48,7 @@ import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
 
+import org.argouml.model.uml.UmlHelperImpl;
 import org.tigris.gef.base.Diagram;
 import org.tigris.gef.util.EnumerationComposite;
 import org.tigris.gef.util.EnumerationEmpty;
@@ -58,7 +59,6 @@ import org.argouml.i18n.Translator;
 import org.argouml.kernel.Project;
 import org.argouml.kernel.ProjectManager;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
 import org.argouml.persistence.ZargoFilePersister;
 import org.argouml.ui.targetmanager.TargetEvent;
 import org.argouml.uml.cognitive.critics.ChildGenUML;
@@ -147,7 +147,7 @@ public class GUITestPropertyPanels extends TestCase {
         p = persister.doLoad(testfile);
         ProjectManager.getManager().setCurrentProject(p);
         
-        Collection me = UmlHelper.getHelper().getModelManagement().
+        Collection me = UmlHelperImpl.getHelper().getModelManagement().
 	    getAllModelElementsOfKind((Class) ModelFacade.MODELELEMENT);
         
         Enumeration meEnum = getAllModelElements(p);
@@ -326,7 +326,7 @@ class ChildGenModelElements implements ChildGenerator {
         
         if (ModelFacade.isAStateMachine(o)) {
             EnumerationComposite res2 = new EnumerationComposite();
-            Object top = UmlHelper.getHelper().getStateMachines().getTop(o);
+            Object top = org.argouml.model.uml.UmlHelperImpl.getHelper().getStateMachines().getTop(o);
             if (top != null) res2.addSub(new EnumerationSingle(top));
             res2.addSub(new Vector(ModelFacade.getTransitions(o)));
             res.addSub(res2);

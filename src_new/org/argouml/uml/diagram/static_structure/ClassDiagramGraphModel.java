@@ -40,8 +40,8 @@ import java.util.Vector;
 import org.apache.log4j.Logger;
 import org.argouml.model.ModelFacade;
 import org.argouml.model.uml.CoreHelper;
-import org.argouml.model.uml.UmlHelper;
 
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.uml.diagram.UMLMutableGraphSupport;
 import org.argouml.uml.diagram.static_structure.ui.CommentEdge;
 
@@ -234,7 +234,7 @@ public class ClassDiagramGraphModel extends UMLMutableGraphSupport
      * Return one end of an edge.
      */
     public Object getSourcePort(Object edge) {
-        return UmlHelper.getHelper().getSource(edge);
+        return UmlHelperImpl.getHelper().getSource(edge);
     }
 
     /**
@@ -243,7 +243,7 @@ public class ClassDiagramGraphModel extends UMLMutableGraphSupport
      * Return the other end of an edge.
      */
     public Object getDestPort(Object edge) {
-        return UmlHelper.getHelper().getDestination(edge);
+        return org.argouml.model.uml.UmlHelperImpl.getHelper().getDestination(edge);
     }
 
 

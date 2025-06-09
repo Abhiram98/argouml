@@ -36,8 +36,8 @@ import java.util.Enumeration;
 import java.util.Vector;
 import org.argouml.kernel.Project;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
 
+import org.argouml.model.uml.UmlHelperImpl;
 import org.tigris.gef.base.Diagram;
 import org.tigris.gef.util.ChildGenerator;
 import org.tigris.gef.util.EnumerationComposite;
@@ -116,7 +116,7 @@ public class ChildGenUML implements ChildGenerator {
 	// // needed?
 	if (ModelFacade.isAStateMachine(o)) {
 	    EnumerationComposite res = new EnumerationComposite();
-	    Object top = UmlHelper.getHelper().getStateMachines().getTop(o);
+	    Object top = UmlHelperImpl.getHelper().getStateMachines().getTop(o);
 	    if (top != null) res.addSub(new EnumerationSingle(top));
 	    res.addSub(new Vector(ModelFacade.getTransitions(o)));
 	    return res;

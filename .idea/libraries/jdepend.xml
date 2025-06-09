@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jdepend">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/tools/jdepend-2.2/lib/jdepend.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

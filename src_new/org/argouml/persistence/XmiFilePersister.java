@@ -34,7 +34,7 @@ import org.apache.log4j.Logger;
 import org.argouml.kernel.Project;
 import org.argouml.kernel.ProjectManager;
 import org.argouml.kernel.ProjectMember;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.uml.cognitive.ProjectMemberTodoList;
 
 /**
@@ -170,7 +170,7 @@ public class XmiFilePersister extends AbstractFilePersister {
             Project p = new Project();
             XMIParser.getSingleton().readModels(p, url);
             Object model = XMIParser.getSingleton().getCurModel();
-            UmlHelper.getHelper().addListenersToModel(model);
+            UmlHelperImpl.getHelper().addListenersToModel(model);
             p.setUUIDRefs(XMIParser.getSingleton().getUUIDRefs());
             p.addMember(new ProjectMemberTodoList("", p));
             p.addMember(model);

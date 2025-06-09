@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="tours">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/www/tours/argobuild.vp.zip!/" />
+      <root url="jar://$PROJECT_DIR$/www/tours/argobuilddocs.vp.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

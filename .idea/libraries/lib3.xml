@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="lib3">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/tools/lib/javasrc-2001-beta.jar!/" />
+      <root url="jar://$PROJECT_DIR$/tools/lib/saxon-6.5.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

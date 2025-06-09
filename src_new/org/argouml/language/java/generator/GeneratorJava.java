@@ -44,7 +44,7 @@ import org.argouml.application.ArgoVersion;
 import org.argouml.application.api.Argo;
 import org.argouml.application.api.Notation;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.ocl.ArgoFacade;
 import org.argouml.uml.DocumentationManager;
 import org.argouml.uml.generator.FileGenerator;
@@ -273,7 +273,7 @@ public class GeneratorJava
 
                     // check the return parameter types
                     it =
-                        UmlHelper.getHelper()
+                        org.argouml.model.uml.UmlHelperImpl.getHelper()
 			    .getCore()
 			        .getReturnParameters(/*(MOperation)*/mFeature)
 			            .iterator();
@@ -471,7 +471,7 @@ public class GeneratorJava
 
         // pick out return type
         Object/*MParameter*/ rp =
-	    UmlHelper.getHelper().getCore().getReturnParameter(op);
+	    UmlHelperImpl.getHelper().getCore().getReturnParameter(op);
         if (rp != null && !constructor) {
             Object/*MClassifier*/ returnType = ModelFacade.getType(rp);
             if (returnType == null) {
@@ -954,7 +954,7 @@ public class GeneratorJava
 
             // pick out return type
             Object/*MParameter*/ rp =
-                UmlHelper.getHelper().getCore().getReturnParameter(op);
+                org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getReturnParameter(op);
             if (rp != null) {
                 Object/*MClassifier*/ returnType = ModelFacade.getType(rp);
                 return generateDefaultReturnStatement(returnType);

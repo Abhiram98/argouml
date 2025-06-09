@@ -35,7 +35,7 @@ import org.apache.log4j.Logger;
 
 import org.argouml.model.ModelFacade;
 import org.argouml.model.uml.ExtensionMechanismsHelper;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.uml.diagram.ui.FigAssociation;
 import org.argouml.uml.diagram.ui.FigAssociationClass;
 import org.argouml.uml.diagram.ui.FigDependency;
@@ -209,11 +209,11 @@ public class ClassDiagramRenderer
         } else {
             if (newEdge.getSourcePortFig() == null) {
                 setSourcePort(newEdge, (FigNode) lay.presentationFor(
-                        UmlHelper.getHelper().getSource(edge)));
+                        org.argouml.model.uml.UmlHelperImpl.getHelper().getSource(edge)));
             }
             if (newEdge.getDestPortFig() == null) {
                 setDestPort(newEdge, (FigNode) lay.presentationFor(
-                        UmlHelper.getHelper().getDestination(edge)));
+                        UmlHelperImpl.getHelper().getDestination(edge)));
             }
             if (newEdge.getSourcePortFig() == null 
                     || newEdge.getDestPortFig() == null ) {

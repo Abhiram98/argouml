@@ -31,8 +31,8 @@ import org.apache.log4j.Logger;
 import org.argouml.kernel.Project;
 import org.argouml.kernel.ProjectManager;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
 
+import org.argouml.model.uml.UmlHelperImpl;
 import tudresden.ocl.check.OclTypeException;
 import tudresden.ocl.check.types.Any;
 import tudresden.ocl.check.types.Basic;
@@ -152,7 +152,7 @@ class ArgoAny implements Any, Type2 {
 
 	// first search for appropriate attributes
 	java.util.Collection attributes =
-	    UmlHelper.getHelper().getCore().getAttributesInh(classifier);
+	    org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getAttributesInh(classifier);
 	Iterator iter = attributes.iterator();
 	while (iter.hasNext() && foundAttribType == null) {
 	    Object attr = iter.next();
@@ -163,7 +163,7 @@ class ArgoAny implements Any, Type2 {
 
 	// look for associations
 	java.util.Collection associationEnds =
-	    UmlHelper.getHelper().getCore().getAssociateEndsInh(classifier);
+	    org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getAssociateEndsInh(classifier);
 	Iterator asciter = associationEnds.iterator();
 	while (asciter.hasNext() && foundAssocType == null) {
 	    Object ae = asciter.next(); //MAssociationEnd
@@ -306,7 +306,7 @@ class ArgoAny implements Any, Type2 {
 	}
 
 	Object rp =
-	    UmlHelper.getHelper().getCore().getReturnParameter(foundOp);
+	    org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getReturnParameter(foundOp);
 
 	if (rp == null || ModelFacade.getType(rp) == null) {
 	    LOG.warn("WARNING: supposing return type void!");
@@ -324,7 +324,7 @@ class ArgoAny implements Any, Type2 {
 	if (type instanceof ArgoAny) {
 	    ArgoAny other = (ArgoAny) type;
 	    return equals(type)
-		|| UmlHelper.getHelper().getCore()
+		|| UmlHelperImpl.getHelper().getCore()
 		    .getAllSupertypes(classifier).contains(other.classifier);
 	} else {
 	    return false;

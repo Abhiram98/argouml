@@ -33,7 +33,7 @@ import org.argouml.application.api.Argo;
 import org.argouml.application.api.Configuration;
 import org.argouml.application.api.Notation;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 
 /**
  * Generator2 subclass to generate code for display in diagrams in
@@ -153,7 +153,7 @@ public class GeneratorDisplay extends Generator2 {
 	parameterStr.append("(").append(parameterListBuffer).append(")");
 
         // the returnparameters
-        coll = UmlHelper.getHelper().getCore().getReturnParameters(op);
+        coll = UmlHelperImpl.getHelper().getCore().getReturnParameters(op);
         StringBuffer returnParasSb = new StringBuffer();
         if (coll != null && coll.size() > 0) {
             returnParasSb.append(": ");

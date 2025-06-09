@@ -32,7 +32,7 @@ import javax.xml.parsers.ParserConfigurationException;
 
 import org.apache.log4j.Logger;
 import org.argouml.kernel.Project;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.model.uml.XmiReader;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -100,7 +100,7 @@ public class ModelMemberFilePersister extends MemberFilePersister {
         // the NSUML XMIReader.  When Argo XMIReader is used
         // consistently, it can be responsible for loading
         // the listener.  Until then, do it here.
-        UmlHelper.getHelper().addListenersToModel(mmodel);
+        UmlHelperImpl.getHelper().addListenersToModel(mmodel);
 
         project.addMember(mmodel);
 

@@ -36,8 +36,8 @@ import org.argouml.model.ModelFacade;
 import org.argouml.model.uml.ExtensionMechanismsFactory;
 import org.argouml.model.uml.ExtensionMechanismsHelper;
 import org.argouml.model.uml.UmlFactory;
-import org.argouml.model.uml.UmlHelper;
 
+import org.argouml.model.uml.UmlHelperImpl;
 import ru.novosoft.uml.foundation.core.MAttribute;
 import ru.novosoft.uml.foundation.core.MNamespace;
 import ru.novosoft.uml.foundation.core.MOperation;
@@ -769,7 +769,7 @@ public class GUITestParserDisplay extends TestCase {
         } else if (ModelFacade.isAOperation(feature)) {
             ParserDisplay.SINGLETON.parseOperation(text, feature);
             Collection ret =
-                UmlHelper.getHelper().getCore().getReturnParameters(feature);
+                UmlHelperImpl.getHelper().getCore().getReturnParameters(feature);
             Iterator it = ret.iterator();
             assertTrue(
                    text + " gave extra return value",

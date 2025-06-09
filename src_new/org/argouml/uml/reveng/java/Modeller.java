@@ -35,12 +35,11 @@ import java.util.Vector;
 import java.util.Hashtable;
 
 import org.apache.log4j.Logger;
-import org.argouml.kernel.Project;
 import org.argouml.kernel.ProjectManager;
 import org.argouml.model.ModelFacade;
 import org.argouml.model.uml.CoreFactory;
 import org.argouml.model.uml.UmlFactory;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.argouml.ocl.OCLUtil;
 import org.argouml.uml.reveng.DiagramInterface;
 import org.argouml.uml.reveng.Import;
@@ -292,7 +291,7 @@ public class Modeller
             
             // try find an existing permission
             Iterator dependenciesIt =
-                UmlHelper.getHelper().getCore()
+                org.argouml.model.uml.UmlHelperImpl.getHelper().getCore()
 		    .getDependencies(mPackage, parseState.getComponent())
 		        .iterator();
             while (dependenciesIt.hasNext()) {
@@ -328,7 +327,7 @@ public class Modeller
                 
                 // try find an existing permission
                 Iterator dependenciesIt =
-		    UmlHelper.getHelper().getCore()
+		    org.argouml.model.uml.UmlHelperImpl.getHelper().getCore()
                         .getDependencies(mClassifier,
 					 parseState.getComponent())
                             .iterator();
@@ -583,7 +582,7 @@ public class Modeller
             
             // try find an existing residency
             Iterator dependenciesIt =
-		UmlHelper.getHelper().getCore()
+		org.argouml.model.uml.UmlHelperImpl.getHelper().getCore()
                     .getDependencies(mClassifier, parseState.getComponent())
 		        .iterator();
             while (dependenciesIt.hasNext()) {
@@ -1282,13 +1281,13 @@ public class Modeller
         Collection models =
             ProjectManager.getManager().getCurrentProject().getModels();
         Collection stereos =
-            UmlHelper.getHelper().getExtensionMechanisms()
+            org.argouml.model.uml.UmlHelperImpl.getHelper().getExtensionMechanisms()
 	        .getAllPossibleStereotypes(models, me);
         if (stereos != null && stereos.size() > 0) {
             Iterator iter = stereos.iterator();
             while (iter.hasNext()) {
                 Object mStereotype = iter.next();
-                if (UmlHelper.getHelper().getExtensionMechanisms()
+                if (UmlHelperImpl.getHelper().getExtensionMechanisms()
 		        .isStereotypeInh(mStereotype, name, baseClass))
 		    return mStereotype;
             }

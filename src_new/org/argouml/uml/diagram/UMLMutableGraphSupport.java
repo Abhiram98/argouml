@@ -33,7 +33,7 @@ import org.argouml.kernel.ProjectManager;
 import org.argouml.model.ModelFacade;
 import org.argouml.model.uml.UmlException;
 import org.argouml.model.uml.UmlFactory;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 import org.tigris.gef.base.Editor;
 import org.tigris.gef.base.Globals;
 import org.tigris.gef.base.Mode;
@@ -244,7 +244,7 @@ public abstract class UMLMutableGraphSupport extends MutableGraphSupport {
             return false;
         }
        return UmlFactory.getFactory().isConnectionValid(edge.getClass(),
-               UmlHelper.getHelper().getSource(edge),
-               UmlHelper.getHelper().getDestination(edge));
+               org.argouml.model.uml.UmlHelperImpl.getHelper().getSource(edge),
+               UmlHelperImpl.getHelper().getDestination(edge));
     }
 }

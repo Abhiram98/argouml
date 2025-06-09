@@ -434,12 +434,12 @@ public class CommonBehaviorFactory extends AbstractUmlModelFactory {
      */
     public Object buildStimulus(Object link) {
         if (ModelFacade.isALink(link)
-            && UmlHelper.getHelper().getCore().getSource(link) != null
-            && UmlHelper.getHelper().getCore().getDestination(link) != null) {
+            && org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getSource(link) != null
+            && org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getDestination(link) != null) {
             Object stimulus = createStimulus();
-            Object sender = UmlHelper.getHelper().getCore().getSource(link);
+            Object sender = org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getSource(link);
             Object receiver =
-                UmlHelper.getHelper().getCore().getDestination(link);
+                org.argouml.model.uml.UmlHelperImpl.getHelper().getCore().getDestination(link);
             ModelFacade.setReceiver(stimulus, receiver);
             ModelFacade.setSender(stimulus, sender);
             ModelFacade.setCommunicationLink(stimulus, link);

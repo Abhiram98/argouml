@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/argouml.iml" filepath="$PROJECT_DIR$/argouml.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/classfile/classfile.iml" filepath="$PROJECT_DIR$/modules/classfile/classfile.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/cpp/cpp.iml" filepath="$PROJECT_DIR$/modules/cpp/cpp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/csharp/csharp.iml" filepath="$PROJECT_DIR$/modules/csharp/csharp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/dummylanguage/dummylanguage.iml" filepath="$PROJECT_DIR$/modules/dummylanguage/dummylanguage.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/i18n/i18n.iml" filepath="$PROJECT_DIR$/modules/i18n/i18n.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/idl/idl.iml" filepath="$PROJECT_DIR$/modules/idl/idl.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/java_rte/java_rte.iml" filepath="$PROJECT_DIR$/modules/java_rte/java_rte.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/jscheme/jscheme.iml" filepath="$PROJECT_DIR$/modules/jscheme/jscheme.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/junit/junit.iml" filepath="$PROJECT_DIR$/modules/junit/junit.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/menutest/menutest.iml" filepath="$PROJECT_DIR$/modules/menutest/menutest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/modules/php/php.iml" filepath="$PROJECT_DIR$/modules/php/php.iml" />
+    </modules>
+  </component>
+</project>

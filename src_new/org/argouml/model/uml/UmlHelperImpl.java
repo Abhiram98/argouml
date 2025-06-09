@@ -44,20 +44,20 @@ import ru.novosoft.uml.MBase;
  * @author Thierry Lach
  * @stereotype singleton
  */
-public class UmlHelper {
+public class UmlHelperImpl {
 	
     
-    private static final Logger LOG = Logger.getLogger(UmlHelper.class);
+    private static final Logger LOG = Logger.getLogger(UmlHelperImpl.class);
     
     /** Singleton instance.
      */
-    private static UmlHelper singleton =
-	new UmlHelper();
+    private static UmlHelperImpl singleton =
+	new UmlHelperImpl();
 
 
     /** Don't allow instantiation.
      */
-    private UmlHelper() {
+    private UmlHelperImpl() {
     }
 
     /** 
@@ -102,7 +102,7 @@ public class UmlHelper {
      *
      * @return the singleton
      */
-    public static UmlHelper getHelper() {
+    public static UmlHelperImpl getHelper() {
         return singleton;
     }
     

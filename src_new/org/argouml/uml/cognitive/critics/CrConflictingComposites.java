@@ -34,7 +34,7 @@ import java.util.Iterator;
 import org.argouml.cognitive.Designer;
 import org.argouml.cognitive.critics.Critic;
 import org.argouml.model.ModelFacade;
-import org.argouml.model.uml.UmlHelper;
+import org.argouml.model.uml.UmlHelperImpl;
 
 /** Well-formedness rule [2] for association end. See page 28 of UML 1.1
  *  Semantics. OMG document ad/97-08-04. */
@@ -65,7 +65,7 @@ public class CrConflictingComposites extends CrUML {
 	Iterator assocEnds = conns.iterator();
 	while (assocEnds.hasNext()) {
             Object myEnd = assocEnds.next();
-	    if (UmlHelper.getHelper().getCore()
+	    if (org.argouml.model.uml.UmlHelperImpl.getHelper().getCore()
                 .equalsAggregationKind(myEnd, "composite")) {
 		continue;
 	    }
@@ -74,7 +74,7 @@ public class CrConflictingComposites extends CrUML {
 	    }
 	    Object asc = ModelFacade.getAssociation(myEnd);
 	    if (asc != null
-		&& UmlHelper.getHelper().getCore().hasCompositeEnd(asc)) {
+		&& UmlHelperImpl.getHelper().getCore().hasCompositeEnd(asc)) {
 		compositeCount++;
             }
 	}

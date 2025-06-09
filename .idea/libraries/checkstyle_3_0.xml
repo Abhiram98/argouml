@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="checkstyle-3.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/tools/checkstyle-3.0/checkstyle-all-3.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/tools/checkstyle-3.0/indent030226.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="Disshtml">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/www/docs/robbins_dissertation/Disshtml.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
