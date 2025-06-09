@@ -132,7 +132,7 @@ public class FigEdgeAssociationClass
      * associated FigAssociationClass.
      */
     public void removeThisFromDiagram() {
-        super.removeFromDiagram();
+        super.removeFromDiagramImpl();
         TargetManager.getInstance().removeHistoryElement(this);
     }
 

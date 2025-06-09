@@ -84,7 +84,7 @@ public class FigAssociationClass extends FigAssociation {
      */
     public void removeFromDiagram() {
         // TODO implement as described above.
-        super.removeFromDiagram();
+        super.removeFromDiagramImpl();
     }
 
     /**

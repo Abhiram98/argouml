@@ -187,7 +187,7 @@ public class FigEdgeNote
         if (e instanceof RemoveAssociationEvent &&
                 e.getOldValue() == annotatedElement) {
             owner.delete();
-            removeFromDiagram();
+            removeFromDiagramImpl();
         }
     }
     

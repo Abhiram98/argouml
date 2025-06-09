@@ -616,7 +616,7 @@ public class FigComment
             i = toRemove.iterator();
             while (i.hasNext()) {
                 FigEdgeNote fen = (FigEdgeNote) i.next();
-                fen.removeFromDiagram();
+                fen.removeFromDiagramImpl();
             }
         }
     }

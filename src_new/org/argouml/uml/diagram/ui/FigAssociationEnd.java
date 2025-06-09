@@ -261,7 +261,7 @@ public class FigAssociationEnd extends FigEdgeModelElement {
         final Object association = Model.getFacade().getAssociation(getOwner());
         final Object owner = getOwner();
         final Layer layer = getLayer();
-        super.removeFromDiagram();
+        super.removeFromDiagramImpl();
         SwingUtilities.invokeLater(new Runnable() {
             public void run () {
                 Fig associationFig = layer.presentationFor(association);

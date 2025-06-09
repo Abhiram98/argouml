@@ -534,7 +534,7 @@ public abstract class FigEdgeModelElement
         Object src = pve.getSource();
         String pName = pve.getPropertyName();
         if (pve instanceof DeleteInstanceEvent && src == getOwner()) {
-            removeFromDiagram();
+            removeFromDiagramImpl();
             return;
         }
         // We handle and consume editing events
@@ -940,7 +940,7 @@ public abstract class FigEdgeModelElement
     /**
      * @see org.tigris.gef.presentation.Fig#removeFromDiagram()
      */
-    public void removeFromDiagram() {
+    public void removeFromDiagramImpl() {
         Object o = getOwner();
         if (o != null) {
             removeElementListener(o);
@@ -1017,7 +1017,7 @@ public abstract class FigEdgeModelElement
             if (newDest != null)
                 newDestFig = getLayer().presentationFor(newDest);
             if (newSourceFig == null || newDestFig == null) {
-                removeFromDiagram();
+                removeFromDiagramImpl();
                 return false;
             }
             if (newSourceFig != null && newSourceFig != currentSourceFig) {

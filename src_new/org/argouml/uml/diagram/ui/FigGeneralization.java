@@ -189,7 +189,7 @@ public class FigGeneralization extends FigEdgeModelElement {
             // or parent.
             if (subType == null || superType == null) {
                 // TODO: We should warn the user we have removed something - tfm
-                removeFromDiagram();
+                removeFromDiagramImpl();
         	return;
             }
         } else if (own != null) {
