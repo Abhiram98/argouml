@@ -108,16 +108,16 @@ public class UMLAddDialog extends JPanel implements ActionListener {
      * names in the choices list and the selected list.
      *
      * @param choices A vector with the choices a user has.
-     * @param selected A vector with allready preselected choices
+     * @param preselected A vector with allready preselected choices
      * @param title The title of the dialog
      * @param multiselectAllowed True if the user may select multiple choices
      * @param exclusive True if choices in the selected list may not
      *                  appear in the choices list. If true preselected
      *                  choices are removed from the choices list.
      */
-    public UMLAddDialog(Vector choices, Vector selected, String title,
-			boolean multiselectAllowed, boolean exclusive) {
-	this(choices, selected, title, new UMLListCellRenderer2(true),
+    public UMLAddDialog(Vector choices, Vector preselected, String title,
+						boolean multiselectAllowed, boolean exclusive) {
+	this(choices, preselected, title, new UMLListCellRenderer2(true),
 	     multiselectAllowed, exclusive);
     }	
 	
@@ -125,7 +125,7 @@ public class UMLAddDialog extends JPanel implements ActionListener {
      * Constructs a UMLAddDialog with a given UMLListCellRenderer. 
      *
      * @param choices A vector with the choices a user has.
-     * @param selected A vector with allready preselected choices
+     * @param preselected A vector with allready preselected choices
      * @param title The title of the dialog
      * @param renderer The cellrenderer of the choices list and the
      * selected list
@@ -134,25 +134,25 @@ public class UMLAddDialog extends JPanel implements ActionListener {
      * appear in the choices list. If true preselected choices are
      * removed from the choices list.
      */
-    public UMLAddDialog(Vector choices, Vector selected, String title,
-			ListCellRenderer renderer,
-			boolean multiselectAllowed, boolean exclusive) {
+    public UMLAddDialog(Vector choices, Vector preselected, String title,
+						ListCellRenderer renderer,
+						boolean multiselectAllowed, boolean exclusive) {
 	if (choices == null) {
 	    throw new IllegalArgumentException("There should allways be choices in UMLAddDialog");
 	}
-	if (exclusive && selected != null && !selected.isEmpty()) {
-	    choices.removeAll(selected);
+	if (exclusive && preselected != null && !preselected.isEmpty()) {
+	    choices.removeAll(preselected);
 	}
 	_choices = choices;
-	_preSelected = selected;
+	_preSelected = preselected;
 	_selected = new Vector();
 	if (title != null) {
 	    _title = title;
 	} else {
 	    _title = "";
 	}
-	if (selected != null) {
-	    _selected.addAll(selected);
+	if (preselected != null) {
+	    _selected.addAll(preselected);
 	}
 		
 	setLayout(new BorderLayout());
