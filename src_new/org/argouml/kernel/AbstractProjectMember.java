@@ -51,7 +51,7 @@ public abstract class AbstractProjectMember implements ProjectMember {
     }
 
     /**
-     * In contrast to {@link #getName} returns the member's name without the
+     * In contrast to {@link #getZipName} returns the member's name without the
      * prepended name of the project. This is the name that
      * {@link Project#findMemberByName} goes by.
      *
@@ -78,7 +78,7 @@ public abstract class AbstractProjectMember implements ProjectMember {
      *
      * @return the member's name including the project's base name
      */
-    public String getName() {
+    public String getZipName() {
         if (name == null)
             return null;
         

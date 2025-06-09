@@ -32,7 +32,7 @@ package org.argouml.kernel;
  */
 public interface ProjectMember {
     /**
-     * In contrast to {@link #getName} returns the member's name without the
+     * In contrast to {@link #getZipName} returns the member's name without the
      * prepended name of the project. This is the name that
      * {@link Project#findMemberByName} goes by.
      *
@@ -49,7 +49,7 @@ public interface ProjectMember {
      *
      * @return the member's name including the project's base name
      */
-    public abstract String getName();
+    public abstract String getZipName();
 
     /**
      * @return a short string defining the member type. 
