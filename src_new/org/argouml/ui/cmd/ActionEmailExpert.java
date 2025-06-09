@@ -85,9 +85,9 @@ public class ActionEmailExpert extends ToDoItemAction {
     }
 
     /**
-     * @see org.argouml.ui.cmd.ToDoItemAction#shouldBeEnabled(java.lang.Object)
+     * @see org.argouml.ui.cmd.ToDoItemAction#isEnabled(java.lang.Object)
      */
-    public boolean shouldBeEnabled(Object target) {
+    public boolean isEnabled(Object target) {
         return getRememberedTarget() != null
             && getRememberedTarget() instanceof ToDoItem;
     }

@@ -54,14 +54,14 @@ abstract class ToDoItemAction extends UMLAction {
 	}
 
 	rememberedTarget = target;
-	setEnabled(shouldBeEnabled(target));
+	setEnabled(isEnabled(target));
     }
 
     /**
      * @param target the current target
      * @return true if the action icon should be enabled (i.e. not downlighted)
      */
-    public boolean shouldBeEnabled(Object target) {
+    public boolean isEnabled(Object target) {
 	return target instanceof ToDoItem;
     }
 }
