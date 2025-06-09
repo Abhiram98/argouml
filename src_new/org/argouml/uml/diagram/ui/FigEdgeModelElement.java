@@ -739,7 +739,7 @@ public abstract class FigEdgeModelElement
 
         // Update attached node figures
         // TODO: Presumably this should only happen on a add or remove event
-        updateClassifiers();
+        determineFigNodes();
     }
     
     /**
@@ -1018,7 +1018,7 @@ public abstract class FigEdgeModelElement
      *
      * @return boolean whether or not the update was sucessful
      */
-    protected boolean updateClassifiers() {
+    protected boolean determineFigNodes() {
         Object owner = getOwner();
         if (owner == null || getLayer() == null) {
             LOG.error("The FigEdge has no owner or its layer is null");
