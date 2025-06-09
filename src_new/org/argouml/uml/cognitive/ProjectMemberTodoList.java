@@ -63,7 +63,7 @@ public class ProjectMemberTodoList extends AbstractProjectMember {
     }
 
     /**
-     * @see org.argouml.kernel.AbstractProjectMember#getFileExtension()
+     * @see org.argouml.kernel.AbstractProjectMember#getZipFileExtension()
      */
     public String getFileExtension() {
         return TO_DO_EXT;

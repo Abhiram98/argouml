@@ -66,8 +66,8 @@ public abstract class AbstractProjectMember implements ProjectMember {
         if (name.length() > 0)
             s += "_" + name;
         
-        if (!s.endsWith(getFileExtension()))
-            s += getFileExtension();
+        if (!s.endsWith(getZipFileExtension()))
+            s += getZipFileExtension();
 
         System.out.println("Returning members name as " + s);
         return s;
@@ -96,10 +96,10 @@ public abstract class AbstractProjectMember implements ProjectMember {
             }
         }
         
-        if (name.endsWith(getFileExtension())) {
+        if (name.endsWith(getZipFileExtension())) {
             name = 
                 name.substring(0,
-                        name.length() - getFileExtension().length());
+                        name.length() - getZipFileExtension().length());
         }
     }
 
@@ -112,7 +112,7 @@ public abstract class AbstractProjectMember implements ProjectMember {
     /**
      * @return the file extension string
      */
-    public abstract String getFileExtension();
+    public abstract String getZipFileExtension();
 
     ////////////////////////////////////////////////////////////////
     // actions

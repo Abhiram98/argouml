@@ -85,7 +85,7 @@ public class ProjectMemberDiagram extends AbstractProjectMember {
         return MEMBER_TYPE;
     }
     /**
-     * @see org.argouml.kernel.AbstractProjectMember#getFileExtension()
+     * @see org.argouml.kernel.AbstractProjectMember#getZipFileExtension()
      */
     public String getFileExtension() {
         return FILE_EXT;
