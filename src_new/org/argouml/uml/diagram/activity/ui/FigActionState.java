@@ -84,7 +84,7 @@ public class FigActionState extends FigStateVertex {
 
         //setBlinkPorts(false); //make port invisble unless mouse enters
         Rectangle r = getBounds();
-        setBounds(r.x, r.y, r.width, r.height);
+        setBoundsInternal(r.x, r.y, r.width, r.height);
     }
 
     /**
@@ -133,7 +133,7 @@ public class FigActionState extends FigStateVertex {
      * Override setBounds to keep shapes looking right
      * @see org.tigris.gef.presentation.Fig#setBounds(int, int, int, int)
      */
-    public void setBounds(int x, int y, int w, int h) {
+    public void setBoundsInternal(int x, int y, int w, int h) {
         if (getNameFig() == null) return;
         Rectangle oldBounds = getBounds();
 
