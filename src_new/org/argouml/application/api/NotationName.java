@@ -55,7 +55,7 @@ public interface NotationName {
 
     /** Returns the text string stored in the configuration
      *  for this notation.  This string is used to determine
-     *  notation equality in {@link #equals(NotationName)}.
+     *  notation equality in {@link #sameNotationAs(NotationName)}.
      *
      *  This should incorporate both the name and the version if one
      *  exists.
@@ -77,5 +77,5 @@ public interface NotationName {
      * @param notationName to compare
      * @return boolean indicating equality or inequality.
      */
-    boolean equals(NotationName notationName);
+    boolean sameNotationAs(NotationName notationName);
 }

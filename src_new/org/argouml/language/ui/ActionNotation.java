@@ -108,7 +108,7 @@ public class ActionNotation extends UMLAction
                 }
                 mi.addActionListener(this);
                 b.add(mi);
-                mi.setSelected(dflt.equals(nn));
+                mi.setSelected(dflt.sameNotationAs(nn));
                 menu.add(mi);
             }
         }

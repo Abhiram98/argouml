@@ -104,7 +104,7 @@ public class NotationProviderFactory
         while (iterator.hasNext()) {
             NotationProvider2 np = (NotationProvider2) iterator.next();
 	    LOG.debug ("Checking " + np + ", " + np.getNotation());
-	    if (np.getNotation().equals(n)) {
+	    if (np.getNotation().sameNotationAs(n)) {
 	        LOG.debug ("found provider " + np);
 	        return np;
 	    }

@@ -420,7 +420,7 @@ public class ClassGenerationDialog
 			    cls)) {
                         checked[j].add(cls);
 		    } else if (
-                        ((NotationName) languages.get(j)).equals(
+                        ((NotationName) languages.get(j)).sameNotationAs(
                             Notation.getDefaultNotation())) {
                         checked[j].add(cls);
                     }

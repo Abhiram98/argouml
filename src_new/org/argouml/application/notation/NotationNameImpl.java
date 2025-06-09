@@ -224,9 +224,9 @@ public class NotationNameImpl
     }
 
     /**
-     * @see org.argouml.application.api.NotationName#equals(org.argouml.application.api.NotationName)
+     * @see org.argouml.application.api.NotationName#sameNotationAs(org.argouml.application.api.NotationName)
      */
-    public boolean equals(NotationName nn) {
+    public boolean sameNotationAs(NotationName nn) {
         return this.getConfigurationValue().equals(nn.getConfigurationValue());
     }
 
