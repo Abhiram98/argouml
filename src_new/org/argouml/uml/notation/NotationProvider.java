@@ -92,14 +92,14 @@ public abstract class NotationProvider {
      * for the given modelelement to the given listener.
      * 
      * @param listener the given listener
-     * @param modelElement the modelelement that we provide 
+     * @param element the modelelement that we provide
      * notation for
      */
     public void addListener(PropertyChangeListener listener, 
-            Object modelElement) {
+            Object element) {
         Model.getPump().addModelEventListener(
-                listener, 
-                modelElement, 
+                listener,
+                element,
                 "name");
     }
     
@@ -107,14 +107,14 @@ public abstract class NotationProvider {
      * Remove the listeners registered before.
      * 
      * @param listener the given listener
-     * @param modelElement the modelelement that we provide 
+     * @param element the modelelement that we provide
      * notation for
      */
     public void removeListener(PropertyChangeListener listener, 
-            Object modelElement) {
+            Object element) {
         Model.getPump().removeModelEventListener(
-                listener, 
-                modelElement, 
+                listener,
+                element,
                 "name");
     }
     
