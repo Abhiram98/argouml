@@ -63,9 +63,9 @@ public class UMLSearchableComboBox extends UMLEditableComboBox {
      * MModelelement, the name should start with the item (which is a String).
      * Otherwise the text that is shown in the combobox should start with the
      * text. As the element is found, this is made to the selected item.
-     * @see org.argouml.uml.ui.UMLEditableComboBox#doIt(java.lang.Object)
+     * @see org.argouml.uml.ui.UMLEditableComboBox#doOnEdit(java.lang.Object)
      */
-    protected void doIt(Object item) {
+    protected void doOnEdit(Object item) {
         String text = (String) item;
         ComboBoxModel model = getModel();
         for (int i = 0; i < model.getSize(); i++) {
