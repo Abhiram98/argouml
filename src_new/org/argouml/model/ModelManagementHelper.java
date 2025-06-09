@@ -59,7 +59,7 @@ public interface ModelManagementHelper {
      * @param type is the class kind
      * @return Collection
      */
-    Collection getAllModelElementsOfKind(Object type);
+    Collection getAllModelElementsOfKindWithModel(Object type);
 
     /**
      * Returns all modelelements found in this namespace and its children

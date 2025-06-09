@@ -52,7 +52,7 @@ public class UMLReceptionSignalComboBoxModel extends UMLComboBoxModel2 {
             Object rec = /*(MReception)*/ target;
             removeAllElements();
             setElements(Model.getModelManagementHelper()
-                    .getAllModelElementsOfKind((Class) ModelFacade.SIGNAL));
+                    .getAllModelElementsOfKindWithModel((Class) ModelFacade.SIGNAL));
             setSelectedItem(ModelFacade.getSignal(rec));
         }
 

@@ -159,7 +159,7 @@ class ModelManagementHelperImpl implements ModelManagementHelper {
      * @param type is the class kind
      * @return Collection
      */
-    public Collection getAllModelElementsOfKind(Object type) {
+    public Collection getAllModelElementsOfKindWithModel(Object type) {
         Class kind = (Class) type;
         if (kind == null) {
             return Collections.EMPTY_LIST;

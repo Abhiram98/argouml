@@ -56,7 +56,7 @@ public class UMLFeatureOwnerComboBoxModel extends UMLComboBoxModel2 {
      */
     protected void buildModelList() {
         setElements(Model.getModelManagementHelper()
-                .getAllModelElementsOfKind(ModelFacade.CLASSIFIER));
+                .getAllModelElementsOfKindWithModel(ModelFacade.CLASSIFIER));
     }
 
     /**

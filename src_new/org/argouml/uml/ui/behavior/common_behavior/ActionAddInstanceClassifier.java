@@ -76,7 +76,7 @@ public class ActionAddInstanceClassifier extends AbstractActionAddModelElement {
         Vector ret = new Vector();
         if (getTarget() != null) {
             ret.addAll(Model.getModelManagementHelper()
-                    .getAllModelElementsOfKind(choiceClass));
+                    .getAllModelElementsOfKindWithModel(choiceClass));
         }
         return ret;
     }

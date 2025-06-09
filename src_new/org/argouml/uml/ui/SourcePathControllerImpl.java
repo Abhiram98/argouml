@@ -107,7 +107,7 @@ public class SourcePathControllerImpl implements SourcePathController {
      */
     public Collection getAllModelElementsWithSourcePath() {
         Collection elems =
-            Model.getModelManagementHelper().getAllModelElementsOfKind(
+            Model.getModelManagementHelper().getAllModelElementsOfKindWithModel(
                 ModelFacade.MODELELEMENT);
 
         ArrayList mElemsWithSrcPath = new ArrayList();

@@ -55,7 +55,7 @@ public class UMLExtendBaseComboBoxModel extends UMLComboBoxModel2 {
         Object extend = /*(MExtend)*/ getTarget();
         if (extend == null) return;
         setElements(Model.getModelManagementHelper()
-                .getAllModelElementsOfKind((Class) ModelFacade.USE_CASE));
+                .getAllModelElementsOfKindWithModel((Class) ModelFacade.USE_CASE));
         if (ModelFacade.getExtension(extend) != null) {
             removeElement(ModelFacade.getExtension(extend));
         }

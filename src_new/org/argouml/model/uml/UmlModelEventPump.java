@@ -204,7 +204,7 @@ public final class UmlModelEventPump implements MElementListener {
         // the model modelClass = formatClass(modelClass);
         Collection col =
             Model.getModelManagementHelper()
-	        .getAllModelElementsOfKind(modelClass);
+	        .getAllModelElementsOfKindWithModel(modelClass);
 
         if (col == Collections.EMPTY_LIST) {
             col = new ArrayList();
@@ -343,7 +343,7 @@ public final class UmlModelEventPump implements MElementListener {
         //modelClass = formatClass(modelClass);
         Iterator it =
             Model.getModelManagementHelper()
-	        .getAllModelElementsOfKind(modelClass)
+	        .getAllModelElementsOfKindWithModel(modelClass)
 	            .iterator();
         while (it.hasNext()) {
             MBase base = (MBase) it.next();

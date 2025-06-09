@@ -62,7 +62,7 @@ public class ActionAddAssociationSpecification
         Vector ret = new Vector();
         if (getTarget() != null) {
             ret.addAll(Model.getModelManagementHelper()
-                .getAllModelElementsOfKind(ModelFacade.CLASSIFIER));
+                .getAllModelElementsOfKindWithModel(ModelFacade.CLASSIFIER));
         }
         return ret;
     }
