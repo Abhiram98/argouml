@@ -180,7 +180,7 @@ public final class ProjectBrowser
     /**
      * The title of this frame without any extending * to indicate save status.
      */
-    private String title = "";
+    private String titleArg = "";
     
     /**
      * The action to redo the last undone action.
@@ -517,20 +517,20 @@ public final class ProjectBrowser
      * setTitle method by displaying an asterisk to signify save status
      * @see java.awt.Frame#setTitle(java.lang.String)
      */
-    final public void setTitle(final String title) {
-        this.title = title;
+    final public void setTitle(final String titleArg) {
+        this.titleArg = titleArg;
         String changeIndicator = "";
         if (ActionSaveProject.getInstance().isEnabled()) {
             changeIndicator = " *";
         }
-        super.setTitle(title + changeIndicator);
+        super.setTitle(titleArg + changeIndicator);
     }
 
     /**
      * Return the title of the frame that was set with setTitle.
      */
     final public String getTitle() {
-        return title;
+        return titleArg;
     }
 
     final public void buildTitle(final String title) {
@@ -555,7 +555,7 @@ public final class ProjectBrowser
      * the curreny save action enabled status.
      */
     public void showSaveIndicator() {
-        setTitle(title);
+        setTitle(titleArg);
     }
     
     /**
