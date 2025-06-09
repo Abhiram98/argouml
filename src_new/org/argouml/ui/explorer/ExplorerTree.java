@@ -99,7 +99,7 @@ public class ExplorerTree
 
         this.setModel(new ExplorerTreeModel(ProjectManager.getManager()
 			                    .getCurrentProject(), this));
-        this.addMouseListener(new NavigatorMouseListener(this));
+        this.addMouseListener(new ExplorerMouseListener(this));
         this.addTreeSelectionListener(new NavigationTreeSelectionListener());
         this.addTreeWillExpandListener(new ExplorerTreeWillExpandListener());
         this.addTreeExpansionListener(new ExplorerTreeExpansionListener());
@@ -116,11 +116,11 @@ public class ExplorerTree
      * Listens to mouse events coming from the *JTree*,
      * on right click, brings up the pop-up menu.
      */
-    class NavigatorMouseListener extends MouseAdapter {
+    class ExplorerMouseListener extends MouseAdapter {
 
         private JTree mLTree;
 
-        public NavigatorMouseListener(JTree newtree) {
+        public ExplorerMouseListener(JTree newtree) {
             super();
             mLTree = newtree;
         }
