@@ -56,7 +56,7 @@ public class PropPanelCallEvent extends PropPanelEvent {
 
         // TODO: make the next list into a scrollbox (issue 2288)
         JList operationList =
-	    new UMLLinkedList(new UMLCallEventOperationListModel());
+	    new UMLLinkedList(new UMLCallEventOperationComboBoxModel());
         addField(Translator.localize("label.operations"),
 		 new JScrollPane(operationList));
         addButton(new PropPanelButton2(new ActionNewParameter(),

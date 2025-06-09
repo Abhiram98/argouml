@@ -33,14 +33,14 @@ import org.argouml.uml.ui.UMLModelElementListModel2;
  * @since Dec 14, 2002
  * @author jaap.branderhorst@xs4all.nl
  */
-public class UMLCallEventOperationListModel extends UMLModelElementListModel2 {
+public class UMLCallEventOperationComboBoxModel extends UMLModelElementListModel2 {
 
 
 
     /**
      * Constructor for UMLCallEventOperationListModel.
      */
-    public UMLCallEventOperationListModel() {
+    public UMLCallEventOperationComboBoxModel() {
         super("operation");
     }
 
