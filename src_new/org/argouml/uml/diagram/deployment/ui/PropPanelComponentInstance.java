@@ -125,7 +125,7 @@ implements ItemListener, DocumentListener {
     }
 
     if (coi.getClassifiers() != null) { 
-      String base = ""; 
+      String baseStr = "";
       Collection classifiers = coi.getClassifiers(); 
       Iterator it = classifiers.iterator(); 
       while (it.hasNext()) { 
@@ -133,11 +133,11 @@ implements ItemListener, DocumentListener {
         if (o != null && (o instanceof MClassifier)) { 
           MClassifier cls = (MClassifier) o; 
           if (cls != null) { 
-            base = cls.getName(); 
+            baseStr = cls.getName();
           } 
         } 
       } 
-      _baseField.setText(base);         
+      _baseField.setText(baseStr);
     }  
     else { 
       _baseField.setText(null); 
