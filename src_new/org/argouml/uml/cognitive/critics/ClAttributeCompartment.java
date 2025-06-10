@@ -82,10 +82,10 @@ public class ClAttributeCompartment implements Clarifier {
 		return;
 	    }
 
-	    FigGroup fg = fc.getAttributesFig();
-	    int left  = fg.getX() + 6;
-	    int height = fg.getY() + fg.getHeight() - 5;
-	    int right = fg.getX() + fg.getWidth() - 6;
+	    FigGroup fr = fc.getAttributesFig();
+	    int left  = fr.getX() + 6;
+	    int height = fr.getY() + fr.getHeight() - 5;
+	    int right = fr.getX() + fr.getWidth() - 6;
 	    g.setColor(Color.red);
 	    int i = left;
 	    while (true) {
