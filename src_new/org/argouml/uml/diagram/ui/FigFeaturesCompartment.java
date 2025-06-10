@@ -339,7 +339,7 @@ public abstract class FigFeaturesCompartment extends FigCompartment {
     /**
      * Create a new feature.
      */
-    public abstract void createFeature();
+    public abstract void createModelElement();
 
     /**
      * Fig representing separator for compartment.

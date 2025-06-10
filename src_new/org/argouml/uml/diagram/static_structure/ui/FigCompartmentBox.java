@@ -190,7 +190,7 @@ public abstract class FigCompartmentBox extends FigNodeModelElement {
         if (!(fg instanceof FigFeaturesCompartment)) {
             return;
         }
-        ((FigFeaturesCompartment) fg).createFeature();
+        ((FigFeaturesCompartment) fg).createModelElement();
         List figList = fg.getFigs();
         CompartmentFigText ft =
             (CompartmentFigText) figList.get(figList.size() - 1);

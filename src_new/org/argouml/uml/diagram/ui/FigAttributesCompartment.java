@@ -84,7 +84,7 @@ public class FigAttributesCompartment extends FigFeaturesCompartment {
     /*
      * @see org.argouml.uml.diagram.ui.FigFeaturesCompartment#createFeature()
      */
-    public void createFeature() {
+    public void createModelElement() {
         Object classifier = getGroup().getOwner();
         Project project = ProjectManager.getManager().getCurrentProject();
         Object intType = project.findType("int");

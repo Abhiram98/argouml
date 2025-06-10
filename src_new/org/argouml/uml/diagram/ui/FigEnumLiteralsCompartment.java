@@ -76,7 +76,7 @@ public class FigEnumLiteralsCompartment extends FigFeaturesCompartment {
      * needs this name because that's what FigNodeModelElement and
      * FigClassifierBox expect. - tfm
      *      
-     * @see org.argouml.uml.diagram.ui.FigFeaturesCompartment#createFeature()
+     * @see org.argouml.uml.diagram.ui.FigFeaturesCompartment#createModelElement()
      */
     public void createFeature() {
         Object enumeration = getGroup().getOwner();
