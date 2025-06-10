@@ -37,7 +37,6 @@ import com.sun.java.swing.tree.*;
 import com.sun.java.swing.preview.*;
 import com.sun.java.swing.preview.filechooser.*;
 
-import uci.util.*;
 import uci.gef.*;
 import uci.graph.*;
 import uci.argo.kernel.*;
@@ -49,9 +48,6 @@ import uci.uml.Behavioral_Elements.Use_Cases.*;
 import uci.uml.Behavioral_Elements.Collaborations.*;
 import uci.uml.Model_Management.*;
 import uci.uml.visual.*;
-import uci.uml.generate.*;
-import uci.uml.xmi.*;
-import uci.uml.ocl.*;
 
 public class Actions {
 
@@ -109,7 +105,7 @@ public class Actions {
   //public static UMLAction Package = new ActionPackage();
   //public static UMLAction Instance = new ActionInstance();
   public static UMLAction Attr = new ActionAttr();
-  public static UMLAction Oper = new ActionOper();
+  public static UMLAction Oper = new ActionAddOperation();
   public static UMLAction Message = new ActionMessage();
   public static UMLAction InternalTransition = new ActionInternalTransition();
 
@@ -1201,11 +1197,11 @@ class ActionAttr extends UMLChangeAction {
   }
 } /* end class ActionAttr */
 
-class ActionOper extends UMLChangeAction {
+class ActionAddOperation extends UMLChangeAction {
   // needs-more-work: should be part of java binding or common elements
   public static DataType VOID_TYPE = new DataType("void");
 
-  public ActionOper() { super("Operation"); }
+  public ActionAddOperation() { super("Operation"); }
 
   public void actionPerformed(ActionEvent ae) {
     ProjectBrowser pb = ProjectBrowser.TheInstance;
