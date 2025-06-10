@@ -68,11 +68,11 @@ class DiagramMemberFilePersister extends MemberFilePersister {
     /**
      * @see org.argouml.xml.argo.MemberFilePersister#load(java.util.Map)
      */
-    public void load(Map attribs) throws SAXException {
-        this.attributes = attribs;
+    public void load(Map instance) throws SAXException {
+        this.attributes = instance;
         try {
             inputStream =
-                new XmlInputStream(url.openStream(), "member", attribs, true);
+                new XmlInputStream(url.openStream(), "member", instance, true);
             PGMLParser.getInstance().setOwnerRegistry(project.getUUIDRefs());
             ArgoDiagram d =
                     (ArgoDiagram) PGMLParser.getInstance().readDiagram(
