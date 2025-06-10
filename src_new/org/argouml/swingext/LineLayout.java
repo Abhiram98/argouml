@@ -65,7 +65,7 @@ public abstract class LineLayout implements LayoutManager2 {
     public Dimension preferredLayoutSize(Container parent) {
         int nComps = parent.getComponentCount();
         Dimension preferredSize = new Dimension(0, 0);
-        int gap = 0;
+        int myGap = 0;
         for (int i = 0; i < nComps; i++) {
             Component comp = parent.getComponent(i);
             if (comp.isVisible()) {
@@ -73,8 +73,8 @@ public abstract class LineLayout implements LayoutManager2 {
 		    _orientation.addLength(preferredSize,
 					   _orientation
 					   .getLength(comp.getPreferredSize())
-					   + gap);
-                gap = _gap;
+					   + myGap);
+                myGap = _gap;
                 if (_orientation.getBreadth(comp.getPreferredSize())
 		    > _orientation.getBreadth(preferredSize))
 		{
