@@ -303,9 +303,9 @@ public class SelectionActionState extends SelectionWButtons {
     return mgm.connect(cls, newCls, MTransition.class);
   }
 
-  public Object addIncomingTrans(MutableGraphModel mgm, MStateVertex cls,
+  public Object addIncomingTrans(MutableGraphModel mgm, MStateVertex newNode,
 			    MStateVertex newCls) {
-    return mgm.connect(newCls, cls, MTransition.class);
+    return mgm.connect(newCls, newNode, MTransition.class);
   }
 
   ////////////////////////////////////////////////////////////////
