@@ -206,9 +206,9 @@ public class TabDiagram
         setTarget(_target);
     }
 
-    public boolean shouldBeEnabled(Object target) {
+    public boolean shouldBeEnabled(Object newTarget) {
 
-        if (target instanceof UMLDiagram) {
+        if (newTarget instanceof UMLDiagram) {
             _shouldBeEnabled = true;
         } else {
             _shouldBeEnabled = false;
