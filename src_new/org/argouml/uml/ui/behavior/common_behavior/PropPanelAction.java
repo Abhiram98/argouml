@@ -55,7 +55,7 @@ public abstract class PropPanelAction extends PropPanelModelElement {
 
     private JScrollPane argumentsScroll;
 
-    private UMLExpressionModel2 expressionModel;
+    private UMLExpressionModel2 scriptModel;
 
     private UMLExpressionModel2 recurrenceModel;
 
@@ -114,7 +114,7 @@ public abstract class PropPanelAction extends PropPanelModelElement {
     public JScrollPane getExpressionScroll() {
         if (expressionScroll == null) {
             UMLExpressionBodyField field = new UMLExpressionBodyField(
-                    expressionModel, true);
+                    scriptModel, true);
             field.setRows(3);
             expressionScroll = new JScrollPane(field);
         }
@@ -123,7 +123,7 @@ public abstract class PropPanelAction extends PropPanelModelElement {
 
     public UMLExpressionLanguageField getLanguageField() {
         if (languageField == null) {
-            languageField = new UMLExpressionLanguageField(expressionModel,
+            languageField = new UMLExpressionLanguageField(scriptModel,
                     true);
         }
         return languageField;
