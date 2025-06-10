@@ -1297,12 +1297,12 @@ public class ModelFacade {
      * @param handle
      * @return Collection
      */
-    public static Collection getIncomings(Object stateVertex) {
-        if (isAStateVertex(stateVertex)) {
-            return ((MStateVertex) stateVertex).getIncomings();
+    public static Collection getIncomings(Object handle) {
+        if (isAStateVertex(handle)) {
+            return ((MStateVertex) handle).getIncomings();
         }
         throw new IllegalArgumentException(
-					   "Unrecognized object " + stateVertex);
+					   "Unrecognized object " + handle);
     }
     
     /**
