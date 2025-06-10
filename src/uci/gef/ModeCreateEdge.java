@@ -33,7 +33,7 @@ package uci.gef;
 
 import java.awt.*;
 import java.awt.event.MouseEvent;
-import uci.util.*;
+
 import uci.graph.*;
 
 /** A Mode to interpret user input while creating an edge.  Basically
@@ -94,11 +94,11 @@ public class ModeCreateEdge extends ModeCreate {
    *  The mousePressed event is sent via ModeSelect. */
   public void mousePressed(MouseEvent me) {
     int x = me.getX(), y = me.getY();
-    Editor _editor = Globals.curEditor();
-    Fig underMouse = _editor.hit(x, y);
+    Editor ce = Globals.curEditor();
+    Fig underMouse = ce.hit(x, y);
     if (underMouse == null) { 
       //System.out.println("bighit");
-        underMouse = _editor.hit(x-16, y-16, 32, 32); 
+        underMouse = ce.hit(x-16, y-16, 32, 32);
     }
     if (underMouse == null) { done(); me.consume(); return; }
     if (!(underMouse instanceof FigNode)) { done(); me.consume(); return; }
