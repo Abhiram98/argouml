@@ -102,7 +102,7 @@ public class FigClassifierRole extends FigNodeModelElement
     /**
      * The defaultwidth of the object rectangle.
      */
-    public static final int DEFAULT_WIDTH = 3 * DEFAULT_HEIGHT / 2;
+    public static final int MIN_HEAD_WIDTH = 3 * DEFAULT_HEIGHT / 2;
 
     /**
      * The filled box for the object box (object fig without lifeline).
@@ -146,19 +146,19 @@ public class FigClassifierRole extends FigNodeModelElement
             new FigRect(
                 0,
                 0,
-                DEFAULT_WIDTH,
+                    MIN_HEAD_WIDTH,
                 DEFAULT_HEIGHT,
                 Color.black,
                 Color.white);
         headFig.setFilled(true);
         headFig.setLineWidth(1);
-        getStereotypeFig().setBounds(DEFAULT_WIDTH / 2,
+        getStereotypeFig().setBounds(MIN_HEAD_WIDTH / 2,
 				     ROWHEIGHT + ROWDISTANCE,
 				     0,
 				     0);
         getStereotypeFig().setFilled(false);
         getStereotypeFig().setLineWidth(0);
-        setNameFig(new FigText(DEFAULT_WIDTH / 2,
+        setNameFig(new FigText(MIN_HEAD_WIDTH / 2,
 			       2 * ROWDISTANCE + STEREOHEIGHT + ROWHEIGHT,
 			       0,
 			       0,
@@ -171,9 +171,9 @@ public class FigClassifierRole extends FigNodeModelElement
         getNameFig().setLineWidth(0);
         lifeLine =
             new FigLine(
-                DEFAULT_WIDTH / 2,
+                MIN_HEAD_WIDTH / 2,
                 DEFAULT_HEIGHT,
-                DEFAULT_WIDTH / 2,
+                MIN_HEAD_WIDTH / 2,
                 1000,
                 Color.black);
         lifeLine.setDashed(true);
