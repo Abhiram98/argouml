@@ -55,19 +55,19 @@ public class OperationCodePiece extends NamedCodePiece
     /**
        Constructor.
 
-       @param javadocDef The code piece for the javadoc.
+       @param javadoc The code piece for the javadoc.
        @param operationDef The code piece this operation represents.
        @param name The name of the operation.
     */
-    public OperationCodePiece(CodePiece javadocDef,
+    public OperationCodePiece(CodePiece javadoc,
                               CodePiece operationDef,
                               String name)
     {
 	this.name = name;
 	fullyQualifiedTypeNames =
 	    (operationDef.getText().toString().indexOf('.') != -1);
-	if (javadocDef != null) {
-	    CompositeCodePiece cp = new CompositeCodePiece(javadocDef);
+	if (javadoc != null) {
+	    CompositeCodePiece cp = new CompositeCodePiece(javadoc);
 	    cp.add(operationDef);
 	    this.operationDef = cp;
 	}
