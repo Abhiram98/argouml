@@ -27,14 +27,11 @@ package org.argouml.persistence;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.StringTokenizer;
 
 import javax.swing.event.EventListenerList;
 
 import org.apache.log4j.Logger;
-import org.argouml.model.UmlException;
 
 
 /**
@@ -87,18 +84,18 @@ public class XmiInputStream extends BufferedInputStream {
     /**
      * Construct a new XmlInputStream.
      *
-     * @param in the input stream to wrap.
+     * @param inputStream the input stream to wrap.
      * @param theTag the tag name from which to start reading
      * @param theLength the expected length of the input stream
      * @param theEventSpacing the number of characers to read before
      *        firing a progress event.
      */
     public XmiInputStream(
-            InputStream in,
+            InputStream inputStream,
             XmiExtensionParser xmlExtensionParser,
             long theLength,
             long theEventSpacing) {
-        super(in);
+        super(inputStream);
         this.length = theLength;
         this.eventSpacing = theEventSpacing;
         this.xmlExtensionParser  = xmlExtensionParser;
