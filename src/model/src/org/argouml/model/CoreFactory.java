@@ -505,11 +505,11 @@ public interface CoreFactory extends Factory {
      *
      * @param classifier is the given classifier
      * @param model is the model to which the class belongs
-     * @param voidType the type of the return parameter
+     * @param returnType the type of the return parameter
      * @param propertyChangeListeners the listeners
      * @return the operation
      */
-    Object buildOperation(Object classifier, Object model, Object voidType,
+    Object buildOperation(Object classifier, Object model, Object returnType,
             Collection propertyChangeListeners);
 
     /**

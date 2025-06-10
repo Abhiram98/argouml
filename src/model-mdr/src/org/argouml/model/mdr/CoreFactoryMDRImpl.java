@@ -1115,7 +1115,7 @@ public class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
      *      java.lang.Object, java.lang.Object, java.util.Collection)
      */
     public Object buildOperation(Object classifier, Object model,
-            Object voidType, Collection propertyChangeListeners) {
+                                 Object returnType, Collection propertyChangeListeners) {
         if (!(classifier instanceof Classifier)) {
             throw new IllegalArgumentException("Handle is not a classifier");
         }
@@ -1139,7 +1139,7 @@ public class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
         oper.setConcurrency(CallConcurrencyKindEnum.CCK_SEQUENTIAL);
 
         Parameter returnParameter = (Parameter) buildParameter(oper, model,
-                voidType, propertyChangeListeners);
+                returnType, propertyChangeListeners);
         returnParameter.setKind(ParameterDirectionKindEnum.PDK_RETURN);
         returnParameter.setName("return");
         // we set the listeners to the figs here too it would be
