@@ -333,14 +333,14 @@ public class ExplorerPopup extends JPopupMenu {
     }
     
     private void addCreateModelElementAction(
-	        Collection actions,
+	        Collection menuItems,
 		Object metaType) {
 	List targets = TargetManager.getInstance().getTargets();
 	Object source = targets.get(0);
 	Object dest = targets.get(1);
 	if (Model.getUmlFactory().isConnectionValid(
 		    metaType, source, dest)) {
-	    actions.add(new ActionCreateModelElement(metaType, source, dest));
+	    menuItems.add(new ActionCreateModelElement(metaType, source, dest));
 	}
     }
 
