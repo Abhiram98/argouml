@@ -28,7 +28,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 import java.util.*;
 import uci.ui.*;
-import uci.util.*;
 
 /** This class handles painting and editing text Fig's in a
  *  LayerDiagram. Needs-More-Work: should eventually allow styled text
@@ -84,7 +83,7 @@ implements KeyListener {
   protected boolean _expandOnly = false;
 
   /** Text alignment can be JUSTIFY_LEFT, JUSTIFY_RIGHT, or JUSTIFY_CENTER. */
-  protected int _alignment;
+  protected int _justification;
 
   /** The current string to display. */
   protected String _curText;
@@ -118,7 +117,7 @@ implements KeyListener {
     _x = x; _y = y; _w = w; _h = h;
     _textColor = textColor;
     _font = new Font(familyName, Font.PLAIN, fontSize);
-    _alignment = JUSTIFY_CENTER;
+    _justification = JUSTIFY_CENTER;
     _curText = "";
   }
 
@@ -135,8 +134,8 @@ implements KeyListener {
     if (!super.OK()) return false;
     return _font != null && _lineSpacing > -20 && _topMargin >= 0 &&
       _botMargin >= 0 && _leftMargin >= 0 && _rightMargin >= 0 &&
-      (_alignment == JUSTIFY_LEFT || _alignment == JUSTIFY_CENTER ||
-       _alignment == JUSTIFY_RIGHT) && _textColor != null &&
+      (_justification == JUSTIFY_LEFT || _justification == JUSTIFY_CENTER ||
+       _justification == JUSTIFY_RIGHT) && _textColor != null &&
       _textFillColor != null;
   }
   ////////////////////////////////////////////////////////////////
@@ -147,9 +146,9 @@ implements KeyListener {
   public String alignmentByName() {
     // needs-more-work: index into static array?
     // return _AlignmentNames[_alignment];
-    if (_alignment == JUSTIFY_LEFT) return "Left";
-    else if (_alignment == JUSTIFY_CENTER) return "Center";
-    else if (_alignment == JUSTIFY_RIGHT) return "Right";
+    if (_justification == JUSTIFY_LEFT) return "Left";
+    else if (_justification == JUSTIFY_CENTER) return "Center";
+    else if (_justification == JUSTIFY_RIGHT) return "Right";
     System.out.println("internal error, unknown text alignment");
     return "Unknown";
   }
@@ -157,9 +156,9 @@ implements KeyListener {
   /** Set the text justification given one of these strings: Left,
    *  Center, or Right. */
   public void alignmentByName(String alignString) {
-    if (alignString.equals("Left")) _alignment = JUSTIFY_LEFT;
-    else if (alignString.equals("Center")) _alignment = JUSTIFY_CENTER;
-    else if (alignString.equals("Right")) _alignment = JUSTIFY_RIGHT;
+    if (alignString.equals("Left")) _justification = JUSTIFY_LEFT;
+    else if (alignString.equals("Center")) _justification = JUSTIFY_CENTER;
+    else if (alignString.equals("Right")) _justification = JUSTIFY_RIGHT;
     _fm = null;
   }
 
@@ -269,7 +268,7 @@ implements KeyListener {
 	String curLine = lines.nextToken();
 	//if (curLine.equals("\r")) continue;
 	int chunkW = _fm.stringWidth(curLine);
-	switch (_alignment) {
+	switch (_justification) {
 	case JUSTIFY_LEFT: break;
 	case JUSTIFY_CENTER: chunkX = _x + (_w - chunkW) / 2; break;
 	case JUSTIFY_RIGHT: chunkX = _x + _w - chunkW - _rightMargin; break;
@@ -287,7 +286,7 @@ implements KeyListener {
       String curLine = lines.nextToken();
       //if (curLine.equals("\r")) continue;
       int chunkW = _fm.stringWidth(curLine);
-      switch (_alignment) {
+      switch (_justification) {
       case JUSTIFY_LEFT: break;
       case JUSTIFY_CENTER: chunkX = _x + ( _w - chunkW ) / 2; break;
       case JUSTIFY_RIGHT: chunkX = _x + _w  - chunkW; break;
@@ -359,7 +358,7 @@ implements KeyListener {
     int overallH = (_lineHeight + _lineSpacing) * numLines +
       _topMargin + _botMargin + maxDescent;
     overallW = Math.max(MIN_TEXT_WIDTH, overallW + _leftMargin + _rightMargin);
-    switch (_alignment) {
+    switch (_justification) {
     case JUSTIFY_LEFT: break;
     case JUSTIFY_CENTER: if (_w < overallW) _x -= (overallW - _w) / 2; break;
     case JUSTIFY_RIGHT: if (_w < overallW) _x -= (overallW - _w); break;
