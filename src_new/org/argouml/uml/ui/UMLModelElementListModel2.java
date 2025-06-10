@@ -245,11 +245,11 @@ public abstract class UMLModelElementListModel2
      * the model from the element listener list of the target. If the new target
      * is instanceof MBase, the model is added as element listener to the new 
      * target.
-     * @param target
+     * @param theNewTarget
      */
-    public void setTarget(Object target) {
-        target = target instanceof Fig ? ((Fig) target).getOwner() : target;
-        if (ModelFacade.isABase(target) || ModelFacade.isADiagram(target)) {
+    public void setTarget(Object theNewTarget) {
+        theNewTarget = theNewTarget instanceof Fig ? ((Fig) theNewTarget).getOwner() : theNewTarget;
+        if (ModelFacade.isABase(theNewTarget) || ModelFacade.isADiagram(theNewTarget)) {
             if (ModelFacade.isABase(_target)) {
                 UmlModelEventPump.getPump()
 		    .removeModelEventListener(this,
@@ -257,8 +257,8 @@ public abstract class UMLModelElementListModel2
 					      _eventName);
             }
 
-            if (ModelFacade.isABase(target)) {
-                _target = target;
+            if (ModelFacade.isABase(theNewTarget)) {
+                _target = theNewTarget;
                 // UmlModelEventPump.getPump()
                 // .removeModelEventListener(this, (MBase)_target,
                 // _eventName);
