@@ -31,16 +31,12 @@ package uci.uml.ui;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
-import uci.util.*;
-import com.sun.java.swing.*;
+
 import com.sun.java.swing.event.*;
 import com.sun.java.swing.tree.*;
 //import com.sun.java.swing.border.*;
 
 import uci.uml.Foundation.Core.*;
-import uci.uml.Behavioral_Elements.State_Machines.*;
-import uci.uml.Behavioral_Elements.Use_Cases.*;
-import uci.uml.Model_Management.*;
 
 public class TabConstraints extends TabSpawnable
 implements TabModelTarget, ListSelectionListener, DocumentListener, ActionListener
@@ -241,9 +237,9 @@ implements TabModelTarget, ListSelectionListener, DocumentListener, ActionListen
   }
   
   /** Called whenever the constraint selection changes. */
-  public void valueChanged(ListSelectionEvent e) {
+  public void valueChanged(ListSelectionEvent lse) {
     //if (e.isAdjusting()) return;
-    if (e.getSource() == _list) {
+    if (lse.getSource() == _list) {
       Constraint c = (Constraint) _list.getSelectedValue();
       System.out.println("user selected " + c);
       String bodyText = "";
