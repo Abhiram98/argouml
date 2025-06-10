@@ -434,11 +434,11 @@ public class FigComment
     /**
      * Store a note in the associated model element.
      *
-     * @param note The note to store.
+     * @param body The note to store.
      */
-    public final void storeNote(String note) {
+    public final void storeNote(String body) {
         if (getOwner() != null) {
-            Model.getCoreHelper().setBody(getOwner(), note);
+            Model.getCoreHelper().setBody(getOwner(), body);
         }
     }
 
