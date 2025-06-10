@@ -43,7 +43,7 @@ implements VetoableChangeListener, DelayedVetoableChangeListener {
 
   protected FigText _name;
   protected FigText _source_end;
-  protected FigText _dest_end;
+  protected FigText _destMult;
 
   public FigAssociation(Object edge) {
     super();
@@ -72,13 +72,13 @@ implements VetoableChangeListener, DelayedVetoableChangeListener {
     _source_end.setLineWidth(0);
     addPathItem(_source_end, new PathConvPercent(this, (float).20, 0));
 
-    _dest_end = new FigText(10, 30, 90, 20);
-    _dest_end.setFont(labelFont);
-    _dest_end.setTextColor(Color.black);
-    _dest_end.setTextFilled(false);
-    _dest_end.setFilled(false);
-    _dest_end.setLineWidth(0);
-    addPathItem(_dest_end, new PathConvPercent(this, (float).80, 0));
+    _destMult = new FigText(10, 30, 90, 20);
+    _destMult.setFont(labelFont);
+    _destMult.setTextColor(Color.black);
+    _destMult.setTextFilled(false);
+    _destMult.setFilled(false);
+    _destMult.setLineWidth(0);
+    addPathItem(_destMult, new PathConvPercent(this, (float).80, 0));
 
     setBetweenNearestPoints(true);
     updateText();
@@ -122,7 +122,7 @@ implements VetoableChangeListener, DelayedVetoableChangeListener {
     AssociationEnd _end_2 = ((AssociationEnd)(as.getConnection().elementAt(1)));
 
     _source_end.setText(GeneratorDisplay.Generate(_end_1.getMultiplicity()));
-    _dest_end.setText(GeneratorDisplay.Generate(_end_2.getMultiplicity()));
+    _destMult.setText(GeneratorDisplay.Generate(_end_2.getMultiplicity()));
 
     AggregationKind agg_kind_1 = _end_1.getAggregation();
     AggregationKind agg_kind_2 = _end_2.getAggregation();
