@@ -58,7 +58,7 @@ public class LookAndFeelMgr {
     private static final LookAndFeelMgr	SINGLETON = new LookAndFeelMgr();
 
     // The Metal look and feel class name
-    private static final String                 METAL_LAF =
+    private static final String METAL_LAF_CLASS_NAME =
 	"javax.swing.plaf.metal.MetalLookAndFeel";
 
     // Display name and configuration key for default look and feel and theme
@@ -224,7 +224,7 @@ public class LookAndFeelMgr {
      * @return				true if supports themes
      **/
     public boolean isThemeCompatibleLookAndFeel(String lafClass) {
-        return (lafClass == null || lafClass.equals(METAL_LAF));
+        return (lafClass == null || lafClass.equals(METAL_LAF_CLASS_NAME));
     }
 
     /**
@@ -408,12 +408,12 @@ public class LookAndFeelMgr {
         String currentLookAndFeel = getCurrentLookAndFeel();
 
         // If LAF is Metal (either set explicitly, or as the default)
-        if ((currentLookAndFeel != null && currentLookAndFeel.equals(METAL_LAF))
+        if ((currentLookAndFeel != null && currentLookAndFeel.equals(METAL_LAF_CLASS_NAME))
 	    || (currentLookAndFeel == null
-	        && defaultLafClass.equals(METAL_LAF))) {
+	        && defaultLafClass.equals(METAL_LAF_CLASS_NAME))) {
             try {
                 MetalLookAndFeel.setCurrentTheme(theme);
-                UIManager.setLookAndFeel(METAL_LAF);
+                UIManager.setLookAndFeel(METAL_LAF_CLASS_NAME);
             } catch (UnsupportedLookAndFeelException e) {
                 LOG.error(e);
             } catch (ClassNotFoundException e) {
