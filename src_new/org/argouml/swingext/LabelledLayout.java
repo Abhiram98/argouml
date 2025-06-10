@@ -82,13 +82,13 @@ public class LabelledLayout implements LayoutManager, java.io.Serializable {
      */
     protected int _labelWidth;
 
-    private Orientation _orientation;
+    private Orientation _ignoreSplitters;
 
     /**
      * Construct a new LabelledLayout.
      */
     public LabelledLayout() {
-        _orientation = Horizontal.getInstance();
+        _ignoreSplitters = Horizontal.getInstance();
         _hgap = 0;
         _vgap = 0;
     }
@@ -100,7 +100,7 @@ public class LabelledLayout implements LayoutManager, java.io.Serializable {
      * out below the previous
      */
     public LabelledLayout(Orientation orientation) {
-        _orientation = orientation;
+        _ignoreSplitters = orientation;
         _hgap = 0;
         _vgap = 0;
     }
@@ -109,7 +109,7 @@ public class LabelledLayout implements LayoutManager, java.io.Serializable {
      * Construct a new horizontal LabelledLayout with the specified cell spacing.
      */
     public LabelledLayout(int hgap, int vgap) {
-        _orientation = Horizontal.getInstance();
+        _ignoreSplitters = Horizontal.getInstance();
         _hgap = hgap;
         _vgap = vgap;
     }
@@ -230,7 +230,7 @@ public class LabelledLayout implements LayoutManager, java.io.Serializable {
     private int getSectionCount(Container parent) {
         int sectionCount = 1;
         int componentCount = parent.getComponentCount();
-        if (_orientation.equals(Horizontal.getInstance())) {
+        if (_ignoreSplitters.equals(Horizontal.getInstance())) {
             for (int i = 0; i < componentCount; ++i) {
                 if (parent.getComponent(i) instanceof Seperator)
                     ++sectionCount;
