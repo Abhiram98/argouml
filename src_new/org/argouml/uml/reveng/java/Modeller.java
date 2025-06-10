@@ -1162,14 +1162,14 @@ public class Modeller {
     */
     private Object buildAttribute(Object classifier, String name) {
 
-        Collection propertyChangeListeners = ProjectManager.getManager()
+        Collection project = ProjectManager.getManager()
                 .getCurrentProject().findFigsForMember(classifier);
         Object intType = ProjectManager.getManager().getCurrentProject()
                 .findType("int");
         Object myModel = ProjectManager.getManager().getCurrentProject()
                 .getModel();
         Object mAttribute = Model.getCoreFactory().buildAttribute(classifier,
-                myModel, intType, propertyChangeListeners);
+                myModel, intType, project);
         Model.getCoreHelper().setName(mAttribute, name);
         return mAttribute;
     }
