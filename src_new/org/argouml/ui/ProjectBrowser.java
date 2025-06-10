@@ -89,7 +89,7 @@ public class ProjectBrowser
      */
     private static ProjectBrowser theInstance;
 
-    private static boolean _Splash = false;
+    private static boolean showSplashScreen = false;
 
     // ----- diagrams
 
@@ -820,13 +820,13 @@ public class ProjectBrowser
      */
     public static synchronized ProjectBrowser getInstance() {
         if (theInstance == null) {
-            theInstance = new ProjectBrowser("ArgoUML", _Splash);
+            theInstance = new ProjectBrowser("ArgoUML", showSplashScreen);
         }
         return theInstance;
     }
 
     public static synchronized void setSplash(boolean splash) {
-        _Splash = splash;
+        showSplashScreen = splash;
     }
 
     /**
