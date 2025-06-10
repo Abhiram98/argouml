@@ -121,11 +121,11 @@ public class TestLinkedHashMap extends TestCase {
         
         Object[] keys = {key0, key1, key2, key3, key4, key5, key6, key8, key9};
 
-        Object[] values = {value0, value1, value2, value3, value4, value5, value6, value7and8, value9};
+        Object[] myValues = {value0, value1, value2, value3, value4, value5, value6, value7and8, value9};
 
         assertIteratorAgainstArray(keySet.iterator(), keys);
-        assertIteratorAgainstArray(valuesCollection.iterator(), values);
-        assertEntrySetAgainstArrays(entrySet, keys, values);
+        assertIteratorAgainstArray(valuesCollection.iterator(), myValues);
+        assertEntrySetAgainstArrays(entrySet, keys, myValues);
     }
 
 
