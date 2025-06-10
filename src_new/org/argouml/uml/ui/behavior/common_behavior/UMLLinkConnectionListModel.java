@@ -60,7 +60,7 @@ public class UMLLinkConnectionListModel
     }
 
     /**
-     * @see org.argouml.uml.ui.UMLModelElementOrderedListModel2#moveTo(int, int)
+     * @see org.argouml.uml.ui.UMLModelElementOrderedListModel2#moveDown(int, int)
      */
     protected void moveTo(int index1, int index2) {
         Object link = getTarget();

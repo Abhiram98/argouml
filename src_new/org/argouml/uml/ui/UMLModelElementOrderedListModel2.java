@@ -80,7 +80,7 @@ public abstract class UMLModelElementOrderedListModel2
      * @param source the existing position
      * @param dest the new position
      */
-    protected abstract void moveTo(int source, int dest);
+    protected abstract void moveDown(int source, int dest);
 
     /**
      * @see org.argouml.uml.ui.UMLModelElementListModel2#buildPopup(
@@ -125,7 +125,7 @@ class MoveUpAction extends UndoableAction {
      */
     public void actionPerformed(ActionEvent e) {
         super.actionPerformed(e);
-        model.moveTo(index - 1, index);
+        model.moveDown(index - 1, index);
     }
     /**
      * @see javax.swing.Action#isEnabled()
@@ -159,7 +159,7 @@ class MoveDownAction extends UndoableAction {
      */
     public void actionPerformed(ActionEvent e) {
         super.actionPerformed(e);
-        model.moveTo(index, index + 1);
+        model.moveDown(index, index + 1);
     }
     /**
      * @see javax.swing.Action#isEnabled()
