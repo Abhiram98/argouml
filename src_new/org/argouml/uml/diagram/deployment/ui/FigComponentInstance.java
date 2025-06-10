@@ -303,8 +303,8 @@ public class FigComponentInstance extends FigNodeModelElement {
      }
   }
 
-  protected void modelChanged() {
-    super.modelChanged();
+  protected void updateNameText() {
+    super.updateNameText();
     MComponentInstance coi = (MComponentInstance) getOwner();
     if (coi == null) return;
     String nameStr = "";

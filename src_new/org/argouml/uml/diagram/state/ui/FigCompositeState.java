@@ -214,7 +214,7 @@ public class FigCompositeState extends FigStateVertex {
 
   /** Update the text labels */
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
     cat.debug("FigCompositeState modelChanged");
     MState s = (MState) getOwner();
     if (s == null) return;

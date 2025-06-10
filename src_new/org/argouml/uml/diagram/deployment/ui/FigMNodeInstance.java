@@ -200,7 +200,7 @@ public class FigMNodeInstance extends FigNodeModelElement {
   } 
  
   protected void modelChanged() { 
-    super.modelChanged(); 
+    super.updateNameText();
     MNodeInstance noi = (MNodeInstance) getOwner(); 
     if (noi == null) return; 
     String nameStr = ""; 

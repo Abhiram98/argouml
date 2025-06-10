@@ -281,7 +281,7 @@ public class FigComponent extends FigNodeModelElement {
   // internal methods
 
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
   }
 
   protected void updateStereotypeText() {

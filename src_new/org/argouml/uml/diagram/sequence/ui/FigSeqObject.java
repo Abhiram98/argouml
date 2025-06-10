@@ -57,7 +57,6 @@ import org.tigris.gef.base.SelectionManager;
 import org.tigris.gef.base.ModeSelect;
 
 import org.argouml.application.api.*;
-import org.argouml.kernel.*;
 import org.argouml.ui.*;
 import org.argouml.uml.generator.*;
 import org.argouml.uml.diagram.ui.*;
@@ -512,7 +511,7 @@ public class FigSeqObject extends FigNodeModelElement
 
 
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
     MObject obj = (MObject) getOwner();
     if (obj == null) return;
     String nameStr = Notation.generate(this, obj.getName()).trim();

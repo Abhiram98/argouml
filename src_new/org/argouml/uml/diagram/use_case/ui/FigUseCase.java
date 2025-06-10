@@ -49,7 +49,6 @@ import org.apache.log4j.Category;
 import org.argouml.application.api.*;
 import org.argouml.model.uml.UmlHelper;
 import org.argouml.ui.*;
-import org.argouml.uml.*;
 import org.argouml.uml.ui.*;
 import org.argouml.uml.diagram.ui.*;
 import org.argouml.uml.generator.*;
@@ -1301,7 +1300,7 @@ public class FigUseCase extends FigNodeModelElement {
 
     public void renderingChanged() {
         super.renderingChanged();
-        modelChanged();
+        updateNameText();
     }
 
 
@@ -1316,7 +1315,7 @@ public class FigUseCase extends FigNodeModelElement {
 
         // Let our superclass sort itself out first
 
-        super.modelChanged();
+        super.updateNameText();
 
         // Give up if we have no owner
 

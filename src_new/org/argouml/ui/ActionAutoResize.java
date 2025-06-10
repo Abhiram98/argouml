@@ -47,7 +47,7 @@ public class ActionAutoResize extends UMLAction {
     }
 
     /** Accessor to determine whether the nodes should be resized or not.
-     *  @see org.argouml.uml.diagram.ui.FigNodeModelElement#modelChanged()
+     *  @see org.argouml.uml.diagram.ui.FigNodeModelElement#updateNameText()
      */
     static public boolean isAutoResizable() { return _autoResize; }
 } /* end class ActionAutoResize */

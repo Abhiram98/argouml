@@ -61,10 +61,6 @@ import org.argouml.ui.cmd.CmdSetPreferredSize;
 import org.argouml.cognitive.*;
 import org.argouml.uml.*;
 import org.argouml.uml.ui.*;
-import org.argouml.uml.diagram.collaboration.ui.UMLCollaborationDiagram;
-import org.argouml.uml.diagram.sequence.ui.UMLSequenceDiagram;
-import org.argouml.uml.diagram.state.ui.UMLStateDiagram;
-import org.argouml.uml.generator.*;
 import org.argouml.util.*;
 
 
@@ -356,7 +352,7 @@ implements VetoableChangeListener, DelayedVChangeListener, MouseListener, KeyLis
     Object src = pce.getSource();
     startTrans();
     // update any text, colors, fonts, etc.
-    modelChanged();
+    updateNameText();
     // update the relative sizes and positions of internel Figs
     updateBounds();
     endTrans();
@@ -486,7 +482,7 @@ implements VetoableChangeListener, DelayedVChangeListener, MouseListener, KeyLis
   /** This is called aftern any part of the UML MModelElement has
    *  changed. This method automatically updates the name FigText.
    *  Subclasses should override and update other parts. */
-  protected void modelChanged() {
+  protected void updateNameText() {
     MModelElement me = (MModelElement) getOwner();
     if (me == null) return;
     if (_readyToEdit) {
@@ -517,12 +513,12 @@ implements VetoableChangeListener, DelayedVChangeListener, MouseListener, KeyLis
                      _name.setText(nameStr);
                 }
             } else
-	       modelChanged();
+	       updateNameText();
 	    damage();
 	}
 	public void listRoleItemSet(MElementEvent mee) {
 	    //if (_group != null) _group.listRoleItemSet(mee);
-	    modelChanged();
+	    updateNameText();
 	    damage();
 	}
 	public void recovered(MElementEvent mee) {
@@ -566,12 +562,12 @@ implements VetoableChangeListener, DelayedVChangeListener, MouseListener, KeyLis
         }
 	public void roleAdded(MElementEvent mee) {
 	    //if (_group != null) _group.roleAdded(mee);
-	    modelChanged();
+	    updateNameText();
 	    damage();
 	}
 	public void roleRemoved(MElementEvent mee) {
 	    //if (_group != null) _group.roleRemoved(mee);
-	    modelChanged();
+	    updateNameText();
 	    damage();
 	}
 
@@ -626,7 +622,7 @@ implements VetoableChangeListener, DelayedVChangeListener, MouseListener, KeyLis
 	if ( me.getUUID() == null)
 	    me.setUUID(UUIDManager.SINGLETON.getNewUUID());
     }
-    modelChanged();
+    updateNameText();
     _readyToEdit = true;
     updateBounds();
     bindPort(own, _bigPort);

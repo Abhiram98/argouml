@@ -50,9 +50,7 @@ import org.apache.log4j.Category;
 import org.argouml.application.api.*;
 import org.argouml.kernel.*;
 
-import org.argouml.uml.*;
 import org.argouml.uml.ui.*;
-import org.argouml.uml.generator.*;
 import org.argouml.uml.diagram.ui.*;
 import org.argouml.ui.*;
 
@@ -361,7 +359,7 @@ public class FigPackage extends FigNodeModelElement {
   public void renderingChanged() {
     super.renderingChanged();
 //REMOVED called in modelChanged    updateStereotypeText();
-    modelChanged();
+    updateNameText();
   }
     protected void updateStereotypeText() {
         MModelElement me = (MModelElement) getOwner();

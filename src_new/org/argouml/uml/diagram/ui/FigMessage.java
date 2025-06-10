@@ -44,10 +44,8 @@ import org.tigris.gef.base.PathConvPercent;
 import org.tigris.gef.base.Layer;
 
 import org.argouml.application.api.*;
-import org.argouml.kernel.*;
 import org.argouml.ui.*;
 import org.argouml.uml.generator.*;
-import org.argouml.util.Trash;
 import org.argouml.uml.diagram.collaboration.ui.FigAssociationRole;
 
 /** Class to display graphics for a UML collaboration in a diagram. */
@@ -224,7 +222,7 @@ public class FigMessage extends FigNodeModelElement {
   }
 
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
     MMessage mes = (MMessage) getOwner();
     if (mes == null) return;
     _name.setText(Notation.generate(this, mes));

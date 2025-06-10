@@ -195,7 +195,7 @@ public class FigState extends FigStateVertex {
 
   /** Update the text labels */
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
     cat.debug("FigState modelChanged");
     MState s = (MState) getOwner();
     if (s == null) return;

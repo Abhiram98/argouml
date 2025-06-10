@@ -175,7 +175,7 @@ public class FigObject extends FigNodeModelElement {
   }
 
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
     MObject obj = (MObject) getOwner();
     if (obj == null) return;
     String nameStr = "";

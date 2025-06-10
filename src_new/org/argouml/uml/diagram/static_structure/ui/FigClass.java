@@ -753,7 +753,7 @@ public class FigClass extends FigNodeModelElement {
     }
 
     protected void modelChanged() {
-        super.modelChanged();
+        super.updateNameText();
         Rectangle rect = getBounds();
         int xpos = _attrBigPort.getX();
         int ypos = _attrBigPort.getY();
@@ -867,7 +867,7 @@ public class FigClass extends FigNodeModelElement {
     public void renderingChanged() {
         super.renderingChanged();
         updateStereotypeText();
-        modelChanged();
+        updateNameText();
     }
 
     protected void updateStereotypeText() {

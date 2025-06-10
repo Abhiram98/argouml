@@ -185,7 +185,7 @@ public class FigMNode extends FigNodeModelElement {
   }
 
   protected void modelChanged() {
-    super.modelChanged();
+    super.updateNameText();
   }
 
   public boolean getUseTrapRect() { return true; }

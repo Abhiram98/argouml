@@ -50,8 +50,6 @@ import org.tigris.gef.base.Layer;
 import org.tigris.gef.graph.*;
 
 import org.argouml.application.api.*;
-import org.argouml.language.helpers.*;
-import org.argouml.kernel.*;
 import org.argouml.ui.*;
 import org.argouml.uml.generator.*;
 import org.argouml.uml.diagram.ui.*;
@@ -483,7 +481,7 @@ public class FigClassifierRole extends FigNodeModelElement {
 
         // Let the superclass sort out any of its changes
 
-        super.modelChanged();
+        super.updateNameText();
 
         // Give up if we don't have an owner
 

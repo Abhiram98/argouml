@@ -55,7 +55,6 @@ import org.tigris.gef.base.SelectionManager;
 import org.tigris.gef.base.Selection;
 
 import org.argouml.application.api.*;
-import org.argouml.kernel.*;
 import org.argouml.ui.*;
 import org.argouml.uml.generator.*;
 import org.argouml.uml.diagram.ui.FigNodeModelElement;
@@ -166,7 +165,7 @@ public class FigSeqStimulus extends FigNodeModelElement {
   protected void modelChanged() {
    
 
-    super.modelChanged();
+    super.updateNameText();
 
     MStimulus sti = (MStimulus) getOwner();
     if (sti == null) return;

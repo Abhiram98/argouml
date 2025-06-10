@@ -46,7 +46,6 @@ import org.tigris.gef.graph.*;
 import org.apache.log4j.Category;
 import org.argouml.kernel.*;  
 import org.argouml.ui.*;
-import org.argouml.uml.*;
 import org.argouml.uml.diagram.ui.*;
 import org.argouml.uml.diagram.state.*;
 import org.argouml.uml.diagram.state.ui.*;
@@ -161,7 +160,7 @@ public class FigComment extends FigNodeModelElement implements VetoableChangeLis
     public FigComment(GraphModel gm, Object node) {
 	this();
 	setOwner(node);
-	modelChanged(); 
+	updateNameText();
     }
 
     /**
@@ -264,7 +263,7 @@ public class FigComment extends FigNodeModelElement implements VetoableChangeLis
 	Object src = pce.getSource();
 	startTrans();
 	// update any text, colors, fonts, etc.
-	modelChanged();
+	updateNameText();
 	// update the relative sizes and positions of internel Figs
 	updateBounds();
 	endTrans();
@@ -446,7 +445,7 @@ public class FigComment extends FigNodeModelElement implements VetoableChangeLis
      * changed. This method automatically updates the note FigText. 
      */
     protected final void modelChanged() {
-        super.modelChanged();
+        super.updateNameText();
 	
 	    String noteStr = retrieveNote();
 	    if(noteStr != null)

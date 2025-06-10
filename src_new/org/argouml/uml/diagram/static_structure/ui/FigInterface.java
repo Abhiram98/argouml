@@ -629,7 +629,7 @@ public class FigInterface extends FigNodeModelElement {
     }
 
     protected void modelChanged() {
-        super.modelChanged();
+        super.updateNameText();
         Rectangle rect = getBounds();
         int xpos = _operBigPort.getX();
         int ypos = _operBigPort.getY();
@@ -698,7 +698,7 @@ public class FigInterface extends FigNodeModelElement {
             NotationHelper.getLeftGuillemot()
                 + "Interface"
                 + NotationHelper.getRightGuillemot());
-        modelChanged();
+        updateNameText();
     }
 
     /**
