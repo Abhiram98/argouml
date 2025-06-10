@@ -34,7 +34,6 @@ import com.sun.java.swing.*;
 import com.sun.java.swing.event.*;
 import com.sun.java.swing.tree.*;
 
-import uci.util.*;
 import uci.argo.kernel.*;
 import uci.uml.Foundation.Core.*;
 import uci.uml.Foundation.Data_Types.*;
@@ -112,7 +111,7 @@ public class Actions {
   public static UMLAction MoreInfo = new ActionMoreInfo();
   public static UMLAction Hush = new ActionHush();
   public static UMLAction FixItNext = new ActionFixItNext();
-  public static UMLAction FixItBack = new ActionFixItBack();
+  public static UMLAction FixItBack = new ActionReplayFix();
   public static UMLAction FixItFinish = new ActionFixItFinish();
 
 
@@ -721,8 +720,8 @@ class ActionFixItNext extends ToDoItemAction {
   public ActionFixItNext() { super("Fix It Next..."); }
 } /* end class ActionFixItNext */
 
-class ActionFixItBack extends ToDoItemAction {
-  public ActionFixItBack() { super("Fix It Back..."); }
+class ActionReplayFix extends ToDoItemAction {
+  public ActionReplayFix() { super("Fix It Back..."); }
 } /* end class ActionFixItBack */
 
 class ActionFixItFinish extends ToDoItemAction {
