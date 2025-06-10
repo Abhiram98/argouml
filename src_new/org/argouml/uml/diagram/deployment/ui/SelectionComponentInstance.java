@@ -239,7 +239,7 @@ public class SelectionComponentInstance extends SelectionWButtons {
     Object newEdge = null;
 
     if (buttonCode == 10) newEdge = addCompClassAbove(mgm, cls, newNode);
-    else if (buttonCode == 11) newEdge = addCompClassBelow(mgm, cls, newNode);
+    else if (buttonCode == 11) newEdge = createEdgeRight(mgm, cls, newNode);
     else if (buttonCode == 12) newEdge = addCompClassRight(mgm, cls, newNode);
     else if (buttonCode == 13) newEdge = addCompClassLeft(mgm, cls, newNode);
 
@@ -256,8 +256,8 @@ public class SelectionComponentInstance extends SelectionWButtons {
     return mgm.connect(cls, newCls, MDependency.class);
   }
 
-  public Object addCompClassBelow(MutableGraphModel mgm, MComponentInstance cls,
-			    MComponentInstance newCls) {
+  public Object createEdgeRight(MutableGraphModel mgm, MComponentInstance cls,
+                                MComponentInstance newCls) {
     return mgm.connect(newCls, cls, MDependency.class);
   }
   public Object addCompClassRight(MutableGraphModel mgm, MComponentInstance cls,
