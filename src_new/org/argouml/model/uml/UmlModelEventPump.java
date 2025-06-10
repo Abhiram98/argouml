@@ -428,9 +428,9 @@ public final class UmlModelEventPump implements MElementListener {
      */
     public void listRoleItemSet(MElementEvent e) {
         cat.debug("Pumping listRoleItemSet event with name " + e.getName() + " and source " + e.getSource());
-        Iterator it = getListenerList(e).iterator();
-        while (it.hasNext()) {
-            ((MElementListener) it.next()).listRoleItemSet(e);
+        Iterator listeners = getListenerList(e).iterator();
+        while (listeners.hasNext()) {
+            ((MElementListener) listeners.next()).listRoleItemSet(e);
         }
     }
 
