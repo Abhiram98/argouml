@@ -60,7 +60,7 @@ public class FigDeepHistoryState extends FigStateVertex {
     // instance variables
 
     /** The main label on this icon. */
-    private FigText name;
+    private FigText h;
     private FigCircle head;
 
     ////////////////////////////////////////////////////////////////
@@ -72,16 +72,16 @@ public class FigDeepHistoryState extends FigStateVertex {
     public FigDeepHistoryState() {
         setBigPort(new FigCircle(X, Y, WIDTH, HEIGHT, Color.cyan, Color.cyan));
         head = new FigCircle(X, Y, WIDTH, HEIGHT, Color.black, Color.white);
-        name = new FigText(X, Y, WIDTH - 10, HEIGHT - 10);
-        name.setText("H*");
-        name.setTextColor(Color.black);
-        name.setFilled(false);
-        name.setLineWidth(0);
+        h = new FigText(X, Y, WIDTH - 10, HEIGHT - 10);
+        h.setText("H*");
+        h.setTextColor(Color.black);
+        h.setFilled(false);
+        h.setLineWidth(0);
 
         // add Figs to the FigNode in back-to-front order
         addFig(getBigPort());
         addFig(head);
-        addFig(name);
+        addFig(h);
 
         setBlinkPorts(false); //make port invisble unless mouse enters
         Rectangle r = getBounds();
@@ -112,7 +112,7 @@ public class FigDeepHistoryState extends FigStateVertex {
         Iterator it = figClone.getFigs(null).iterator();
         figClone.setBigPort((FigCircle) it.next());
         figClone.head = (FigCircle) it.next();
-        figClone.name = (FigText) it.next();
+        figClone.h = (FigText) it.next();
         return figClone;
     }
 
