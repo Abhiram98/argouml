@@ -70,7 +70,7 @@ public class FigGroup extends Fig {
   public Enumeration elements() { return _figs.elements(); }
 
   /** Add a Fig to the group.  New Figs are added on the top. */
-  public void addFig(Fig p) { _figs.addElement(p); calcBounds(); }
+  public void addFig(Fig f) { _figs.addElement(f); calcBounds(); }
 
   /** Reply the Vector of Figs. */
   public Vector getFigs() { return _figs; }
@@ -85,9 +85,9 @@ public class FigGroup extends Fig {
 
 
   /** Delete a Fig from the group. Fires PropertyChange with "bounds". */
-  public void deleteFig(Fig p) {
+  public void deleteFig(Fig f) {
     Rectangle oldBounds = getBounds();
-    _figs.removeElement(p);
+    _figs.removeElement(f);
     calcBounds();
     firePropChange("bounds", oldBounds, getBounds());
   }
