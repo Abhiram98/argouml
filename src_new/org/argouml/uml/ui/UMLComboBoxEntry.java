@@ -44,11 +44,11 @@ public class UMLComboBoxEntry implements Comparable {
      *  entry that is not in the model list...pjs */
     private boolean _isPhantom;
 
-    public UMLComboBoxEntry(Object/*MModelElement*/ element, Profile profile, boolean isPhantom) {
-        _element = element;
-        if (element != null) {
-            Object/*MNamespace*/ ns = ModelFacade.getNamespace(element);
-            _shortName = profile.formatElement(element, ns);
+    public UMLComboBoxEntry(Object/*MModelElement*/ modelElement, Profile profile, boolean isPhantom) {
+        _element = modelElement;
+        if (modelElement != null) {
+            Object/*MNamespace*/ ns = ModelFacade.getNamespace(modelElement);
+            _shortName = profile.formatElement(modelElement, ns);
         }
         else {
             _shortName = "";
