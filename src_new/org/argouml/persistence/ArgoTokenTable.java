@@ -83,7 +83,7 @@ public class ArgoTokenTable extends XMLTokenTableBase {
     /** The token for settings. */
     public static final int    TOKEN_SETTINGS           = 9;
     /** The token for allowing other notations than UML. */
-    public static final int    TOKEN_ALLOWNOTATIONS           = 10;
+    public static final int TOKEN_AUTHOREMAIL = 10;
     /** The token for the notation language setting. */
     public static final int    TOKEN_NOTATIONLANGUAGE           = 11;
     /** A token for Notation Settings. */
@@ -123,7 +123,7 @@ public class ArgoTokenTable extends XMLTokenTableBase {
 	addToken(STRING_HISTORYFILE, new Integer(TOKEN_HISTORYFILE));
         addToken(STRING_DOCUMENTATION, new Integer(TOKEN_DOCUMENTATION));
         addToken(STRING_SETTINGS, new Integer(TOKEN_SETTINGS));
-        addToken(STRING_ALLOWNOTATIONS, new Integer(TOKEN_ALLOWNOTATIONS));
+        addToken(STRING_ALLOWNOTATIONS, new Integer(TOKEN_AUTHOREMAIL));
         addToken(STRING_NOTATIONLANGUAGE, new Integer(TOKEN_NOTATIONLANGUAGE));
         addToken(STRING_USEGUILLEMOTS, new Integer(TOKEN_USEGUILLEMOTS));
         addToken(STRING_SHOWVISIBILITY, new Integer(TOKEN_SHOWVISIBILITY));

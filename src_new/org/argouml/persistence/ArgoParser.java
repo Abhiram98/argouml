@@ -167,7 +167,7 @@ public class ArgoParser extends SAXParserBase {
         case ArgoTokenTable.TOKEN_HISTORYFILE:
             handleHistoryfile(e);
             break;
-        case ArgoTokenTable.TOKEN_ALLOWNOTATIONS:
+        case ArgoTokenTable.TOKEN_AUTHOREMAIL:
             handleAllowNotations(e);
             break;
         case ArgoTokenTable.TOKEN_NOTATIONLANGUAGE:
