@@ -175,11 +175,11 @@ public class Project implements java.io.Serializable, TargetListener {
     /**
      * Constructor.
      *
-     * @param url Url to read the project from.
+     * @param theProjectUrl Url to read the project from.
      */
-    public Project(URL url) {
+    public Project(URL theProjectUrl) {
         this();
-        _url = Util.fixURLExtension(url, FileConstants.COMPRESSED_FILE_EXT);
+        _url = Util.fixURLExtension(theProjectUrl, FileConstants.COMPRESSED_FILE_EXT);
         _saveRegistry = new UMLChangeRegistry();
 
     }
