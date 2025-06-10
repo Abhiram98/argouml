@@ -130,9 +130,9 @@ public class ExtensionMechanismsFactory extends AbstractUmlModelFactory {
     	return stereo;
     }
 
-    public MStereotype buildStereotype(Object/*MModelElement*/ modelElement,
+    public MStereotype buildStereotype(Object/*MModelElement*/ theModelElementObject,
 				       String text) {
-        MModelElement m = (MModelElement) modelElement;
+        MModelElement m = (MModelElement) theModelElementObject;
         // if (m == null && text == null)
 	//  throw new IllegalArgumentException("one of the arguments is null");
         MStereotype stereo = (MStereotype) createStereotype();
