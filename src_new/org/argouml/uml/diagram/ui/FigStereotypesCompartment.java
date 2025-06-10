@@ -40,7 +40,7 @@ import org.tigris.gef.presentation.FigText;
  */
 public class FigStereotypesCompartment extends FigCompartment {
     
-    String pseudoStereotype;
+    String keyword;
     
     /**
      * The constructor.
@@ -68,7 +68,7 @@ public class FigStereotypesCompartment extends FigCompartment {
         List figs = getFigs();
         CompartmentFigText stereotypeTextFig;
         
-        if (pseudoStereotype != null) {
+        if (keyword != null) {
             if (figs.size() <= acounter) {
                 stereotypeTextFig =
                     new FigFeature(
@@ -88,7 +88,7 @@ public class FigStereotypesCompartment extends FigCompartment {
             }
             stereotypeTextFig.setText(
                     Notation.generate((NotationContext) getGroup(),
-                            pseudoStereotype));
+                            keyword));
             acounter++;
         }
         
@@ -141,6 +141,6 @@ public class FigStereotypesCompartment extends FigCompartment {
      * @param stereotype the text of the pseudo stereotype
      */
     public void setPseudoSereotype(String stereotype) {
-        pseudoStereotype = stereotype;
+        keyword = stereotype;
     }
 }
