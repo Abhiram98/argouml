@@ -595,14 +595,14 @@ public class Main {
      * Do a part of the initialization that is very much GUI-stuff.
      *
      * @param doSplash true if we are updating the splash
-     * @param themeMemory is the theme to set.
+     * @param theTheme is the theme to set.
      */
     private static SplashScreen initializeGUI(
-                    boolean doSplash, String themeMemory) {
+                    boolean doSplash, String theTheme) {
 	// initialize the correct look and feel
 	LookAndFeelMgr.getInstance().initializeLookAndFeel();
-	if (themeMemory != null) {
-	    LookAndFeelMgr.getInstance().setCurrentTheme(themeMemory);
+	if (theTheme != null) {
+	    LookAndFeelMgr.getInstance().setCurrentTheme(theTheme);
 	}
 
         SplashScreen splash = null;
