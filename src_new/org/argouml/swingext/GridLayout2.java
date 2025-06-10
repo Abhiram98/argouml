@@ -118,7 +118,7 @@ public class GridLayout2 implements LayoutManager, java.io.Serializable {
      * @see #getHgap()
      * @see #setHgap(int)
      */
-    private int hgap;
+    private int h;
     /**
      * This is the vertical gap (in pixels) which specifies the space
      * between rows.  They can be changed at any time.
@@ -245,7 +245,7 @@ public class GridLayout2 implements LayoutManager, java.io.Serializable {
 	}
 	this.rows = rows;
 	this.cols = cols;
-	this.hgap = hgap;
+	this.h = hgap;
 	this.vgap = vgap;
     }
 
@@ -494,7 +494,7 @@ public class GridLayout2 implements LayoutManager, java.io.Serializable {
             if (cellSizing == FITPARENT) {
                 int availableWidth =
 		    parent.getWidth() 
-		    - (insets.left + insets.right + (ncols - 1) * hgap);
+		    - (insets.left + insets.right + (ncols - 1) * h);
                 int availableHeight =
 		    parent.getHeight()
 		    - (insets.top + insets.bottom + (nrows - 1) * vgap);
@@ -535,7 +535,7 @@ public class GridLayout2 implements LayoutManager, java.io.Serializable {
             int cellHeight;
             for (int c = 0, x = insets.left;
 		 c < ncols;
-		 x += cellWidth + hgap, ++c)
+		 x += cellWidth + h, ++c)
 	    {
                 cellWidth = getComponentCellWidth(c);
                 for (int r = 0, y = insets.top;
@@ -574,7 +574,7 @@ public class GridLayout2 implements LayoutManager, java.io.Serializable {
 
         Insets insets = parent.getInsets();
         return new Dimension(insets.left + insets.right + w 
-			     + (actualCols - 1) * hgap,
+			     + (actualCols - 1) * this.h,
                              insets.top + insets.bottom + h
 			     + (actualRows - 1) * vgap);
     }
@@ -664,11 +664,11 @@ public class GridLayout2 implements LayoutManager, java.io.Serializable {
     }
 
     public int getHgap() {
-        return hgap;
+        return h;
     }
 
-    public void setHgap(int hgap) {
-        this.hgap = hgap;
+    public void setHgap(int h) {
+        this.h = h;
     }
 
     public int getVgap() {
