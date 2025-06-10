@@ -180,12 +180,12 @@ public abstract class UMLButtonGroup
 
     /**
      * Sets the container.
-     * @param container The container to set
+     * @param theUIContainer The container to set
      */
-    public void setContainer(UMLUserInterfaceContainer container) {
-        _container = container;
-        if (container != null) {
-            setTarget(container.getTarget());
+    public void setContainer(UMLUserInterfaceContainer theUIContainer) {
+        _container = theUIContainer;
+        if (theUIContainer != null) {
+            setTarget(theUIContainer.getTarget());
         }
     }
 
