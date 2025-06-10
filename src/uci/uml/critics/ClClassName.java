@@ -28,7 +28,6 @@
 package uci.uml.critics;
 
 import java.awt.*;
-import com.sun.java.swing.*;
 
 import uci.argo.kernel.*;
 import uci.gef.*;
@@ -48,8 +47,8 @@ public class ClClassName implements Clarifier {
 
   public void paintIcon(Component c, Graphics g, int x, int y) {
     if (_fig instanceof FigNodeModelElement) {
-      FigNodeModelElement fc = (FigNodeModelElement) _fig;
-      FigText ft = fc.getNameFig();
+      FigNodeModelElement fnme = (FigNodeModelElement) _fig;
+      FigText ft = fnme.getNameFig();
       int left  = ft.getX() + 10;
       int height = ft.getY() + ft.getHeight() - 7;
       int right = ft.getX() + ft.getWidth() - 10;
