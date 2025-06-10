@@ -33,7 +33,7 @@ public abstract class AbstractProjectMember implements ProjectMember {
     ////////////////////////////////////////////////////////////////
     // instance varables
 
-    private String name;
+    private String uniqueName;
     private Project project = null;
 
     ////////////////////////////////////////////////////////////////
@@ -58,13 +58,13 @@ public abstract class AbstractProjectMember implements ProjectMember {
      * @return the name for zip file storage
      */
     public String getZipName() {
-        if (name == null)
+        if (uniqueName == null)
             return null;
         
         String s = project.getBaseName();
         
-        if (name.length() > 0)
-            s += "_" + name;
+        if (uniqueName.length() > 0)
+            s += "_" + uniqueName;
         
         if (!s.endsWith(getFileExtension()))
             s += getFileExtension();
@@ -77,29 +77,29 @@ public abstract class AbstractProjectMember implements ProjectMember {
      * @param s the name of the member
      */
     protected void setName(String s) {
-        name = s;
+        uniqueName = s;
         
-        if (name == null) {
+        if (uniqueName == null) {
             return;
         }
         
-        if (name.startsWith (project.getBaseName())) {
-            name = name.substring (project.getBaseName().length());
+        if (uniqueName.startsWith (project.getBaseName())) {
+            uniqueName = uniqueName.substring (project.getBaseName().length());
             int i = 0;
-            for (; i < name.length(); i++) {
-            	if (name.charAt(i) != '_') {
+            for (; i < uniqueName.length(); i++) {
+            	if (uniqueName.charAt(i) != '_') {
             	    break;
                 }
             }
             if (i > 0) {
-                name = name.substring(i);
+                uniqueName = uniqueName.substring(i);
             }
         }
         
-        if (name.endsWith(getFileExtension())) {
-            name = 
-                name.substring(0,
-                        name.length() - getFileExtension().length());
+        if (uniqueName.endsWith(getFileExtension())) {
+            uniqueName =
+                uniqueName.substring(0,
+                        uniqueName.length() - getFileExtension().length());
         }
     }
 
@@ -121,7 +121,7 @@ public abstract class AbstractProjectMember implements ProjectMember {
      * Remove this member from its project.
      */
     protected void remove() {
-        name = null;
+        uniqueName = null;
         project = null;
     }
 } /* end class ProjectMember */
