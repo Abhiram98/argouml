@@ -33,12 +33,11 @@ import ru.novosoft.uml.foundation.core.*;
 import ru.novosoft.uml.behavior.common_behavior.*;
 
 import org.argouml.application.api.*;
-import org.argouml.ui.*;
 
 
 public class GoLinkStimuli implements TreeModel {
 
-  public String toString() {
+  public String getRuleName() {
     return Argo.localize ("Tree", "misc.link.stimuli");
   }
 
