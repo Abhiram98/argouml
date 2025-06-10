@@ -59,10 +59,10 @@ public abstract class UMLCheckBox2
      * Constructor for UMLCheckBox2.
      * @param text
      */
-    public UMLCheckBox2(String text, Action a, String propertySetName) {
+    public UMLCheckBox2(String text, Action a, String name) {
         super(text);
         setFont(LookAndFeelMgr.getInstance().getSmallFont());
-        _propertySetName = propertySetName;
+        _propertySetName = name;
         addActionListener(a);
 
 	// TODO: When no longer requiring support for JDK1.2 this constant
