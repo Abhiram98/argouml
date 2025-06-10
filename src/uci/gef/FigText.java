@@ -28,7 +28,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 import java.util.*;
 import uci.ui.*;
-import uci.util.*;
 
 /** This class handles painting and editing text Fig's in a
  *  LayerDiagram. Needs-More-Work: should eventually allow styled text
@@ -214,9 +213,9 @@ implements KeyListener {
    *  Needs-More-Work: Very slow.  This will eventually be replaced by
    *  full text editing... if there are any volunteers to do that...*/
   public String deleteLastCharFromString(String string) {
-    int string_length = Math.max(string.length() - 1, 0);
+    int len = Math.max(string.length() - 1, 0);
     char[] string_char = string.toCharArray();
-    String new_string = new String(string_char,0,string_length);
+    String new_string = new String(string_char,0, len);
     return new_string;
   }
 
