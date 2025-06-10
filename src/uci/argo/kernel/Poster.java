@@ -55,7 +55,7 @@ public interface Poster {
   Vector getSupportedDecisions();
   boolean supports(Goal g);
   Vector getSupportedGoals();
-  boolean includesKnowledgeType(int knowledgeType);
+  boolean containsKnowledgeType(int knowledgeType);
   
   ////////////////////////////////////////////////////////////////
   // criticism control
