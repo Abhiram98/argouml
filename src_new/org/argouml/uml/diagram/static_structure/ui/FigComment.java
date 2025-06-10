@@ -451,30 +451,30 @@ public class FigComment
 			     textMinimumSize.height + 4);
     }
 
-    public void setBounds(int x, int y, int w, int h) {
+    public void setBounds(int px, int y, int w, int h) {
         if (_text == null)
             return;
 
         Rectangle oldBounds = getBounds();
 
         // Resize the text figure
-        _text.setBounds(x + 2, y + 2, w - 4 - gapY, h - 4);
+        _text.setBounds(px + 2, y + 2, w - 4 - gapY, h - 4);
 
         // Resize the big port around the figure
-        getBigPort().setBounds(x, y, w, h);
+        getBigPort().setBounds(px, y, w, h);
 
         // Since this is a complex polygon, there's no easy way to resize it.
         Polygon newPoly = new Polygon();
-        newPoly.addPoint(x, y);
-        newPoly.addPoint(x + w - 1 - gapY, y);
-        newPoly.addPoint(x + w - 1, y + gapY);
-        newPoly.addPoint(x + w - 1, y + h - 1);
-        newPoly.addPoint(x, y + h - 1);
-        newPoly.addPoint(x, y);
+        newPoly.addPoint(px, y);
+        newPoly.addPoint(px + w - 1 - gapY, y);
+        newPoly.addPoint(px + w - 1, y + gapY);
+        newPoly.addPoint(px + w - 1, y + h - 1);
+        newPoly.addPoint(px, y + h - 1);
+        newPoly.addPoint(px, y);
         _body.setPolygon(newPoly);
 
         // Just move the corner to it's new position.
-        _urCorner.setBounds(x + w - 1 - gapY, y, gapY, gapY);
+        _urCorner.setBounds(px + w - 1 - gapY, y, gapY, gapY);
 
         calcBounds(); //_x = x; _y = y; _w = w; _h = h;
         firePropChange("bounds", oldBounds, getBounds());
