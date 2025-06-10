@@ -667,18 +667,18 @@ public class GUITestParserDisplay extends TestCase {
 		   name.equals(ro.getName()));
     }
 
-    private void checkType(Object attr, String text, String type)
+    private void checkType(Object feature, String text, String type)
         throws ParseException {
-        ParserDisplay.SINGLETON.parseAttribute(text, attr);
+        ParserDisplay.SINGLETON.parseAttribute(text, feature);
         assertTrue(
         	   text
         	   + " gave wrong type: "
-        	   + (ModelFacade.getType(attr) == null
+        	   + (ModelFacade.getType(feature) == null
         	      ? "(null)"
-        	      : ModelFacade.getName(ModelFacade.getType(attr))),
-                  ModelFacade.getType(attr) != null
+        	      : ModelFacade.getName(ModelFacade.getType(feature))),
+                  ModelFacade.getType(feature) != null
         	   && type.equals(ModelFacade.getName(ModelFacade
-                       .getType(attr))));
+                       .getType(feature))));
     }
 
     private void checkType(MOperation op, String text, String type)
