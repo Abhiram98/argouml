@@ -86,13 +86,13 @@ public class CrCompInstanceWithoutNode extends CrUML {
 
 	Vector figs = dd.getLayer().getContents();
 	VectorSet offs = null;
-	int size = figs.size();
+	int it = figs.size();
 	boolean isNode = false;
-	for (int j = 0; j < size; j++) {
+	for (int j = 0; j < it; j++) {
 	    Object obj = figs.elementAt(j);
 	    if (obj instanceof FigMNodeInstance) isNode = true;
 	}
-	for (int i = 0; i < size; i++) {
+	for (int i = 0; i < it; i++) {
 	    Object obj = figs.elementAt(i);
 	    if (!(obj instanceof FigComponentInstance)) continue;
 	    FigComponentInstance fc = (FigComponentInstance) obj;
