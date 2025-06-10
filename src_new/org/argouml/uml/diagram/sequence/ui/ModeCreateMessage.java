@@ -67,7 +67,7 @@ public class ModeCreateMessage extends ModeCreate {
     /**
      * The FigNode on the NetNode that owns the start port.
      */
-    private FigNode sourceFigNode;
+    private FigNode sourceFigClassifierRole;
 
     /**
      * The new NetEdge that is being created.
@@ -138,14 +138,14 @@ public class ModeCreateMessage extends ModeCreate {
             me.consume();
             return;
         }
-        sourceFigNode = (FigNode) underMouse;
-        startPort = sourceFigNode.deepHitPort(x, y);
+        sourceFigClassifierRole = (FigNode) underMouse;
+        startPort = sourceFigClassifierRole.deepHitPort(x, y);
         if (startPort == null) {
             done();
             me.consume();
             return;
         }
-        startPortFig = sourceFigNode.getPortFig(startPort);
+        startPortFig = sourceFigClassifierRole.getPortFig(startPort);
         start();
         Point snapPt = new Point();
         synchronized (snapPt) {
@@ -174,7 +174,7 @@ public class ModeCreateMessage extends ModeCreate {
         if (me.isConsumed()) {
             return;
 	}
-        if (sourceFigNode == null) {
+        if (sourceFigClassifierRole == null) {
             done();
             me.consume();
             return;
@@ -197,7 +197,7 @@ public class ModeCreateMessage extends ModeCreate {
             // If its a FigNode, then check within the
             // FigNode to see if a port exists
             Object foundPort = null;
-            if (destFigNode != sourceFigNode) {
+            if (destFigNode != sourceFigClassifierRole) {
                 y = startPortFig.getY();
                 foundPort = destFigNode.deepHitPort(x, y);
             } else {
@@ -222,19 +222,19 @@ public class ModeCreateMessage extends ModeCreate {
                 if (null != newEdge) {
                     LayerManager lm = ce.getLayerManager();
                     ce.damaged(_newItem);
-                    sourceFigNode.damage();
+                    sourceFigClassifierRole.damage();
                     destFigNode.damage();
                     _newItem = null;
                     FigMessage fe =
                         (FigMessage) ce.getLayerManager()
                             .getActiveLayer().presentationFor(newEdge);
                     fe.setSourcePortFig(startPortFig);
-                    fe.setSourceFigNode(sourceFigNode);
+                    fe.setSourceFigNode(sourceFigClassifierRole);
                     fe.setDestPortFig(destPortFig);
                     fe.setDestFigNode(destFigNode);
 				// set the new edge in place
-                    if (sourceFigNode != null) {
-                        sourceFigNode.updateEdges();
+                    if (sourceFigClassifierRole != null) {
+                        sourceFigClassifierRole.updateEdges();
 		    }
                     if (destFigNode != null) {
                         destFigNode.updateEdges();
@@ -250,7 +250,7 @@ public class ModeCreateMessage extends ModeCreate {
 		}
             }
         }
-        sourceFigNode.damage();
+        sourceFigClassifierRole.damage();
         ce.damaged(_newItem);
         _newItem = null;
         done();
