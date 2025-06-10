@@ -194,14 +194,14 @@ public class FigFinalState extends FigStateVertex {
     /**
      * @see org.tigris.gef.presentation.Fig#setBounds(int, int, int, int)
      */
-    public void setBounds(int x, int y, int w, int h) {
-	_x = x;
+    public void setBounds(int boundX, int y, int w, int h) {
+	_x = boundX;
 	_y = y;
-	_bigPort.setX(x);
+	_bigPort.setX(boundX);
 	_bigPort.setY(y);
-	_outCircle.setX(x);
+	_outCircle.setX(boundX);
 	_outCircle.setY(y);
-	_inCircle.setX(x + 5);
+	_inCircle.setX(boundX + 5);
 	_inCircle.setY(y + 5);
 	// _bigPort.setBounds(x, y, w, h);
 	// _outCircle.setBounds(x, y, w, h);
