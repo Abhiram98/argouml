@@ -27,13 +27,9 @@
 
 package uci.uml.visual;
 
-import java.util.*;
-import java.awt.*;
 import java.beans.*;
 
 import uci.gef.*;
-import uci.graph.*;
-import uci.ui.*;
 import uci.uml.Model_Management.*;
 
 
@@ -41,22 +37,22 @@ public class UMLDiagram extends Diagram {
 
   ////////////////////////////////////////////////////////////////
   // instance variables
-  protected Model _model;
+  protected Model _namespace;
 
   ////////////////////////////////////////////////////////////////
   // constructors
 
   public UMLDiagram(Model m) {
-    _model = m;
+    _namespace = m;
   }
 
   public UMLDiagram(String diagramName, Model m) {
     try { setName(diagramName); }
     catch (PropertyVetoException pve) { }
-    _model = m;
+    _namespace = m;
   }
 
-  public Model getModel() { return _model; }
+  public Model getModel() { return _namespace; }
   
   static final long serialVersionUID = -401219134410459387L;
 
