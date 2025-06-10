@@ -23,7 +23,6 @@
 
 package org.argouml.uml.generator;
 
-import java.beans.*;
 import java.util.*;
 
 import ru.novosoft.uml.foundation.core.*;
@@ -562,9 +561,9 @@ public class ParserDisplay extends Parser {
       name = s; 
     } 
  
-    Collection col = noi.getClassifiers(); 
-    if ((col != null) && (col.size()>0)) {  
-      Iterator itcol = col.iterator();  
+    Collection ns = noi.getClassifiers();
+    if ((ns != null) && (ns.size()>0)) {
+      Iterator itcol = ns.iterator();
       while (itcol.hasNext()) {  
         MClassifier cls = (MClassifier) itcol.next();  
         noi.removeClassifier(cls);  
