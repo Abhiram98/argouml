@@ -53,9 +53,9 @@ public class UMLExpressionBodyField
     private boolean _notifyModel;
     
     public UMLExpressionBodyField(UMLExpressionModel2 model,
-				  boolean notifyModel) {
+				  boolean n) {
         _model = model;
-        _notifyModel = notifyModel;
+        _notifyModel = n;
         getDocument().addDocumentListener(this);       
     }
 
