@@ -189,11 +189,11 @@ public class UMLStateDiagram extends UMLDiagram {
      *
      * @param namespace Class from the UML model...connects the class to
      * the Statechart diagram.
-     * @param sm StateMachine from the UML model
+     * @param machine StateMachine from the UML model
      * @author psager@tigris.org Jan. 24, 2oo2
      */
     public void setup(Object namespace,
-		      Object /*MStateMachine*/ sm) {
+		      Object /*MStateMachine*/ machine) {
         setNamespace(namespace);
 
         // add the diagram as a listener to the statemachine so
@@ -201,12 +201,12 @@ public class UMLStateDiagram extends UMLDiagram {
         // Remark MVW: It also works without the next line.... So why?
         // UmlModelEventPump.getPump().addModelEventListener(this, sm);
 
-        theStateMachine = sm;
+        theStateMachine = machine;
 
         StateDiagramGraphModel gm = new StateDiagramGraphModel();
         gm.setHomeModel(namespace);
-        if (sm != null) {
-            gm.setMachine(sm);
+        if (machine != null) {
+            gm.setMachine(machine);
         }
         StateDiagramRenderer rend = new StateDiagramRenderer(); // singleton
 
