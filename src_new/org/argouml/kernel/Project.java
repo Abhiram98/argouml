@@ -99,7 +99,7 @@ public class Project implements java.io.Serializable, TargetListener {
     /**
      * TODO: should just be the directory to write.
      */
-    private URL url;
+    private URL uri;
 
     /* The preferences with project-scope: */
     private String authorname;
@@ -160,7 +160,7 @@ public class Project implements java.io.Serializable, TargetListener {
      */
     public Project(URL theProjectUrl) {
         this();
-        url = PersistenceManager.getInstance().fixUrlExtension(theProjectUrl);
+        uri = PersistenceManager.getInstance().fixUrlExtension(theProjectUrl);
     }
 
     /**
@@ -220,10 +220,10 @@ public class Project implements java.io.Serializable, TargetListener {
      */
     public String getName() {
         // TODO: maybe separate name
-        if (url == null) {
+        if (uri == null) {
             return UNTITLED_FILE;
         }
-        String name = url.getFile();
+        String name = uri.getFile();
         int i = name.lastIndexOf('/');
         return name.substring(i + 1);
     }
@@ -251,7 +251,7 @@ public class Project implements java.io.Serializable, TargetListener {
      * @return The URL.
      */
     public URL getURL() {
-        return url;
+        return uri;
     }
 
     /**
@@ -265,11 +265,11 @@ public class Project implements java.io.Serializable, TargetListener {
         }
 
         if (LOG.isDebugEnabled()) {
-            LOG.debug("Setting project URL from \"" + url
+            LOG.debug("Setting project URL from \"" + uri
                       + "\" to \"" + theUrl + "\".");
         }
 
-        url = theUrl;
+        uri = theUrl;
     }
 
     /**
@@ -285,13 +285,13 @@ public class Project implements java.io.Serializable, TargetListener {
 
             if (LOG.isDebugEnabled()) {
                 LOG.debug("Setting project file name from \""
-                          + url
+                          + uri
                           + "\" to \""
                           + theProjectUrl
                           + "\".");
             }
 
-            url = theProjectUrl;
+            uri = theProjectUrl;
         } catch (MalformedURLException murle) {
             LOG.error("problem in setFile:" + file, murle);
         } catch (IOException ex) {
@@ -1127,7 +1127,7 @@ public class Project implements java.io.Serializable, TargetListener {
      * @return URL
      */
     public URL getUrl() {
-        return url;
+        return uri;
     }
 
     /**
@@ -1160,7 +1160,7 @@ public class Project implements java.io.Serializable, TargetListener {
      * @param theUrl The url to set
      */
     public void setUrl(URL theUrl) {
-        url = theUrl;
+        uri = theUrl;
     }
 
     /**
@@ -1293,7 +1293,7 @@ public class Project implements java.io.Serializable, TargetListener {
         uuidRefs = null;
         defaultModelTypeCache = null;
 
-        url = null;
+        uri = null;
         authorname = null;
         authoremail = null;
         description = null;
