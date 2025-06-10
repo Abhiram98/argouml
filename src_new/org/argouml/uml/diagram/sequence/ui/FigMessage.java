@@ -204,7 +204,7 @@ public abstract class FigMessage
         }
     }
 
-    public MessageNode getSrcMessagePort() {
+    public MessageNode getSourceMessageNode() {
         return ((FigMessagePort) getSourcePortFig()).getNode();
     }
 
