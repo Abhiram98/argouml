@@ -11,10 +11,8 @@ import com.sun.java.swing.tree.*;
 import com.sun.java.swing.text.*;
 import com.sun.java.swing.border.*;
 
-import uci.util.*;
 import uci.uml.Foundation.Core.*;
 import uci.uml.Foundation.Data_Types.*;
-import uci.uml.Model_Management.*;
 
 public class PropPanelAssoc extends PropPanel
 implements DocumentListener, ItemListener, ChangeListener {
@@ -34,7 +32,7 @@ implements DocumentListener, ItemListener, ChangeListener {
   // instance vars
   JLabel _roleALabel = new JLabel("Role Name: ");
   JTextField _roleAField = new JTextField();
-  JLabel _visALabel = new JLabel("Visibility: ");
+  JLabel _aggALabel = new JLabel("Visibility: ");
   JComboBox _visAField = new JComboBox(VISIBILITIES);
   JLabel _multALabel = new JLabel("Multiplicity: ");
   JComboBox _multAField = new JComboBox(MULTS);
@@ -75,8 +73,8 @@ implements DocumentListener, ItemListener, ChangeListener {
     gb.setConstraints(_roleALabel, c);
     add(_roleALabel);
     c.gridy = 6;
-    gb.setConstraints(_visALabel, c);
-    add(_visALabel);
+    gb.setConstraints(_aggALabel, c);
+    add(_aggALabel);
     c.gridy = 7;
     gb.setConstraints(_multALabel, c);
     add(_multALabel);
