@@ -131,12 +131,12 @@ public class ExtensionMechanismsFactory extends AbstractUmlModelFactory {
     }
 
     public MStereotype buildStereotype(Object/*MModelElement*/ modelElement,
-				       String text) {
+				       String theName) {
         MModelElement m = (MModelElement) modelElement;
         // if (m == null && text == null)
 	//  throw new IllegalArgumentException("one of the arguments is null");
         MStereotype stereo = (MStereotype) createStereotype();
-        stereo.setName(text);
+        stereo.setName(theName);
         stereo.setBaseClass(ExtensionMechanismsHelper.getHelper()
 			    .getMetaModelName(m));
         MStereotype stereo2 =
