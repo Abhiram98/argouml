@@ -24,10 +24,13 @@
 
 package org.argouml.uml.reveng.java;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Hashtable;
 import java.util.Iterator;
+import java.util.HashSet;
 import java.util.Stack;
+import java.util.StringTokenizer;
 import java.util.Vector;
 
 import org.apache.log4j.Logger;
@@ -105,6 +108,16 @@ public class Modeller {
      * Arbitrary attributes.
      */
     private Hashtable attributes = new Hashtable();
+
+    /**
+     * Vector of parsed method calls.
+     */
+    private Vector methodCalls = new Vector();
+
+    /**
+     * HashMap of parsed local variables.
+     */
+    private Hashtable localVariables = new Hashtable();
 
     /**
      * Create a new modeller.
@@ -231,7 +244,8 @@ public class Modeller {
         ownerPackageName = getPackageName(currentName);
 	while (!"".equals(ownerPackageName)) {
 	    if (getDiagram() != null
-		&& importSession.isCreateDiagramsChecked()
+		&& importSession != null
+                && importSession.isCreateDiagramsChecked()
 		&& getDiagram().isDiagramInProject(ownerPackageName)) {
 
                 getDiagram().selectClassDiagram(getPackage(ownerPackageName),
@@ -244,13 +258,13 @@ public class Modeller {
 	}
 	// Save src_path in the upper package
 	Object mPackage = getPackage(currentName);
-	if (importSession.getSrcPath() != null
+	if (importSession != null && importSession.getSrcPath() != null
 	    && Model.getFacade().getTaggedValue(mPackage, "src_path") == null) {
 	    Model.getCoreHelper().setTaggedValue(mPackage, "src_path",
 				       importSession.getSrcPath());
 	}
 
-	// Find or create a MPackage NSUML object for this package.
+	// Find or create a Package model element for this package.
 	mPackage = getPackage(name);
         currentPackageName = name;
 
@@ -449,7 +463,7 @@ public class Modeller {
 			    .getInterface(getClassifierName(interfaceName));
 		    Object mAbstraction =
 			getAbstraction(mInterface, mClass);
-		    if (Model.getFacade().getSuppliers(mAbstraction).size() 
+		    if (Model.getFacade().getSuppliers(mAbstraction).size()
 		            == 0) {
 			Model.getCoreHelper().addSupplier(
 			        mAbstraction,
@@ -459,7 +473,7 @@ public class Modeller {
 		    Model.getCoreHelper().setNamespace(
 		            mAbstraction,
 		            currentPackage);
-		    Model.getCoreHelper().setStereotype(
+		    Model.getCoreHelper().addStereotype(
 		            mAbstraction,
 		            getStereotype("realize"));
 		} catch (ClassifierNotFoundException e) {
@@ -567,7 +581,7 @@ public class Modeller {
                                  String javadoc) {
         Object mClassifier;
         Object mNamespace;
-        
+
         if (parseState.getClassifier() != null) {
             // the new classifier is a java inner class
             mClassifier =
@@ -579,8 +593,8 @@ public class Modeller {
             mClassifier = Model.getFacade().lookupIn(currentPackage, name);
             mNamespace = currentPackage;
         }
-        
-        
+
+
         if (mClassifier == null) {
             // if the classifier could not be could in the model
             if (LOG.isInfoEnabled()) {
@@ -596,49 +610,22 @@ public class Modeller {
             }
             cleanModelElement(mClassifier);
         }
-        
+
         parseState.innerClassifier(mClassifier);
 
         // set up the component residency (only for top level classes)
         if (parseState.getClassifier() == null) {
             // set the clasifier to be a resident in its component:
             // (before we push a new parse state on the stack)
-            Object residentDep = null;
-
-            // try find an existing residency
-            Iterator dependenciesIt =
-                Model.getCoreHelper()
-                    .getDependencies(mClassifier, parseState.getComponent())
-		        .iterator();
-            while (dependenciesIt.hasNext()) {
-
-                Object dependency = dependenciesIt.next();
-                residentDep = dependency;
-                break;
-            }
-
-            // if no existing residency was found.
-            if (residentDep == null) {
-
-                // this doesn't work because of a bug in NSUML (the
-                // ElementResidence association class is never saved
-                // to the xmi).
-                // //UmlHelper.getHelper().getCore()
-                // .setResident(parseState.getComponent(),mClassifier);
-
-                // therefore temporarily use a non-standard hack:
-                //if (parseState.getComponent() == null) addComponent();
-                residentDep = Model.getCoreFactory()
-                    .buildDependency(parseState.getComponent(), mClassifier);
-                Model.getExtensionMechanismsFactory().buildStereotype(
-				     residentDep,
-				     "resident",
-				     model);
-                String newName =
-                    Model.getFacade().getName(parseState.getComponent())
-                    + " -(location of)-> "
-                    + Model.getFacade().getName(mClassifier);
-                Model.getCoreHelper().setName(residentDep, newName);
+            
+            // This test is carried over from a previous implementation,
+            // but I'm not sure why it would already be set - tfm
+            if (Model.getFacade().getElementResidences(mClassifier).isEmpty()) {
+                Object resident = Model.getCoreFactory()
+                        .createElementResidence();
+                Model.getCoreHelper().setResident(resident, mClassifier);
+                Model.getCoreHelper().setContainer(resident,
+                        parseState.getComponent());
             }
         }
 
@@ -647,22 +634,8 @@ public class Modeller {
         parseState = new ParseState(parseState, mClassifier, currentPackage);
 
         setVisibility(mClassifier, modifiers);
-        
-        /*
-         * Changed 2001-10-05 STEFFEN ZSCHALER
-         *
-         * Was (space added below!):
-         *
-         if((javadoc == null) || "".equals(javadoc)) {
-         javadoc = "/** * /";
-         }
-         getTaggedValue(mClassifier, "documentation").setValue(javadoc);
-         *
-         */
-
         addDocumentationTag (mClassifier, javadoc);
-        
-        
+
         return mClassifier;
     }
 
@@ -671,7 +644,7 @@ public class Modeller {
     */
     public void popClassifier() {
         // now create diagram if it doesn't exists in project
-	if (importSession.isCreateDiagramsChecked()) {
+	if (importSession != null && importSession.isCreateDiagramsChecked()) {
 	    if (getDiagram() == null) {
 		diagram = new DiagramInterface(Globals.curEditor());
 		if (currentPackageName != null
@@ -701,14 +674,14 @@ public class Modeller {
         // add the current classifier to the diagram.
         Object classifier = parseState.getClassifier();
         if (Model.getFacade().isAInterface(classifier)) {
-            if (getDiagram() != null
+            if (getDiagram() != null && importSession != null
                     && importSession.isCreateDiagramsChecked()) {
 		diagram.addInterface(classifier,
 				      importSession.isMinimiseFigsChecked());
             }
         } else {
             if (Model.getFacade().isAClass(classifier)) {
-                if (getDiagram() != null
+                if (getDiagram() != null && importSession != null
                         && importSession.isCreateDiagramsChecked()) {
                     diagram.addClass(classifier,
 				      importSession.isMinimiseFigsChecked());
@@ -762,9 +735,9 @@ public class Modeller {
 	            Model.getConcurrencyKind().getSequential());
 	}
 
-	for (Iterator i = 
-	        Model.getFacade().getParameters(mOperation).iterator();
-	     i.hasNext();) {
+        Collection c = new ArrayList(Model.getFacade()
+                .getParameters(mOperation));
+	for (Iterator i = c.iterator(); i.hasNext();) {
 	    Model.getCoreHelper().removeParameter(mOperation, i.next());
 	}
 
@@ -777,7 +750,7 @@ public class Modeller {
                 && name.equals(Model.getFacade().getName(parseState
                         .getClassifier())))) {
 	    // Constructor
-	    Model.getCoreHelper().setStereotype(mOperation,
+	    Model.getCoreHelper().addStereotype(mOperation,
                 getStereotype(mOperation, "create", "BehavioralFeature"));
 	} else {
 	    try {
@@ -792,8 +765,10 @@ public class Modeller {
 		    .getCurrentProject().findFigsForMember(mOperation);
 		mParameter = Model.getCoreFactory().buildParameter(
 		        mOperation, mdl, voidType, propertyChangeListeners);
-		Model.getCoreHelper().setName(mParameter, "return");
-		Model.getCoreHelper().setKindToReturn(mParameter);
+                Model.getCoreHelper().setName(mParameter, "return");
+                Model.getCoreHelper().setKind(
+                        mParameter,
+                        Model.getDirectionKind().getReturnParameter());
 
                 Model.getCoreHelper().setType(mParameter, mClassifier);
 	    } catch (ClassifierNotFoundException e) {
@@ -825,7 +800,8 @@ public class Modeller {
                         mOperation, mdl, voidType, propertyChangeListeners);
 		Model.getCoreHelper().setName(mParameter,
 				    (String) parameter.elementAt(2));
-		Model.getCoreHelper().setKindToIn(mParameter);
+		Model.getCoreHelper().setKind(mParameter,
+                        Model.getDirectionKind().getInParameter());
                 if (Model.getFacade().isAClassifier(mClassifier)) {
                     Model.getCoreHelper().setType(mParameter, mClassifier);
                 } else {
@@ -849,21 +825,6 @@ public class Modeller {
 			 e);
 	    }
 	}
-
-
-	/*
-	 * Changed 2001-10-05 STEFFEN ZSCHALER.
-	 *
-	 * Was (space added below!):
-	 *
-	 if((javadoc == null) || "".equals(javadoc)) {
-	 javadoc = "/** * /";
-	 }
-	 getTaggedValue(mOperation, "documentation").setValue(javadoc);
-	 *
-	 * Moved to end of method 2001-11-05 to allow addDocumentationTag to
-	 * access as much information as possible
-	 */
 
 	addDocumentationTag (mOperation, javadoc);
 
@@ -897,7 +858,7 @@ public class Modeller {
 
         // Add this method as a feature to the classifier that owns
         // the operation.
-        Model.getCoreHelper().addFeature(Model.getFacade().getOwner(op), 
+        Model.getCoreHelper().addFeature(Model.getFacade().getOwner(op),
                 method);
     }
 
@@ -950,8 +911,10 @@ public class Modeller {
 	    || (Model.getFacade().getNamespace(mClassifier)
 		== getPackage("java.lang"))) {
 
-            Object mAttribute = getAttribute(name, initializer, mClassifier);
-
+            Object mAttribute = parseState.getAttribute(name);
+            if (mAttribute == null) {
+                mAttribute = buildAttribute(parseState.getClassifier(), name);
+            }            
             parseState.feature(mAttribute);
 
             setOwnerScope(mAttribute, modifiers);
@@ -973,25 +936,9 @@ public class Modeller {
 
                 // we must remove line endings and tabs from the intializer
                 // strings, otherwise the classes will display horribly.
-                int index = 0;
-		index = initializer.indexOf("\n");
-                while (index != -1) {
-                    initializer =
-			initializer.substring(0, index)
-			+ initializer.substring(index + 2,
-						initializer.length());
-                    index = initializer.indexOf("\n");
-                }
-
-		index = initializer.indexOf("\t");
-                while (index != -1) {
-                    initializer =
-			initializer.substring(0, index)
-			+ initializer.substring(index + 2,
-						initializer.length());
-                    index = initializer.indexOf("\t");
-                }
-
+                initializer = initializer.replace('\n', ' ');
+                initializer = initializer.replace('\t', ' ');
+                
 		Object newInitialValue =
 		    Model.getDataTypesFactory()
 		        .createExpression("Java",
@@ -1039,7 +986,7 @@ public class Modeller {
     private Object getGeneralization(Object mPackage,
                                      Object parent,
                                      Object child) {
-        String name = Model.getFacade().getName(child) + " -> " 
+        String name = Model.getFacade().getName(child) + " -> "
             + Model.getFacade().getName(parent);
         Object mGeneralization = null;
         mGeneralization = Model.getFacade().getGeneralization(child, parent);
@@ -1064,10 +1011,10 @@ public class Modeller {
      */
     private Object getAbstraction(Object parent,
                                   Object child) {
-        String name = Model.getFacade().getName(child) + " -> " 
+        String name = Model.getFacade().getName(child) + " -> "
             + Model.getFacade().getName(parent);
         Object mAbstraction = null;
-        for (Iterator i = 
+        for (Iterator i =
                 Model.getFacade().getClientDependencies(child).iterator();
 	     i.hasNext();) {
             mAbstraction = i.next();
@@ -1133,7 +1080,7 @@ public class Modeller {
     private Object searchPackageInModel(String name) {
 	if ("".equals(getPackageName(name))) {
 	    return Model.getFacade().lookupIn(model, name);
-	} 
+	}
         Object owner = searchPackageInModel(getPackageName(name));
         return owner == null
             ? null
@@ -1211,35 +1158,19 @@ public class Modeller {
        not found, a new one is created.
 
        @param name The name of the attribute.
-       @param initializer The initializer code.
-       @param mClassifier The type, used when checking for existing
-       association.
        @return The attribute found or created.
     */
-    private Object getAttribute(String name,
-                                String initializer,
-                                Object mClassifier) {
-    	Collection list = parseState.getFeatures(name);
-        Object mAttribute = null;
-	for (Iterator it = list.iterator(); it.hasNext();) {
-	    Object o = it.next();
-	    if (Model.getFacade().isAAttribute(o)) {
-		mAttribute = o;
-		break;
-	    }
-	}
-        if (mAttribute == null) {
-            Object cls = parseState.getClassifier();
-            Collection propertyChangeListeners = ProjectManager.getManager()
-                .getCurrentProject().findFigsForMember(cls);
-            Object intType = ProjectManager.getManager()
-                .getCurrentProject().findType("int");
-            Object mdl = ProjectManager.getManager()
-                .getCurrentProject().getModel();
-            mAttribute = Model.getCoreFactory()
-                .buildAttribute(cls, mdl, intType, propertyChangeListeners);
-            Model.getCoreHelper().setName(mAttribute, name);
-        }
+    private Object buildAttribute(Object classifier, String name) {
+
+        Collection project = ProjectManager.getManager()
+                .getCurrentProject().findFigsForMember(classifier);
+        Object intType = ProjectManager.getManager().getCurrentProject()
+                .findType("int");
+        Object myModel = ProjectManager.getManager().getCurrentProject()
+                .getModel();
+        Object mAttribute = Model.getCoreFactory().buildAttribute(classifier,
+                myModel, intType, project);
+        Model.getCoreHelper().setName(mAttribute, name);
         return mAttribute;
     }
 
@@ -1298,7 +1229,7 @@ public class Modeller {
                 Model.getExtensionMechanismsFactory()
                     .buildStereotype(name, model);
         }
-        
+
         if (!Model.getFacade().isAStereotype(stereotype)) {
             // and so this piece of code may create an existing stereotype
             // in error.
@@ -1307,7 +1238,7 @@ public class Modeller {
                 Model.getExtensionMechanismsFactory()
                     .buildStereotype(name, model);
         }
-        
+
         LOG.info("Found it");
         return stereotype;
     }
@@ -1334,7 +1265,7 @@ public class Modeller {
             Iterator iter = stereos.iterator();
             while (iter.hasNext()) {
                 Object stereotype = iter.next();
-                if (Model.getUmlHelper().getExtensionMechanisms()
+                if (Model.getExtensionMechanismsHelper()
                         .isStereotypeInh(stereotype, name, baseClass)) {
                     LOG.info("Returning the existing stereotype of <<"
                             + Model.getFacade().getName(stereotype) + ">>");
@@ -1342,6 +1273,9 @@ public class Modeller {
                 }
             }
         }
+        // TODO: Instead of failing, this should create any stereotypes that it
+        // requires.  Most likely cause of failure is that the stereotype isn't
+        // included in the profile that is being used. - tfm 20060224
         throw new IllegalArgumentException("Could not find "
 					   + "a suitable stereotype for "
 					   + me + " " + name + " "
@@ -1391,7 +1325,7 @@ public class Modeller {
 	int lastDot = name.lastIndexOf('.');
 	if (lastDot == -1) {
 	    return "";
-	} 
+	}
         return name.substring(0, lastDot);
     }
 
@@ -1453,10 +1387,10 @@ public class Modeller {
 	            element,
 	            Model.getVisibilityKind().getPublic());
 	} else {
-            Model.getCoreHelper().setTaggedValue(
+            // Default Java visibility is "package"
+            Model.getCoreHelper().setVisibility(
                     element,
-                    "src_visibility",
-                    "default");
+                    Model.getVisibilityKind().getPackage());
 	}
     }
 
@@ -1525,13 +1459,14 @@ public class Modeller {
     private void addJavadocTagContents(Object me,
 				       String sTagName,
 				       String sTagData) {
-	if ((sTagName.equals("invariant"))
-	    || (sTagName.equals("pre-condition"))
-	    || (sTagName.equals("post-condition"))) {
+        int colonPos = (sTagData != null) ? sTagData.indexOf(':') : -1;
+        if (colonPos != -1 && (("invariant".equals(sTagName))
+	    || ("pre-condition".equals(sTagName))
+	    || ("post-condition".equals(sTagName)))) {
 
 	    // add as OCL constraint
 	    String sContext = OCLUtil.getContextString(me);
-	    String name = sTagData.substring(0, sTagData.indexOf(':'));
+	    String name = sTagData.substring(0, colonPos);
 	    String body = null;
 	    if (sTagName.equals ("invariant")) {
 		// add as invariant constraint Note that no checking
@@ -1557,10 +1492,39 @@ public class Modeller {
 		        Model.getFacade().getNamespace(me),
 		        mc);
 	    }
-	} else {
-	    Model.getExtensionMechanismsHelper().setValueOfTag(
-	            getTaggedValue(me, sTagName),
-	            sTagData);
+        } else {
+            if ("stereotype".equals(sTagName)) {
+                // multiple stereotype support: 
+                // make one stereotype tag from many stereotype tags
+                Object tv = getTaggedValue(me, sTagName);
+                if (tv != null) {
+                    String sStereotype = Model.getFacade().getValueOfTag(tv);
+                    if (sStereotype != null && sStereotype.length() > 0) {
+                        sTagData = sStereotype + ',' + sTagData;
+                    }
+                }
+                // now eliminate multiple entries in that comma separated list
+                HashSet stSet = new HashSet();
+                StringTokenizer st = new StringTokenizer(sTagData, ", ");
+                while (st.hasMoreTokens()) {
+                    stSet.add(st.nextToken().trim());
+                }
+                StringBuffer sb = new StringBuffer();
+                Iterator iter = stSet.iterator();
+                while (iter.hasNext()) {
+                    if (sb.length() > 0) {
+                        sb.append(',');
+                    }
+                    sb.append(iter.next());
+                }
+                sTagData = sb.toString();
+
+            }
+            Model.getExtensionMechanismsHelper().addTaggedValue(
+                    me,
+                    Model.getExtensionMechanismsFactory().buildTaggedValue(
+                            sTagName, sTagData));
+
 	}
     }
 
@@ -1592,8 +1556,8 @@ public class Modeller {
 		    break;
 		case ' ':   // all white space, hope I didn't miss any ;-)
 		case '\t':
+		    // ignore white space before the first asterisk
 		    if (!fHadAsterisk) {
-			// forget every white space before the first asterisk
 			nStartPos++;
 			break;
 		    }
@@ -1666,74 +1630,97 @@ public class Modeller {
 		    fHadAsterisk = false;
 		}
 	    }
-	    sJavaDocs = sbPureDocs.toString();
-	    /* After this, we have the documentation text, but
-	     * unfortunately, there's still a trailing '/' left. If
-	     * this is even the only thing on it's line, we want to
-	     * remove the complete line, otherwise we remove just the
-	     * '/'.
-	     *
-	     * This will be either at the end of the actual comment
-	     * text or at the end of the last tag.
-	     */
+            sJavaDocs = sbPureDocs.toString();
+            
+            /*
+             * After this, we have the documentation text, but there's still a
+             * trailing '/' left, either at the end of the actual comment text
+             * or at the end of the last tag.
+             */
+            sJavaDocs = removeTrailingSlash(sJavaDocs);
+            
+            // handle last tag, if any (strip trailing slash there too)
 	    if (sCurrentTagName != null) {
-		// handle last tag...
-		sCurrentTagData = sCurrentTagData.substring(0,
-		    (sCurrentTagData.lastIndexOf('/') - 1));
-
-		if (sCurrentTagData.length() > 0
-		    && (sCurrentTagData.charAt(sCurrentTagData.length() - 1)
-			== '\n')) {
-		    sCurrentTagData = sCurrentTagData.substring(0,
-		            (sCurrentTagData.length() - 1));
-		}
-		// store tag
+		sCurrentTagData = removeTrailingSlash(sCurrentTagData);
 		addJavadocTagContents (modelElement, sCurrentTagName,
 				       sCurrentTagData);
-	    } else {
-		sJavaDocs =
-		    sJavaDocs.substring (0,
-		            sJavaDocs.lastIndexOf ('/') - 1);
-		if (sJavaDocs.length() > 0) {
-		    if (sJavaDocs.charAt (sJavaDocs.length() - 1) == '\n') {
-			sJavaDocs =
-			    sJavaDocs.substring (0, sJavaDocs.length() - 1);
-		    }
-		}
-	    }
-	    if (sJavaDocs.endsWith("/")) {
-	        sJavaDocs = sJavaDocs.substring(0, sJavaDocs.length() - 1);
 	    }
 
-	    // Do special things:
-	    // Now store documentation text
-	    Model.getExtensionMechanismsHelper().setValueOfTag(getTaggedValue(
-                modelElement, "documentation"), sJavaDocs);
-	    // If there is a tagged value named stereotype, make it a real
-	    // stereotype
-            Object tv =
-                Model.getFacade().getTaggedValue(modelElement, "stereotype");
-            String stereo = null;
-            if (tv != null) {
-                stereo = Model.getFacade().getValueOfTag(tv);
+	    // Now store documentation text in a tagged value
+	    Model.getExtensionMechanismsHelper().addTaggedValue(
+                    modelElement,
+                    Model.getExtensionMechanismsFactory().buildTaggedValue(
+                            "documentation", sJavaDocs));
+	    addStereotypes(modelElement);
+        }
+    }
+
+
+    /*
+     * Remove a trailing slash, including the entire line if it's the only thing
+     * on the line. 
+     */
+    private String removeTrailingSlash(String s) {
+        if (s.endsWith("\n/")) {
+            return s.substring(0, s.length() - 2);
+        } else  if (s.endsWith("/")) {
+            return s.substring(0, s.length() - 1);
+        } else {
+            return s;
+        }
+    }
+    
+    /*
+     * If there is a tagged value named 'stereotype', make it a real
+     * stereotype and remove the tagged value.
+     * We allow multiple instances of this tagged value 
+     * AND parse a single instance for multiple stereotypes
+     */
+    private void addStereotypes(Object modelElement) {
+        Object tv = Model.getFacade()
+                .getTaggedValue(modelElement, "stereotype");
+        if (tv != null) {
+            String stereo = Model.getFacade().getValueOfTag(tv);
+            if (stereo != null && stereo.length() > 0) {
+                StringTokenizer st = new StringTokenizer(stereo, ", ");
+                while (st.hasMoreTokens()) {
+                    Model.getCoreHelper().addStereotype(modelElement,
+                            getStereotype(st.nextToken().trim()));
+                }
             }
-	    if (stereo != null && stereo.length() > 0) {
-		Model.getCoreHelper().setStereotype(
-		        modelElement,
-		        getStereotype(stereo));
-	    }
-	}
+            Model.getExtensionMechanismsHelper().removeTaggedValue(
+                    modelElement, tv);
+        }
     }
 
     /**
-     * This method currently does nothing.<p>
-     *
-     * Once we start reverse engineering interactions, this is used.
-     *
-     * @param method The method name called.
-     * @param obj The object it is called in.
+     * Collect parsed method calls. Used for reverse engineering of
+     * interactions.
+     * 
+     * @param methodName
+     *            The method name called.
      */
-    public void addCall(String method, String obj) {
+    public void addCall(String methodName) {
+        methodCalls.add(methodName);
     }
 
+    public synchronized Vector getMethodCalls() {
+        return methodCalls;
+    }
+
+    public void clearMethodCalls() {
+        methodCalls.clear();
+    }
+
+    public void addLocalVariableDeclaration(String type, String name) {
+        localVariables.put(name, type);
+    }
+
+    public Hashtable getLocalVariableDeclarations() {
+        return localVariables;
+    }
+
+    public void clearLocalVariableDeclarations() {
+        localVariables.clear();
+    }
 }

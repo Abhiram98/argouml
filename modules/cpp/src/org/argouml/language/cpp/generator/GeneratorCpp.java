@@ -1564,8 +1564,8 @@ public class GeneratorCpp extends Generator2
      */
     private void generateClassifierBodyAttributes(Object cls,
             StringBuffer sb) {
-        Collection strs = Model.getFacade().getAttributes(cls);
-        if (strs.isEmpty() || (generatorPass != HEADER_PASS)) {
+        Collection attrs = Model.getFacade().getAttributes(cls);
+        if (attrs.isEmpty() || (generatorPass != HEADER_PASS)) {
             return;
         }
         String tv = null; // helper for tagged values
@@ -1578,7 +1578,7 @@ public class GeneratorCpp extends Generator2
         for (int i = 0; i < ALL_PARTS.length; i++) {
             int publicProtectedPrivate = ALL_PARTS[i];
 
-            Iterator strEnum = strs.iterator();
+            Iterator strEnum = attrs.iterator();
             boolean isVisibilityLinePrinted = false;
             while (strEnum.hasNext()) {
                 Object sf = strEnum.next();
