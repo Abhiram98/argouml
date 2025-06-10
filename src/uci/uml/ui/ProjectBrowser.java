@@ -32,13 +32,12 @@ import uci.argo.kernel.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
-import com.sun.java.swing.*;
+
 import com.sun.java.swing.event.*;
 import com.sun.java.swing.tree.*;
 // import com.sun.java.swing.text.*;
 // import com.sun.java.swing.border.*;
 
-import uci.util.*;
 import uci.ui.*;
 import uci.gef.*;
 import uci.uml.Foundation.Core.*;
@@ -267,9 +266,9 @@ implements IStatusBar {
     JMenuItem newItem = file.add(_actionNew);
     newItem.setMnemonic('N');
     newItem.setAccelerator(ctrlN);
-    JMenuItem openItem = file.add(_actionOpen);
-    openItem.setMnemonic('O');
-    openItem.setAccelerator(ctrlO);
+    JMenuItem openProjectItem = file.add(_actionOpen);
+    openProjectItem.setMnemonic('O');
+    openProjectItem.setAccelerator(ctrlO);
     JMenuItem openXMIItem = file.add(_actionOpenXMI);
     JMenuItem saveItem = file.add(_actionSave);
     saveItem.setMnemonic('S');
