@@ -31,7 +31,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
 import java.util.*;
-import com.sun.java.swing.*;
+
 import com.sun.java.swing.plaf.metal.MetalLookAndFeel;
 
 import uci.gef.*;
@@ -103,7 +103,7 @@ implements VetoableChangeListener, DelayedVetoableChangeListener,
     addPathItem(_destRole,
 		new PathConvPercentPlusConst(this, 100, -35, -15));
     setBetweenNearestPoints(true);
-    updateText();
+    modelChanged();
 
     _name.addPropertyChangeListener(this);
     _srcRole.addPropertyChangeListener(this);
@@ -135,7 +135,7 @@ implements VetoableChangeListener, DelayedVetoableChangeListener,
     // throws PropertyVetoException 
     //System.out.println("FigAssociation got a delayed change notification!");
     Object src = pce.getSource();
-    updateText();
+    modelChanged();
   }
 
   public void propertyChange(PropertyChangeEvent pve) {
@@ -204,7 +204,7 @@ implements VetoableChangeListener, DelayedVetoableChangeListener,
   }
 
 
-  protected void updateText() {
+  protected void modelChanged() {
     Association as = (Association) getOwner();
     String asNameStr = GeneratorDisplay.Generate(as.getName());
 
