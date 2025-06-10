@@ -86,26 +86,26 @@ public class TestJavaImportClass extends TestCase {
      * Test if the package was processed correctly.
      */
     public void testPackage() {
-        _package = Model.getFacade().lookupIn(_model, "testpackage");
-        assertNotNull("No package \"testpackage\" found in model.", _package);
+        parsedPackage = Model.getFacade().lookupIn(_model, "testpackage");
+        assertNotNull("No package \"testpackage\" found in model.", parsedPackage);
         assertEquals("Inconsistent package name.",
-            "testpackage", Model.getFacade().getName(_package));
+            "testpackage", Model.getFacade().getName(parsedPackage));
         assertEquals("The namespace of the package should be the model.",
-            _model, Model.getFacade().getNamespace(_package));
+            _model, Model.getFacade().getNamespace(parsedPackage));
         assertTrue("The package should be recognized as a package.", 
-                Model.getFacade().isAPackage(_package));
+                Model.getFacade().isAPackage(parsedPackage));
     }
 
     /**
      * Test if the import was processed correctly.
      */
     public void testImport() {
-        if (_package == null) {
-            _package = Model.getFacade().lookupIn(_model, "testpackage");
-            assertNotNull("No package \"testpackage\" found in model.", 
-                    _package);
+        if (parsedPackage == null) {
+            parsedPackage = Model.getFacade().lookupIn(_model, "testpackage");
+            assertNotNull("No package \"testpackage\" found in model.",
+                    parsedPackage);
         }
-        Collection ownedElements = Model.getFacade().getOwnedElements(_package);
+        Collection ownedElements = Model.getFacade().getOwnedElements(parsedPackage);
         assertNotNull("No elements owned by  \"testpackage\".", ownedElements);
         Object component = null;
         Iterator iter = ownedElements.iterator();
@@ -161,17 +161,17 @@ public class TestJavaImportClass extends TestCase {
      * Test if the import was processed correctly.
      */
     public void testClass() {
-        if (_package == null) {
-            _package = Model.getFacade().lookupIn(_model, "testpackage");
+        if (parsedPackage == null) {
+            parsedPackage = Model.getFacade().lookupIn(_model, "testpackage");
             assertNotNull("No package \"testpackage\" found in model.",
-                    _package);
+                    parsedPackage);
         }
-        _class = Model.getFacade().lookupIn(_package, "TestClass");
+        _class = Model.getFacade().lookupIn(parsedPackage, "TestClass");
         assertNotNull("No class \"TestClass\" found.", _class);
         assertEquals("Inconsistent class name.",
             "TestClass", Model.getFacade().getName(_class));
         assertEquals("The namespace of the class should be \"testpackage\".",
-            _package, Model.getFacade().getNamespace(_class));
+                parsedPackage, Model.getFacade().getNamespace(_class));
         assertTrue("The class should be recognized as a class.", 
                 Model.getFacade().isAClass(_class));
         assertTrue("The class should be abstract.", 
@@ -229,13 +229,13 @@ public class TestJavaImportClass extends TestCase {
      * Test if the attributes were processed correctly.
      */
     public void testAttributes() {
-        if (_package == null) {
-            _package = Model.getFacade().lookupIn(_model, "testpackage");
-            assertNotNull("No package \"testpackage\" found in model.", 
-                    _package);
+        if (parsedPackage == null) {
+            parsedPackage = Model.getFacade().lookupIn(_model, "testpackage");
+            assertNotNull("No package \"testpackage\" found in model.",
+                    parsedPackage);
         }
         if (_class == null) {
-            _class = Model.getFacade().lookupIn(_package, "TestClass");
+            _class = Model.getFacade().lookupIn(parsedPackage, "TestClass");
             assertNotNull("No class \"TestClass\" found.", _class);
         }
         Collection attributes = Model.getFacade().getAttributes(_class);
@@ -291,13 +291,13 @@ public class TestJavaImportClass extends TestCase {
      * Test if the association was processed correctly.
      */
     public void testAssociation() {
-        if (_package == null) {
-            _package = Model.getFacade().lookupIn(_model, "testpackage");
-            assertNotNull("No package \"testpackage\" found in model.", 
-                    _package);
+        if (parsedPackage == null) {
+            parsedPackage = Model.getFacade().lookupIn(_model, "testpackage");
+            assertNotNull("No package \"testpackage\" found in model.",
+                    parsedPackage);
         }
         if (_class == null) {
-            _class = Model.getFacade().lookupIn(_package, "TestClass");
+            _class = Model.getFacade().lookupIn(parsedPackage, "TestClass");
             assertNotNull("No class \"TestClass\" found.", _class);
         }
         Collection associationEnds = 
@@ -342,13 +342,13 @@ public class TestJavaImportClass extends TestCase {
      * Test if the operations were processed correctly.
      */
     public void testOperations() {
-        if (_package == null) {
-            _package = Model.getFacade().lookupIn(_model, "testpackage");
-            assertNotNull("No package \"testpackage\" found in model.", 
-                    _package);
+        if (parsedPackage == null) {
+            parsedPackage = Model.getFacade().lookupIn(_model, "testpackage");
+            assertNotNull("No package \"testpackage\" found in model.",
+                    parsedPackage);
         }
         if (_class == null) {
-            _class = Model.getFacade().lookupIn(_package, "TestClass");
+            _class = Model.getFacade().lookupIn(parsedPackage, "TestClass");
             assertNotNull("No class \"TestClass\" found.", _class);
         }
         Collection operations = Model.getFacade().getOperations(_class);
@@ -424,7 +424,7 @@ public class TestJavaImportClass extends TestCase {
      * Instances of the model and it's components.
      */
     private static Object _model = null;
-    private static Object _package = null;
+    private static Object parsedPackage = null;
     private static Object _class = null;
 
     /**
