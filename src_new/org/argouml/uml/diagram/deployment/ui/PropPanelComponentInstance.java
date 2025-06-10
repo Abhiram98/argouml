@@ -126,8 +126,8 @@ implements ItemListener, DocumentListener {
 
     if (coi.getClassifiers() != null) { 
       String base = ""; 
-      Collection classifiers = coi.getClassifiers(); 
-      Iterator it = classifiers.iterator(); 
+      Collection col = coi.getClassifiers();
+      Iterator it = col.iterator();
       while (it.hasNext()) { 
         Object o = it.next(); 
         if (o != null && (o instanceof MClassifier)) { 
