@@ -179,7 +179,7 @@ public class ActionCompartmentDisplay extends UMLAction {
         Editor ce = Globals.curEditor();
         Vector figs = ce.getSelectionManager().getFigs();
         Iterator i = figs.iterator();
-        boolean aOn = false;
+        boolean attrPresent = false;
         boolean aOff = false;
         boolean oOn = false;
         boolean oOff = false;
@@ -190,7 +190,7 @@ public class ActionCompartmentDisplay extends UMLAction {
             if (f instanceof AttributesCompartmentContainer) {
                 boolean v =
                     ((AttributesCompartmentContainer) f).isAttributesVisible();
-                if (v) aOn = true;
+                if (v) attrPresent = true;
                 else aOff = true;
             }
             if (f instanceof OperationsCompartmentContainer) {
@@ -207,13 +207,13 @@ public class ActionCompartmentDisplay extends UMLAction {
             }
         }
 
-        if ((aOn || oOn) && (aOn || aOff)) {
+        if ((attrPresent || oOn) && (attrPresent || aOff)) {
             actions.add(HIDE_ALL_COMPARTMENTS);
         }
-        if ((aOff || oOff) && (aOn || aOff)) {
+        if ((aOff || oOff) && (attrPresent || aOff)) {
             actions.add(SHOW_ALL_COMPARTMENTS);
         }
-        if (aOn) {
+        if (attrPresent) {
             actions.add(HIDE_ATTR_COMPARTMENT);
         }
         if (aOff) {
