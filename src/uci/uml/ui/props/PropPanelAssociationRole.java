@@ -37,13 +37,10 @@ import javax.swing.tree.*;
 import javax.swing.text.*;
 import javax.swing.border.*;
 
-import uci.util.*;
 import uci.uml.Foundation.Core.*;
 import uci.uml.Foundation.Data_Types.*;
 import uci.uml.Behavioral_Elements.Collaborations.*;
-import uci.uml.Model_Management.*;
 import uci.uml.generate.ParserDisplay;
-import uci.uml.ui.*;
 
 public class PropPanelAssociationRole extends PropPanelTwoEnds
 implements DocumentListener, ItemListener, ChangeListener {
@@ -197,7 +194,7 @@ implements DocumentListener, ItemListener, ChangeListener {
   // accessors
 
   public void setTarget(Object t) {
-    super.setTarget(t);
+    super.setTargetInternal(t);
     AssociationRole asc = (AssociationRole) t;
     Vector conns = asc.getAssociationEndRole();
     if (conns == null) return; //set fields to blanks?

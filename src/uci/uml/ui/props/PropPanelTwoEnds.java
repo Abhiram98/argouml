@@ -37,11 +37,6 @@ import javax.swing.tree.*;
 import javax.swing.text.*;
 //import javax.swing.border.*;
 
-import uci.util.*;
-import uci.uml.Foundation.Core.*;
-import uci.uml.Foundation.Data_Types.*;
-import uci.uml.Foundation.Extension_Mechanisms.*;
-import uci.uml.Model_Management.*;
 import uci.uml.ui.*;
 
 
@@ -101,7 +96,7 @@ public abstract class PropPanelTwoEnds extends PropPanel {
     add(_spacer);
   }
 
-  public void setTarget(Object target) {
+  public void setTargetInternal(Object target) {
     super.setTarget(target);
     _srcLabel.setText(getSourceLabel());
     _srcField.setText(getSourceValue());

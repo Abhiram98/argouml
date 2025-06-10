@@ -41,12 +41,7 @@ import javax.swing.tree.*;
 import javax.swing.text.*;
 import javax.swing.border.*;
 
-import uci.util.*;
-import uci.uml.Foundation.Core.*;
-import uci.uml.Foundation.Data_Types.*;
-import uci.uml.Model_Management.*;
 import uci.uml.Behavioral_Elements.Common_Behavior.*;
-import uci.uml.ui.*;
 
 /** User interface panel shown at the bottom of the screen that allows
  *  the user to edit the properties of the selected UML model
@@ -91,7 +86,7 @@ public class PropPanelLink extends PropPanelTwoEnds {
 
   /** Set the values to be shown in all widgets based on model */
   public void setTarget(Object t) {
-    super.setTarget(t);
+    super.setTargetInternal(t);
     Link tt = (Link) t;
     // set the values to be shown in all widgets based on model
   }

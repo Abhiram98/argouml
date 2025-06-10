@@ -37,12 +37,9 @@ import javax.swing.tree.*;
 import javax.swing.text.*;
 import javax.swing.border.*;
 
-import uci.util.*;
 import uci.uml.Foundation.Core.*;
 import uci.uml.Foundation.Data_Types.*;
-import uci.uml.Model_Management.*;
 import uci.uml.generate.ParserDisplay;
-import uci.uml.ui.*;
 
 public class PropPanelAssociation extends PropPanelTwoEnds
 implements DocumentListener, ItemListener, ChangeListener {
@@ -195,8 +192,8 @@ implements DocumentListener, ItemListener, ChangeListener {
   ////////////////////////////////////////////////////////////////
   // accessors
 
-  public void setTarget(Object t) {
-    super.setTarget(t);
+  public void setTargetInternal(Object t) {
+    super.setTargetInternal(t);
     Association asc = (Association) t;
     Vector conns = asc.getConnection();
     if (conns == null) return; //set fields to blanks?
