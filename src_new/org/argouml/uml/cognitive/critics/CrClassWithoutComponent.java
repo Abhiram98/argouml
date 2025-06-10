@@ -82,8 +82,8 @@ public class CrClassWithoutComponent extends CrUML {
     public VectorSet computeOffenders(UMLDeploymentDiagram dd) { 
 	Vector figs = dd.getLayer().getContents();
 	VectorSet offs = null;
-	int size = figs.size();
-	for (int i = 0; i < size; i++) {
+	int figIter = figs.size();
+	for (int i = 0; i < figIter; i++) {
 	    Object obj = figs.elementAt(i);
 	    if (!(obj instanceof FigClass)) continue;
 	    FigClass fc = (FigClass) obj;
