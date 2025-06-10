@@ -680,7 +680,7 @@ public class GenericArgoMenuBar extends JMenuBar
         
         generate = add(new JMenu(menuLocalize("Generation")));
         setMnemonic(generate, "Generation");
-        JMenuItem genOne = generate.add(ActionGenerateOne.getSingleton());
+        JMenuItem genOne = generate.add(ActionGenerateOne.getInstance());
         setMnemonic(genOne, "Generate Selected Classes");
         JMenuItem genAllItem = generate.add(new ActionGenerateAll());
         setMnemonic(genAllItem, "Generate all classes");
