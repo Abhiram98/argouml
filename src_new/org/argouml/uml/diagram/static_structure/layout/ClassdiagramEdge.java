@@ -66,7 +66,7 @@ public abstract class ClassdiagramEdge implements LayoutedEdge {
      */
     public abstract void layout();  
  
-    public static void setHGap(int hGap) { _hGap = hGap; }
+    public static void setHGap(int h) { _hGap = h; }
     public static void setVGap(int vGap) { _vGap = vGap; }
     
     public static int getHGap() { return _hGap; }
