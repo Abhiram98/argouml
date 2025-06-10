@@ -644,11 +644,11 @@ public class GUITestParserDisplay extends TestCase {
         checkThrows(op, NOPER10, true, false, false);
     }
 
-    private void checkName(Object attr, String text, String name)
+    private void checkName(Object element, String text, String name)
         throws ParseException {
-        ParserDisplay.SINGLETON.parseAttribute(text, attr);
-        assertTrue(text + " gave wrong name: " + ModelFacade.getName(attr),
-            name.equals(ModelFacade.getName(attr)));
+        ParserDisplay.SINGLETON.parseAttribute(text, element);
+        assertTrue(text + " gave wrong name: " + ModelFacade.getName(element),
+            name.equals(ModelFacade.getName(element)));
     }
 
     private void checkName(MOperation op, String text, String name)
