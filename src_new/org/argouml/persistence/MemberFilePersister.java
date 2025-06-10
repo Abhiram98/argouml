@@ -64,13 +64,13 @@ abstract class MemberFilePersister {
      *
      * @param member The project member to save.
      * @param writer The Writer to which appen the save.
-     * @param indent The offset to which to indent the XML
+     * @param xmlFragment The offset to which to indent the XML
      * @throws SaveException if the save fails
      */
     public abstract void save(
             ProjectMember member,
             Writer writer,
-            Integer indent) throws SaveException;
+            Integer xmlFragment) throws SaveException;
 
     /**
      * Send an existing file of XML to the PrintWriter.
