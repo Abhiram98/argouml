@@ -837,13 +837,13 @@ public class CoreFactoryMDRImpl extends AbstractUmlModelFactoryMDR implements
      * @see org.argouml.model.CoreFactory#buildAttribute(java.lang.Object,
      *      java.lang.Object, java.lang.Object, java.util.Collection)
      */
-    public Object buildAttribute(Object handle, Object model, Object intType,
+    public Object buildAttribute(Object handle, Object model, Object type,
             Collection propertyChangeListeners) {
         if (!(handle instanceof Classifier)
                 && !(handle instanceof AssociationEnd)) {
             throw new IllegalArgumentException();
         }
-        Attribute attr = (Attribute) buildAttribute(model, intType);
+        Attribute attr = (Attribute) buildAttribute(model, type);
         if (handle instanceof Classifier) {
             Classifier cls = (Classifier) handle;
             cls.getFeature().add(attr);

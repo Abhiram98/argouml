@@ -348,11 +348,11 @@ public interface CoreFactory extends Factory {
      *
      * @param handle the given classifier
      * @param model the enclosing model
-     * @param intType the type
+     * @param type the type
      * @param propertyChangeListeners the listeners
      * @return the newly build attribute
      */
-    Object buildAttribute(Object handle, Object model, Object intType,
+    Object buildAttribute(Object handle, Object model, Object type,
             Collection propertyChangeListeners);
 
     /**
