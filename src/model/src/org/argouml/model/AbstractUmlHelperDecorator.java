@@ -34,7 +34,7 @@ import java.util.Collection;
  * mutable methods.
  * @author Bob Tarling
  */
-public class UmlHelperProxy implements UmlHelper {
+public class AbstractUmlHelperDecorator implements UmlHelper {
 
     /**
      * The component.
@@ -45,7 +45,7 @@ public class UmlHelperProxy implements UmlHelper {
     /**
      * @param component The component to decorate.
      */
-    public UmlHelperProxy(UmlHelper component) {
+    public AbstractUmlHelperDecorator(UmlHelper component) {
         impl = component;
     }
 

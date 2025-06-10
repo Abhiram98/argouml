@@ -99,7 +99,7 @@ public final class Model {
 		impl.getExtensionMechanismsHelper());
         stateMachinesHelper =
             new StateMachinesHelperProxy(impl.getStateMachinesHelper());
-        umlHelper = new UmlHelperProxy(impl.getUmlHelper());
+        umlHelper = new AbstractUmlHelperDecorator(impl.getUmlHelper());
         useCasesHelper = new UseCasesHelperProxy(impl.getUseCasesHelper());
     }
 
