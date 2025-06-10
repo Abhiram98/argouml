@@ -37,7 +37,6 @@ import com.sun.java.swing.tree.*;
 import com.sun.java.swing.preview.*;
 import com.sun.java.swing.preview.filechooser.*;
 
-import uci.util.*;
 import uci.gef.*;
 import uci.argo.kernel.*;
 import uci.uml.Foundation.Core.*;
@@ -122,7 +121,7 @@ public class Actions {
   public static UMLAction Resolve = new ActionResolve();
   public static UMLAction EmailExpert = new ActionEmailExpert();
   public static UMLAction MoreInfo = new ActionMoreInfo();
-  public static UMLAction Hush = new ActionHush();
+  public static UMLAction Hush = new ActionSnooze();
 
   public static UMLAction RecordFix = new ActionRecordFix();
   public static UMLAction ReplayFix = new ActionReplayFix();
@@ -947,8 +946,8 @@ class ActionMoreInfo extends ToDoItemAction {
   public ActionMoreInfo() { super("More Info..."); }
 } /* end class ActionMoreInfo */
 
-class ActionHush extends ToDoItemAction {
-  public ActionHush() { super("Hush Critic"); }
+class ActionSnooze extends ToDoItemAction {
+  public ActionSnooze() { super("Hush Critic"); }
   public void actionPerformed(ActionEvent e) {
     if (!(_target instanceof ToDoItem)) return;
     ToDoItem item = (ToDoItem) _target;
