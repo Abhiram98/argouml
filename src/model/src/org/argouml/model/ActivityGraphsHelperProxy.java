@@ -42,8 +42,8 @@ public class ActivityGraphsHelperProxy implements ActivityGraphsHelper {
     /**
      * 
      */
-    public ActivityGraphsHelperProxy(ActivityGraphsHelper implementation) {
-        impl = implementation;
+    public ActivityGraphsHelperProxy(ActivityGraphsHelper component) {
+        impl = component;
     }
 
     /**
