@@ -347,9 +347,9 @@ public class TestLinkedHashMap extends TestCase {
         System.out.println("testPut");
         
         assertNull(linkedHashMap.put("newkey", values[4]));
-        Object[] keys = {key0, key1, key2, key3, key4, key5, key6, key7, key8, key9, "newkey"};
+        Object[] myKeys = {key0, key1, key2, key3, key4, key5, key6, key7, key8, key9, "newkey"};
         Set keysSet = linkedHashMap.keySet();
-        assertIteratorAgainstArray(keysSet.iterator(), keys);
+        assertIteratorAgainstArray(keysSet.iterator(), myKeys);
         
         Object[] values = {value0, value1, value2, value3, value4, value5, value6, value7and8, value7and8, value9, value4};
         Collection valuesCollection = linkedHashMap.values();
