@@ -68,13 +68,13 @@ public abstract class GenericUmlObjectTestFixture extends TestCase {
     protected void setUp() throws Exception {
 	super.setUp();
 	NavigatorPane.setInstance(null);
-	initializeTruth();
+	this.setUp();
     }
 
     /**
      * Called to set up the truth table.
      */
-    protected abstract void initializeTruth();
+    protected abstract void setUp();
 
     /**
      * @see TestCase#tearDown()

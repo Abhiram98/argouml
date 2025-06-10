@@ -71,7 +71,7 @@ public class TestUmlModelElement extends GenericUmlObjectTestFixture
     }
 
     /**
-     * @see org.argouml.model.uml.GenericUmlObjectTestFixture#initializeTruth()
+     * @see org.argouml.model.uml.GenericUmlObjectTestFixture#setUp()
      */
     protected void initializeTruth() {
 	setShouldBe(Uml.ELEMENT);

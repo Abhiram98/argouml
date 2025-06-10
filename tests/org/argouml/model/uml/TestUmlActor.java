@@ -69,9 +69,9 @@ public class TestUmlActor extends GenericUmlObjectTestFixture
     }
 
     /**
-     * @see org.argouml.model.uml.GenericUmlObjectTestFixture#initializeTruth()
+     * @see org.argouml.model.uml.GenericUmlObjectTestFixture#setUp()
      */
-    protected void initializeTruth() {
+    protected void setUp() {
 	setTruth(Uml.ELEMENT, true);
 	setTruth(Uml.MODEL_ELEMENT, true);
 	setTruth(Uml.GENERALIZABLE_ELEMENT, true);
