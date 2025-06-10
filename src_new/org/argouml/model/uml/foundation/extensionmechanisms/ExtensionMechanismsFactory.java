@@ -93,24 +93,24 @@ public class ExtensionMechanismsFactory extends AbstractUmlModelFactory {
     public MStereotype buildStereotype(Object mObj,
                                        Object textObj,
                                        Object nsObj) {
-        MModelElement m = (MModelElement) mObj;
+        MModelElement me = (MModelElement) mObj;
         String text = (String) textObj;
         MNamespace ns = (MNamespace) nsObj;
-    	if (m == null || text == null || ns == null)
+    	if (me == null || text == null || ns == null)
 	    throw new IllegalArgumentException("one of the arguments is null");
     	MStereotype stereo = (MStereotype) createStereotype();
     	stereo.setName(text);
     	stereo.setBaseClass(ExtensionMechanismsHelper.getHelper()
-			    .getMetaModelName(m));
+			    .getMetaModelName(me));
     	MStereotype stereo2 =
 	    ExtensionMechanismsHelper.getHelper().getStereotype(ns, stereo);
     	if (stereo2 != null) {
-	    stereo2.addExtendedElement(m);
+	    stereo2.addExtendedElement(me);
 	    UmlFactory.getFactory().delete(stereo);
 	    return stereo2;
     	} else {
 	    ns.addOwnedElement(stereo);
-	    stereo.addExtendedElement(m);
+	    stereo.addExtendedElement(me);
 	    return stereo;
     	}
     }
