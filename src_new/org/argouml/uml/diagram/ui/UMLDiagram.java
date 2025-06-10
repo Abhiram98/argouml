@@ -98,7 +98,7 @@ public abstract class UMLDiagram
     protected static Action _actionSelect =
         new CmdSetMode(ModeSelect.class, "Select");
 
-    protected static Action _actionBroom =
+    protected static Action actionBroom =
         new CmdSetMode(ModeBroom.class, "Broom");
 
     protected static Action _actionRectangle =
@@ -311,7 +311,7 @@ public abstract class UMLDiagram
         Object actions[] =
         {
 	    new RadioAction(_actionSelect),
-	    new RadioAction(_actionBroom),
+	    new RadioAction(actionBroom),
 	    null
 	};
         return actions;
