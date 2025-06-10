@@ -56,7 +56,7 @@ public interface ProjectFilePersister {
     public Project doLoad(File file, JProgressBar progressBar, JTextComponent progressText) throws OpenException;
 
     /**
-     * @param url the url of the project to load
+     * @param file the url of the project to load
      * @param progressBar the progress bar given by the GUI to indicate
      * progress.
      * @param progressText the JTextComponent given by the GUI where the
@@ -64,6 +64,6 @@ public interface ProjectFilePersister {
      * @return the Project
      * @throws OpenException when we fail to open from this url
      */
-    public Project doLoad(URL url, JProgressBar progressBar, JTextComponent progressText) throws OpenException;
+    public Project doLoad(URL file, JProgressBar progressBar, JTextComponent progressText) throws OpenException;
 
 }

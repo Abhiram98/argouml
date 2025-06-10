@@ -261,15 +261,15 @@ public class UmlFilePersister extends AbstractFilePersister {
      * @see org.argouml.persistence.ProjectFilePersister#doLoad(java.net.URL,
      * javax.swing.JProgressBar, javax.swing.text.JTextComponent progressText)
      */
-    public Project doLoad(URL url, JProgressBar progressBar, JTextComponent progressText) throws OpenException {
+    public Project doLoad(URL file, JProgressBar progressBar, JTextComponent progressText) throws OpenException {
         try {
-            Project p = new Project(url);
+            Project p = new Project(file);
 
             // Run through any stylesheet upgrades
-            url = upgrade(url);
+            file = upgrade(file);
 
             XmlInputStream inputStream =
-                        new XmlInputStream(url.openStream(), "argo");
+                        new XmlInputStream(file.openStream(), "argo");
 
             ArgoParser parser = new ArgoParser();
             parser.readProject(p, inputStream);
