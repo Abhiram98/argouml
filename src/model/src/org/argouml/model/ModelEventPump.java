@@ -65,12 +65,12 @@ public interface ModelEventPump {
      *
      * @param listener The listener to add
      * @param modelelement The modelelement the listener should be added too
-     * @param eventNames The array of eventnames the listener should listen
+     * @param propertyNames The array of eventnames the listener should listen
      * to.
      */
     void addModelEventListener(PropertyChangeListener listener,
             		       Object modelelement,
-			       String[] eventNames);
+			       String[] propertyNames);
 
     /**
      * Adds a listener to modelevents that are fired by some given modelelement
