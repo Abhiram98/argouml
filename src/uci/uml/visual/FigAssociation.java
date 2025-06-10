@@ -118,13 +118,13 @@ implements VetoableChangeListener, DelayedVetoableChangeListener {
     startTrans();
     _name.setText(asNameStr);
 
-    AssociationEnd _end_1 = ((AssociationEnd)(as.getConnection().elementAt(0)));
+    AssociationEnd ae1 = ((AssociationEnd)(as.getConnection().elementAt(0)));
     AssociationEnd _end_2 = ((AssociationEnd)(as.getConnection().elementAt(1)));
 
-    _source_end.setText(GeneratorDisplay.Generate(_end_1.getMultiplicity()));
+    _source_end.setText(GeneratorDisplay.Generate(ae1.getMultiplicity()));
     _dest_end.setText(GeneratorDisplay.Generate(_end_2.getMultiplicity()));
 
-    AggregationKind agg_kind_1 = _end_1.getAggregation();
+    AggregationKind agg_kind_1 = ae1.getAggregation();
     AggregationKind agg_kind_2 = _end_2.getAggregation();
 
     updateArrowHead("source", agg_kind_1);
