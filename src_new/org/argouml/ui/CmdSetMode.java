@@ -162,7 +162,7 @@ public class CmdSetMode extends org.tigris.gef.base.CmdSetMode {
     /**
      * Adds tooltip text to the Action.
      */
-    private void putToolTip(String name) {
-        putValue(Action.SHORT_DESCRIPTION, Translator.localize(name));
+    private void putToolTip(String key) {
+        putValue(Action.SHORT_DESCRIPTION, Translator.localize(key));
     }
 }
