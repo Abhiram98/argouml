@@ -306,9 +306,9 @@ public class DisplayTextTree extends JTree implements MElementListener {
 
     }
 
-    public void propertySet(MElementEvent mee) {
+    public void propertySet(MElementEvent e) {
     }
-    public void listRoleItemSet(MElementEvent mee) {
+    public void listRoleItemSet(MElementEvent e) {
     }
     public void recovered(MElementEvent mee) {
     }
