@@ -238,7 +238,7 @@ public class SelectionComponentInstance extends SelectionWButtons {
     edgeShape.addPoint(newFCCenter.x, newFCCenter.y);
     Object newEdge = null;
 
-    if (buttonCode == 10) newEdge = addCompClassAbove(mgm, cls, newNode);
+    if (buttonCode == 10) newEdge = createEdgeAbove(mgm, cls, newNode);
     else if (buttonCode == 11) newEdge = addCompClassBelow(mgm, cls, newNode);
     else if (buttonCode == 12) newEdge = addCompClassRight(mgm, cls, newNode);
     else if (buttonCode == 13) newEdge = addCompClassLeft(mgm, cls, newNode);
@@ -251,8 +251,8 @@ public class SelectionComponentInstance extends SelectionWButtons {
     ce.getSelectionManager().select(fc);
   }
 
-  public Object addCompClassAbove(MutableGraphModel mgm, MComponentInstance cls,
-			    MComponentInstance newCls) {
+  public Object createEdgeAbove(MutableGraphModel mgm, MComponentInstance cls,
+                                MComponentInstance newCls) {
     return mgm.connect(cls, newCls, MDependency.class);
   }
 
