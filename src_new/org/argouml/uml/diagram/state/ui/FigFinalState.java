@@ -279,9 +279,9 @@ public class FigFinalState extends FigStateVertex {
         final int maxPoints = 20;
         Point point = null;
         for (int i = 0; i < maxPoints; i++) {
-            int x = (int) (cx + Math.cos(2 * Math.PI / maxPoints * i) * radius);
+            int px = (int) (cx + Math.cos(2 * Math.PI / maxPoints * i) * radius);
             int y = (int) (cy + Math.sin(2 * Math.PI / maxPoints * i) * radius);
-            point = new Point(x, y);
+            point = new Point(px, y);
             ret.add(point);
         }
         return ret;
