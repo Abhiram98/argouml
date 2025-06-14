@@ -298,9 +298,9 @@ public class SelectionActionState extends SelectionWButtons {
     ce.getSelectionManager().select(fc);
   }
 
-  public Object addOutgoingTrans(MutableGraphModel mgm, MStateVertex cls,
-			    MStateVertex newCls) {
-    return mgm.connect(cls, newCls, MTransition.class);
+  public Object addOutgoingTrans(MutableGraphModel gm, MStateVertex cls,
+                                 MStateVertex newCls) {
+    return gm.connect(cls, newCls, MTransition.class);
   }
 
   public Object addIncomingTrans(MutableGraphModel mgm, MStateVertex cls,
