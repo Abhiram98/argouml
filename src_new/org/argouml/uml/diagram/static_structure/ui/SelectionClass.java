@@ -317,9 +317,9 @@ public class SelectionClass extends SelectionWButtons {
         Object newEdge = null;
         if (buttonCode == 10) newEdge = addSuperClass(mgm, cls, newNode);
         else if (buttonCode == 11) newEdge = addSubClass(mgm, cls, newNode);
-        else if (buttonCode == 12) newEdge = addAssocClassRight(mgm, cls, newNode);
+        else if (buttonCode == 12) newEdge = createEdgeToSelf(mgm, cls, newNode);
         else if (buttonCode == 13) newEdge = addAssocClassLeft(mgm, cls, newNode);
-        else if (buttonCode == 14) newEdge = addAssocClassRight(mgm, cls, cls);
+        else if (buttonCode == 14) newEdge = createEdgeToSelf(mgm, cls, cls);
 
         FigEdge fe = (FigEdge) lay.presentationFor(newEdge);
         edgeShape.setLineColor(Color.black);
@@ -339,8 +339,8 @@ public class SelectionClass extends SelectionWButtons {
         return mgm.connect(newCls, cls, MGeneralization.class);
     }
 
-    public Object addAssocClassRight(MutableGraphModel mgm, MClass cls,
-                                     MClass newCls) {
+    public Object createEdgeToSelf(MutableGraphModel mgm, MClass cls,
+                                   MClass newCls) {
         return mgm.connect(cls, newCls, MAssociation.class);
     }
 
