@@ -316,7 +316,7 @@ public class SelectionClass extends SelectionWButtons {
         }
         Object newEdge = null;
         if (buttonCode == 10) newEdge = addSuperClass(mgm, cls, newNode);
-        else if (buttonCode == 11) newEdge = addSubClass(mgm, cls, newNode);
+        else if (buttonCode == 11) newEdge = createEdgeRight(mgm, cls, newNode);
         else if (buttonCode == 12) newEdge = addAssocClassRight(mgm, cls, newNode);
         else if (buttonCode == 13) newEdge = addAssocClassLeft(mgm, cls, newNode);
         else if (buttonCode == 14) newEdge = addAssocClassRight(mgm, cls, cls);
@@ -334,8 +334,8 @@ public class SelectionClass extends SelectionWButtons {
         return mgm.connect(cls, newCls, MGeneralization.class);
     }
 
-    public Object addSubClass(MutableGraphModel mgm, MClass cls,
-                              MClass newCls) {
+    public Object createEdgeRight(MutableGraphModel mgm, MClass cls,
+                                  MClass newCls) {
         return mgm.connect(newCls, cls, MGeneralization.class);
     }
 
