@@ -23,7 +23,6 @@
 
 package org.argouml.uml.generator;
 
-import java.beans.*;
 import java.util.*;
 
 import ru.novosoft.uml.foundation.core.*;
@@ -548,15 +547,15 @@ public class ParserDisplay extends Parser {
  
 
     String name = ""; 
-    String basefirst = "";
+    String bases = "";
     String base = ""; 
     if (s.indexOf(":", 0) > -1) { 
       name = s.substring(0, s.indexOf(":")).trim(); 
-      basefirst = s.substring(s.indexOf(":") + 1).trim();
-      if (basefirst.indexOf(":", 0) > 1) {
-        base = basefirst.substring(0, basefirst.indexOf(":")).trim();
+      bases = s.substring(s.indexOf(":") + 1).trim();
+      if (bases.indexOf(":", 0) > 1) {
+        base = bases.substring(0, bases.indexOf(":")).trim();
       }
-      else base = basefirst;
+      else base = bases;
     } 
     else { 
       name = s; 
