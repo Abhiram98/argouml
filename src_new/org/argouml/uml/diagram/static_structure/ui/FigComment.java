@@ -49,7 +49,6 @@ import org.argouml.kernel.SingleStereotypeEnabler;
 import org.argouml.model.Model;
 import org.argouml.uml.diagram.ui.FigMultiLineText;
 import org.argouml.uml.diagram.ui.FigNodeModelElement;
-import org.argouml.uml.diagram.ui.FigOperationsCompartment;
 import org.argouml.util.CollectionUtil;
 import org.tigris.gef.base.Geometry;
 import org.tigris.gef.base.Selection;
@@ -305,7 +304,7 @@ public class FigComment
     public void keyPressed(KeyEvent ke) {
         if (!readyToEdit) {
             if (Model.getFacade().isAModelElement(getOwner())) {
-                storeNote("");
+                storeName("");
                 readyToEdit = true;
             } else {
                 LOG.debug("not ready to edit note");
@@ -417,7 +416,7 @@ public class FigComment
      */
     protected void textEdited(FigText ft) {
         if (ft == text) {
-            storeNote(ft.getText());
+            storeName(ft.getText());
         }
     }
     
@@ -443,7 +442,7 @@ public class FigComment
      *
      * @param note The note to store.
      */
-    public final void storeNote(String note) {
+    public final void storeName(String note) {
         if (getOwner() != null) {
             Model.getCoreHelper().setBody(getOwner(), note);
         }
