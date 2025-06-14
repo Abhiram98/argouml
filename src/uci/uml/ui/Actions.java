@@ -31,13 +31,12 @@ import java.io.*;
 import java.beans.*;
 import java.awt.*;
 import java.awt.event.*;
-import com.sun.java.swing.*;
+
 import com.sun.java.swing.event.*;
 import com.sun.java.swing.tree.*;
 import com.sun.java.swing.preview.*;
 import com.sun.java.swing.preview.filechooser.*;
 
-import uci.util.*;
 import uci.gef.*;
 import uci.graph.*;
 import uci.argo.kernel.*;
@@ -49,9 +48,6 @@ import uci.uml.Behavioral_Elements.Use_Cases.*;
 import uci.uml.Behavioral_Elements.Collaborations.*;
 import uci.uml.Model_Management.*;
 import uci.uml.visual.*;
-import uci.uml.generate.*;
-import uci.uml.xmi.*;
-import uci.uml.ocl.*;
 
 public class Actions {
 
@@ -60,7 +56,7 @@ public class Actions {
   public static UMLAction New = new ActionNew();
   public static UMLAction Open = new ActionOpen();
   public static UMLAction OpenXMI = new ActionOpenXMI();
-  public static UMLAction Save = new ActionSave();
+  public static UMLAction SaveProjectAs = new ActionSave();
   public static UMLAction SaveAs = new ActionSaveAs();
   public static UMLAction SaveAsXMI = new ActionSaveAsXMI();
   public static UMLAction AddToProj = new ActionAddToProj();
@@ -180,7 +176,7 @@ class ActionNew extends UMLAction {
 				      JOptionPane.YES_NO_CANCEL_OPTION);
       if (response == JOptionPane.CANCEL_OPTION) return;
       if (response == JOptionPane.YES_OPTION)
-	if (!((ActionSave)Actions.Save).trySave()) return;
+	if (!((ActionSave)Actions.SaveProjectAs).trySave()) return;
       //needs-more-work: if you cancel the save it should cancel open
     }
     p = Project.makeEmptyProject();
@@ -200,7 +196,7 @@ class ActionOpen extends UMLAction {
 				      JOptionPane.YES_NO_CANCEL_OPTION);
       if (response == JOptionPane.CANCEL_OPTION) return;
       if (response == JOptionPane.YES_OPTION)
-	if (!((ActionSave)Actions.Save).trySave()) return;
+	if (!((ActionSave)Actions.SaveProjectAs).trySave()) return;
     }
 
     Hashtable stats;
@@ -283,7 +279,7 @@ class ActionOpenXMI extends UMLAction {
 				      JOptionPane.YES_NO_CANCEL_OPTION);
       if (response == JOptionPane.CANCEL_OPTION) return;
       if (response == JOptionPane.YES_OPTION)
-	if (!((ActionSave)Actions.Save).trySave()) return;
+	if (!((ActionSave)Actions.SaveProjectAs).trySave()) return;
     }
 
     //    try {
@@ -555,7 +551,7 @@ class ActionExit extends UMLAction {
 				      JOptionPane.YES_NO_CANCEL_OPTION);
       if (response == JOptionPane.CANCEL_OPTION) return;
       if (response == JOptionPane.YES_OPTION)
-	if (!((ActionSave)Actions.Save).trySave()) return;
+	if (!((ActionSave)Actions.SaveProjectAs).trySave()) return;
     }
     System.exit(0);
   }

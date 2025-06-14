@@ -32,13 +32,12 @@ import uci.argo.kernel.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
-import com.sun.java.swing.*;
+
 import com.sun.java.swing.event.*;
 import com.sun.java.swing.tree.*;
 // import com.sun.java.swing.text.*;
 // import com.sun.java.swing.border.*;
 
-import uci.util.*;
 import uci.ui.*;
 import uci.gef.*;
 import uci.uml.Foundation.Core.*;
@@ -68,7 +67,7 @@ implements IStatusBar {
   protected static Action _actionNew =  Actions.New;
   protected static Action _actionOpen = Actions.Open;
   protected static Action _actionOpenXMI = Actions.OpenXMI;
-  protected static Action _actionSave = Actions.Save;
+  protected static Action _actionSave = Actions.SaveProjectAs;
   protected static Action _actionSaveAs = Actions.SaveAs;
   protected static Action _actionSaveAsXMI = Actions.SaveAsXMI;
   // -----
