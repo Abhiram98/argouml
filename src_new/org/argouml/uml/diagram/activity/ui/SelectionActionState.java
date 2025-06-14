@@ -286,8 +286,8 @@ public class SelectionActionState extends SelectionWButtons {
     edgeShape.addPoint(newFCCenter.x, newFCCenter.y);
     Object newEdge = null;
     if (buttonCode == 12) newEdge = addOutgoingTrans(mgm, cls, newNode);
-    else if (buttonCode == 13) newEdge = addIncomingTrans(mgm, cls, newNode);
-    else if (buttonCode == 14) newEdge = addIncomingTrans(mgm, cls, newNode);
+    else if (buttonCode == 13) newEdge = createEdgeUnder(mgm, cls, newNode);
+    else if (buttonCode == 14) newEdge = createEdgeUnder(mgm, cls, newNode);
     else if (buttonCode == 15) newEdge = addOutgoingTrans(mgm, cls, newNode);
 
     FigEdge fe = (FigEdge) lay.presentationFor(newEdge);
@@ -303,8 +303,8 @@ public class SelectionActionState extends SelectionWButtons {
     return mgm.connect(cls, newCls, MTransition.class);
   }
 
-  public Object addIncomingTrans(MutableGraphModel mgm, MStateVertex cls,
-			    MStateVertex newCls) {
+  public Object createEdgeUnder(MutableGraphModel mgm, MStateVertex cls,
+                                MStateVertex newCls) {
     return mgm.connect(newCls, cls, MTransition.class);
   }
 
