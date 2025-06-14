@@ -50,9 +50,9 @@ public class ActionAddAllClassesFromModel extends UMLAction {
     /**
      * Constructor
      */
-    public ActionAddAllClassesFromModel(String tabName) {
-        super(tabName, NO_ICON);
-        _tabName = tabName;
+    public ActionAddAllClassesFromModel(String myTabName) {
+        super(myTabName, NO_ICON);
+        _tabName = myTabName;
     }
 
     /**
