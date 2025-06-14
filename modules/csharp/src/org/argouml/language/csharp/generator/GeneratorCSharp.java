@@ -1200,8 +1200,8 @@ public class GeneratorCSharp extends Generator2
 	return ModelFacade.getName(m);
     }
 
-    public String generateStateBody(Object handle) {
-	MState m = (MState)handle;
+    public String generateStateBody(Object state) {
+	MState m = (MState) state;
 	System.out.println("GeneratorCSharp: generating state body");
 	String s = "";
 	Object entry = ModelFacade.getEntry(m);
