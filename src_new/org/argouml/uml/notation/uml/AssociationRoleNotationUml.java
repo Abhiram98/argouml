@@ -25,13 +25,10 @@
 package org.argouml.uml.notation.uml;
 
 import java.text.ParseException;
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 import org.argouml.i18n.Translator;
 import org.argouml.model.Model;
-import org.argouml.notation.NotationHelper;
 import org.argouml.ui.ProjectBrowser;
 import org.argouml.uml.notation.AssociationRoleNotation;
 import org.argouml.util.MyTokenizer;
@@ -64,7 +61,7 @@ public class AssociationRoleNotationUml extends AssociationRoleNotation {
      */
     public String parse(String text) {
         try {
-            parseRole(myAssociationEnd, text);
+            parseRole(myAssociationRole, text);
         } catch (ParseException pe) {
             String msg = "statusmsg.bar.error.parsing.association-role";
             Object[] args = {
@@ -163,12 +160,12 @@ public class AssociationRoleNotationUml extends AssociationRoleNotation {
      * @see java.lang.Object#toString()
      */
     public String toString() {
-        String name = Model.getFacade().getName(myAssociationEnd);
+        String name = Model.getFacade().getName(myAssociationRole);
         if (name == null) {
             name = "";
         }
 
-        Object visi = Model.getFacade().getVisibility(myAssociationEnd);
+        Object visi = Model.getFacade().getVisibility(myAssociationRole);
         String visibility = "";
         if (visi != null) {
             visibility = NotationUtilityUml.generateVisibility(visi);
@@ -179,7 +176,7 @@ public class AssociationRoleNotationUml extends AssociationRoleNotation {
         }
 
         String stereoString = 
-            NotationUtilityUml.generateStereotype(myAssociationEnd);
+            NotationUtilityUml.generateStereotype(myAssociationRole);
 
         return stereoString + visibility + name;
     }

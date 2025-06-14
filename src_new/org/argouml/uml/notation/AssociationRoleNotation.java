@@ -35,7 +35,7 @@ import org.argouml.model.Model;
  */
 public abstract class AssociationRoleNotation extends ValueHandler {
 
-    protected Object myAssociationEnd;
+    protected Object myAssociationRole;
     
     /**
      * The constructor. 
@@ -44,7 +44,7 @@ public abstract class AssociationRoleNotation extends ValueHandler {
         if (!Model.getFacade().isAAssociationEnd(assocEnd)) {
             throw new IllegalArgumentException("This is not an AssociationEnd.");
         }
-        myAssociationEnd = assocEnd;
+        myAssociationRole = assocEnd;
     }
 
 }
